@@ -74,9 +74,18 @@ Setiap foto dokumentasi diberi logo ITERA dan Bina Desa berwarna putih di kiri a
 
 1. Taruh foto asli di `foto-asli/` (diabaikan git), boleh dalam subfolder per kategori.
 2. Jalankan dari akar repo: `make watermark IN=foto-asli/pelatihan OUT=frontend/static/img/dokumentasi/pelatihan`.
-3. Hasilnya WebP dengan sisi terpanjang 1920 px, sudah diputar sesuai kamera, dan tanpa metadata (lokasi GPS ikut terhapus). Pakai path hasilnya di `dokumentasi.json`.
+3. Hasilnya WebP dengan sisi terpanjang 1600 px, sudah diputar sesuai kamera, dan tanpa metadata (lokasi GPS ikut terhapus), ditambah thumbnail 800x450 di subfolder `thumb/` untuk grid galeri. Thumbnail foto tegak dipotong sedikit di atas tengah.
+4. Di `dokumentasi.json`, isi `image.src` dengan thumbnail dan `full` dengan foto utuhnya:
 
-Logo, nama akun, font, ukuran maksimum, dan kualitas diatur di `tools/watermark/watermark.json`. `layout` bernilai `stack` (satu akun per baris, akun pertama paling atas) atau `row` (semua akun dalam satu baris). Untuk video, buat lapisan watermark seukuran video lalu tempelkan dengan ffmpeg sebelum diunggah:
+```json
+{ "kind": "foto", "title": "Pengisian air kolam bioflok", "category": "pemasangan-alat", "date": "2026-11-15",
+  "image": { "src": "img/dokumentasi/pemasangan-alat/thumb/pengisian-air.webp", "alt": "Air dialirkan ke kolam bioflok", "width": 800, "height": 450 },
+  "full": "img/dokumentasi/pemasangan-alat/pengisian-air.webp" }
+```
+
+Dua foto pertama tiap kategori juga tampil di etalase beranda, jadi pilih foto mendatar untuk posisi itu.
+
+Logo, nama akun, font, ukuran maksimum, kualitas foto, dan kualitas thumbnail (`thumbQuality`) diatur di `tools/watermark/watermark.json`. `layout` bernilai `stack` (satu akun per baris, akun pertama paling atas) atau `row` (semua akun dalam satu baris). Untuk video, buat lapisan watermark seukuran video lalu tempelkan dengan ffmpeg sebelum diunggah:
 
 ```bash
 python3 tools/watermark/watermark.py --overlay 1920x1080 -o overlay.png

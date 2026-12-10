@@ -23,3 +23,14 @@ func TestPeopleGroups(t *testing.T) {
 		t.Errorf("empty section gave %d groups", len(g))
 	}
 }
+
+func TestDocItemLarge(t *testing.T) {
+	thumb := Image{Src: "img/d/thumb/a.webp", Alt: "Kolam", Width: 800, Height: 450}
+	it := DocItem{Image: thumb, Full: "img/d/a.webp"}
+	if got := it.Large(); got.Src != "img/d/a.webp" || got.Alt != "Kolam" || got.Width != 0 {
+		t.Errorf("Large() = %+v, want the full photo with the same alt and no thumbnail size", got)
+	}
+	if got := (DocItem{Image: thumb}).Large(); got != thumb {
+		t.Errorf("Large() without Full = %+v, want the grid image", got)
+	}
+}

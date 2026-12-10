@@ -710,6 +710,9 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .lightbox-media { position: relative; width: var(--lb-w); aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; }
 .lightbox-media > img, .lightbox-media > .ph { width: 100%; height: 100%; object-fit: contain; }
 .lightbox-media .ph { font-size: 1rem; }
+/* A real photo takes its own shape, so tall photos fill the screen height on phones. */
+.lightbox-media.is-photo { width: auto; max-width: var(--lb-w); aspect-ratio: auto; }
+.lightbox-media.is-photo > img { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - 14rem); }
 .lightbox-caption { width: var(--lb-w); display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
 .lightbox-cat { flex-basis: 100%; font-size: .875rem; font-weight: 500; color: var(--leaf); }
 .lightbox-title { font-size: 1.125rem; font-weight: 600; }
@@ -720,6 +723,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .lightbox-prev { justify-self: start; }
   .lightbox-next { justify-self: end; }
   .lightbox-figure { --lb-w: 100%; }
+  .lightbox-media.is-photo > img { max-height: calc(100dvh - 21rem); }
   .lightbox-caption .btn { margin-left: 0; }
 }
 

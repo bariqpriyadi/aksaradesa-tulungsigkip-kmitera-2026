@@ -289,7 +289,18 @@ type DocItem struct {
 	Category string `json:"category"`
 	Date     string `json:"date"`
 	URL      string `json:"url,omitempty"`
-	Image    Image  `json:"image"`
+	// Image is what the grid shows: a small cropped thumbnail when Full is set.
+	Image Image `json:"image"`
+	// Full is the whole photo, for the lightbox and the landing showcase.
+	Full string `json:"full,omitempty"`
+}
+
+// Large is the photo at full size when there is one, otherwise the grid image.
+func (it DocItem) Large() Image {
+	if it.Full == "" {
+		return it.Image
+	}
+	return Image{Src: it.Full, Alt: it.Image.Alt}
 }
 
 type Docs struct {

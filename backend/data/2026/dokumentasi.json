@@ -28,143 +28,185 @@
   "items": [
     {
       "kind": "foto",
-      "title": "Sosialisasi 1",
+      "title": "Pemaparan kolam bioflok modern",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "green"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/pemaparan-bioflok.webp",
+        "alt": "Narasumber memaparkan materi kolam bioflok kepada peserta di Balai Desa Tulung Singkip",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/pemaparan-bioflok.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 2",
+      "title": "Foto bersama di depan Kantor Desa Tulung Singkip",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "sand"
-      }
-    },
-    {
-      "kind": "video",
-      "title": "Sosialisasi 3",
-      "category": "sosialisasi",
-      "date": "2026-08-12",
-      "image": {
-        "alt": "Cuplikan video sosialisasi",
-        "tone": "ink"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/foto-bersama-kantor-desa.webp",
+        "alt": "Mahasiswa, dosen, dan warga berfoto dengan spanduk program di depan Kantor Desa Tulung Singkip",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/foto-bersama-kantor-desa.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 4",
+      "title": "Foto bersama peserta sosialisasi",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "leaf"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/foto-bersama-peserta.webp",
+        "alt": "Peserta sosialisasi dan mahasiswa berfoto bersama di dalam balai desa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/foto-bersama-peserta.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 5",
+      "title": "Warga mengikuti sosialisasi",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "paper"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/warga-menyimak.webp",
+        "alt": "Warga dan mahasiswa menyimak pemaparan di balai desa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/warga-menyimak.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 6",
+      "title": "Pembukaan acara sosialisasi",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "green"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/pembukaan.webp",
+        "alt": "Pembawa acara membuka sosialisasi di balai desa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/pembukaan.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 7",
+      "title": "Narasumber menjelaskan sistem bioflok",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "sand"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/narasumber-bioflok.webp",
+        "alt": "Narasumber berbicara dengan mikrofon di depan layar presentasi bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/narasumber-bioflok.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 8",
+      "title": "Mahasiswa memaparkan program",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "ink"
-      }
-    },
-    {
-      "kind": "video",
-      "title": "Sosialisasi 9",
-      "category": "sosialisasi",
-      "date": "2026-08-12",
-      "image": {
-        "alt": "Cuplikan video sosialisasi",
-        "tone": "leaf"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/pemaparan-mahasiswa.webp",
+        "alt": "Mahasiswa memaparkan rencana program di depan peserta sosialisasi",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/pemaparan-mahasiswa.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 10",
+      "title": "Peserta menyimak pemaparan",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "paper"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/peserta-menyimak.webp",
+        "alt": "Ibu-ibu peserta sosialisasi menyimak pemaparan di balai desa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/peserta-menyimak.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 11",
+      "title": "Pemaparan PEABOT: tanam cerdas, panen optimal",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "green"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/pemaparan-peabot.webp",
+        "alt": "Layar presentasi PEABOT di balai desa saat sosialisasi",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/pemaparan-peabot.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 12",
+      "title": "Pemaparan persiapan kandang BSF",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "sand"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/pemaparan-kandang.webp",
+        "alt": "Mahasiswa memaparkan persiapan kandang BSF kepada peserta sosialisasi",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/pemaparan-kandang.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 13",
+      "title": "Penyerahan cendera mata",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "ink"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/cendera-mata.webp",
+        "alt": "Perwakilan tim menyerahkan cendera mata kepada perwakilan desa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/cendera-mata.webp"
     },
     {
       "kind": "foto",
-      "title": "Sosialisasi 14",
+      "title": "Kantor Desa Tulung Singkip",
       "category": "sosialisasi",
-      "date": "2026-08-12",
+      "date": "2026-10-31",
       "image": {
-        "alt": "Foto sosialisasi",
-        "tone": "leaf"
-      }
+        "src": "img/dokumentasi/sosialisasi/thumb/kantor-desa.webp",
+        "alt": "Papan nama Kantor Desa Tulung Singkip",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/kantor-desa.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Rombongan mahasiswa di Tulung Singkip",
+      "category": "sosialisasi",
+      "date": "2026-10-31",
+      "image": {
+        "src": "img/dokumentasi/sosialisasi/thumb/rombongan-truk.webp",
+        "alt": "Rombongan mahasiswa berfoto bersama di samping truk",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/rombongan-truk.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Foto bersama rombongan mahasiswa",
+      "category": "sosialisasi",
+      "date": "2026-10-31",
+      "image": {
+        "src": "img/dokumentasi/sosialisasi/thumb/rombongan-bus.webp",
+        "alt": "Rombongan mahasiswa berfoto di depan bus",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/sosialisasi/rombongan-bus.webp"
     },
     {
       "kind": "foto",
@@ -278,73 +320,146 @@
     },
     {
       "kind": "foto",
-      "title": "Kunjungan LPPM 1",
+      "title": "Peninjauan kolam bioflok",
       "category": "kunjungan-lppm",
-      "date": "2026-09-23",
+      "date": "2026-11-25",
       "image": {
-        "alt": "Foto kunjungan lppm",
-        "tone": "green"
-      }
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/peninjauan-kolam.webp",
+        "alt": "Tim peninjau berdiri di tepi kolam bioflok berbahan terpal biru",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/peninjauan-kolam.webp"
     },
     {
       "kind": "foto",
-      "title": "Kunjungan LPPM 2",
+      "title": "Foto bersama di area kolam bioflok",
       "category": "kunjungan-lppm",
-      "date": "2026-09-23",
+      "date": "2026-11-25",
       "image": {
-        "alt": "Foto kunjungan lppm",
-        "tone": "sand"
-      }
-    },
-    {
-      "kind": "video",
-      "title": "Kunjungan LPPM 3",
-      "category": "kunjungan-lppm",
-      "date": "2026-09-23",
-      "image": {
-        "alt": "Cuplikan video kunjungan lppm",
-        "tone": "ink"
-      }
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/foto-bersama-kolam.webp",
+        "alt": "Tim peninjau, dosen, dan mahasiswa berfoto di belakang kolam bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/foto-bersama-kolam.webp"
     },
     {
       "kind": "foto",
-      "title": "Kunjungan LPPM 4",
+      "title": "Kolam bioflok yang telah berdiri",
       "category": "kunjungan-lppm",
-      "date": "2026-09-23",
+      "date": "2026-11-25",
       "image": {
-        "alt": "Foto kunjungan lppm",
-        "tone": "leaf"
-      }
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/deretan-kolam.webp",
+        "alt": "Deretan kolam bioflok terpal biru di bawah paranet",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/deretan-kolam.webp"
     },
     {
       "kind": "foto",
-      "title": "Kunjungan LPPM 5",
+      "title": "Pemaparan laporan kemajuan",
       "category": "kunjungan-lppm",
-      "date": "2026-09-23",
+      "date": "2026-11-25",
       "image": {
-        "alt": "Foto kunjungan lppm",
-        "tone": "paper"
-      }
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/laporan-kemajuan.webp",
+        "alt": "Mahasiswa memaparkan laporan kemajuan program di balai desa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/laporan-kemajuan.webp"
     },
     {
       "kind": "foto",
-      "title": "Kunjungan LPPM 6",
+      "title": "Peserta laporan kemajuan",
       "category": "kunjungan-lppm",
-      "date": "2026-09-23",
+      "date": "2026-11-25",
       "image": {
-        "alt": "Foto kunjungan lppm",
-        "tone": "green"
-      }
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/peserta-laporan.webp",
+        "alt": "Peserta mengikuti pemaparan laporan kemajuan di balai desa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/peserta-laporan.webp"
     },
     {
       "kind": "foto",
-      "title": "Kunjungan LPPM 7",
+      "title": "Area kolam bioflok",
       "category": "kunjungan-lppm",
-      "date": "2026-09-23",
+      "date": "2026-11-25",
       "image": {
-        "alt": "Foto kunjungan lppm",
-        "tone": "sand"
-      }
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/area-kolam.webp",
+        "alt": "Area kolam bioflok berpagar bambu dengan rangka besi di sisi kanan",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/area-kolam.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Berkeliling area kolam",
+      "category": "kunjungan-lppm",
+      "date": "2026-11-25",
+      "image": {
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/berkeliling-kolam.webp",
+        "alt": "Tim peninjau berkeliling di antara kolam bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/berkeliling-kolam.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Melihat isi kolam bioflok",
+      "category": "kunjungan-lppm",
+      "date": "2026-11-25",
+      "image": {
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/melihat-kolam.webp",
+        "alt": "Peninjau dan mahasiswa melihat air di dalam kolam bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/melihat-kolam.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Diskusi di tepi kolam",
+      "category": "kunjungan-lppm",
+      "date": "2026-11-25",
+      "image": {
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/diskusi-tepi-kolam.webp",
+        "alt": "Mahasiswa berdiskusi dengan peninjau di tepi kolam bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/diskusi-tepi-kolam.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Penjelasan sistem kolam",
+      "category": "kunjungan-lppm",
+      "date": "2026-11-25",
+      "image": {
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/penjelasan-sistem.webp",
+        "alt": "Peninjau mendengarkan penjelasan tentang sistem kolam bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/penjelasan-sistem.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Foto bersama dengan spanduk program",
+      "category": "kunjungan-lppm",
+      "date": "2026-11-25",
+      "image": {
+        "src": "img/dokumentasi/kunjungan-lppm/thumb/spanduk-program.webp",
+        "alt": "Tim berfoto dengan spanduk program Aksara Mahasiswa 2026 di area kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/kunjungan-lppm/spanduk-program.webp"
     },
     {
       "kind": "foto",
@@ -658,123 +773,263 @@
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 1",
+      "title": "Pengisian air kolam bioflok",
       "category": "pemasangan-alat",
-      "date": "2026-11-09",
+      "date": "2026-11-15",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "leaf"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/pengisian-air.webp",
+        "alt": "Air dialirkan melalui pipa ke dalam kolam bioflok terpal biru",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/pengisian-air.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 2",
+      "title": "Tim di lokasi kolam bioflok",
       "category": "pemasangan-alat",
-      "date": "2026-11-09",
+      "date": "2026-11-15",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "paper"
-      }
-    },
-    {
-      "kind": "video",
-      "title": "Pemasangan alat 3",
-      "category": "pemasangan-alat",
-      "date": "2026-11-09",
-      "image": {
-        "alt": "Cuplikan video pemasangan alat",
-        "tone": "green"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/tim-di-kolam.webp",
+        "alt": "Mahasiswa berompi cokelat berfoto dengan spanduk program di depan kolam bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/tim-di-kolam.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 4",
+      "title": "Pemasangan cincin bata kolam",
       "category": "pemasangan-alat",
-      "date": "2026-11-09",
+      "date": "2026-11-08",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "sand"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/cincin-bata.webp",
+        "alt": "Mahasiswa memasang bata melingkar dengan tulangan besi untuk dasar kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/cincin-bata.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 5",
+      "title": "Persiapan lahan kolam",
       "category": "pemasangan-alat",
-      "date": "2026-11-09",
+      "date": "2026-11-07",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "ink"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/persiapan-lahan.webp",
+        "alt": "Lahan lokasi kolam dengan bahan bangunan yang mulai disiapkan",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/persiapan-lahan.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 6",
+      "title": "Kedatangan kandang",
       "category": "pemasangan-alat",
-      "date": "2026-11-09",
+      "date": "2026-11-07",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "leaf"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/kedatangan-kandang.webp",
+        "alt": "Mahasiswa menurunkan rangka kandang dari bak truk",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/kedatangan-kandang.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 7",
+      "title": "Persiapan fondasi kolam",
       "category": "pemasangan-alat",
-      "date": "2026-11-10",
+      "date": "2026-11-07",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "paper"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/bata-fondasi.webp",
+        "alt": "Mahasiswa bersiap memasang bata fondasi kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/bata-fondasi.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 8",
+      "title": "Perakitan besi fondasi kolam",
       "category": "pemasangan-alat",
-      "date": "2026-11-10",
+      "date": "2026-11-07",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "green"
-      }
-    },
-    {
-      "kind": "video",
-      "title": "Pemasangan alat 9",
-      "category": "pemasangan-alat",
-      "date": "2026-11-10",
-      "image": {
-        "alt": "Cuplikan video pemasangan alat",
-        "tone": "sand"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/besi-fondasi.webp",
+        "alt": "Mahasiswa merakit lingkaran besi untuk fondasi kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/besi-fondasi.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 10",
+      "title": "Tim pembangunan",
       "category": "pemasangan-alat",
-      "date": "2026-11-10",
+      "date": "2026-11-07",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "ink"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/tim-pembangunan.webp",
+        "alt": "Mahasiswa berfoto di lokasi pembangunan kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/tim-pembangunan.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 11",
+      "title": "Penggalian lubang kolam",
       "category": "pemasangan-alat",
-      "date": "2026-11-10",
+      "date": "2026-11-07",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "leaf"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/penggalian-kolam.webp",
+        "alt": "Mahasiswa menggali lubang di lokasi kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/penggalian-kolam.webp"
     },
     {
       "kind": "foto",
-      "title": "Pemasangan alat 12",
+      "title": "Perakitan rangka kandang",
       "category": "pemasangan-alat",
-      "date": "2026-11-10",
+      "date": "2026-11-08",
       "image": {
-        "alt": "Foto pemasangan alat",
-        "tone": "paper"
-      }
+        "src": "img/dokumentasi/pemasangan-alat/thumb/rangka-kandang.webp",
+        "alt": "Mahasiswa merakit rangka besi putih di samping kandang bambu",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/rangka-kandang.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Penembokan dasar kolam",
+      "category": "pemasangan-alat",
+      "date": "2026-11-08",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/penembokan.webp",
+        "alt": "Mahasiswa merapikan adukan semen pada fondasi kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/penembokan.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Perataan tanah",
+      "category": "pemasangan-alat",
+      "date": "2026-11-14",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/perataan-tanah.webp",
+        "alt": "Mahasiswa meratakan tanah dengan cangkul di lokasi kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/perataan-tanah.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Pemasangan tiang bambu bersama warga",
+      "category": "pemasangan-alat",
+      "date": "2026-11-15",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/tiang-bambu.webp",
+        "alt": "Warga dan mahasiswa memasang tiang bambu di samping kolam",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/tiang-bambu.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Perakitan rangka besi",
+      "category": "pemasangan-alat",
+      "date": "2026-11-15",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/rangka-besi.webp",
+        "alt": "Mahasiswa merakit rangka besi di samping kandang bambu",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/rangka-besi.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Kolam bioflok mulai berdiri",
+      "category": "pemasangan-alat",
+      "date": "2026-11-15",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/kolam-berdiri.webp",
+        "alt": "Kolam bioflok terpal biru berdiri di lokasi dengan tumpukan bambu di depannya",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/kolam-berdiri.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Pengumpulan bambu untuk pagar",
+      "category": "pemasangan-alat",
+      "date": "2026-11-15",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/pengumpulan-bambu.webp",
+        "alt": "Mahasiswa dan warga mengumpulkan bambu di kebun",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/pengumpulan-bambu.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Pemasangan saluran pembuangan",
+      "category": "pemasangan-alat",
+      "date": "2026-11-15",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/saluran-pembuangan.webp",
+        "alt": "Mahasiswa memasang pipa saluran pembuangan di samping kolam bioflok",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/saluran-pembuangan.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Penggalian jalur pipa",
+      "category": "pemasangan-alat",
+      "date": "2026-12-05",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/jalur-pipa.webp",
+        "alt": "Mahasiswa menggali parit untuk jalur pipa",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/jalur-pipa.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Pemasangan atap rangka besi",
+      "category": "pemasangan-alat",
+      "date": "2026-12-05",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/atap-rangka.webp",
+        "alt": "Mahasiswa merakit rangka besi beratap fiber",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/atap-rangka.webp"
+    },
+    {
+      "kind": "foto",
+      "title": "Kolam bioflok di bawah paranet",
+      "category": "pemasangan-alat",
+      "date": "2026-12-05",
+      "image": {
+        "src": "img/dokumentasi/pemasangan-alat/thumb/kolam-paranet.webp",
+        "alt": "Kolam bioflok terpal biru di bawah paranet dengan pagar bambu",
+        "width": 800,
+        "height": 450
+      },
+      "full": "img/dokumentasi/pemasangan-alat/kolam-paranet.webp"
     }
   ]
 }

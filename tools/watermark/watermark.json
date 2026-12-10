@@ -9,6 +9,7 @@
     { "icons": ["tiktok"], "text": "@binadesa.km_itera" }
   ],
   "font": "frontend/static/fonts/poppins-500.woff2",
-  "maxSide": 1920,
-  "quality": 82
+  "maxSide": 1600,
+  "quality": 78,
+  "thumbQuality": 72
 }

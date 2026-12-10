@@ -325,8 +325,17 @@
         const a = list[index];
         const source = a.querySelector(".gallery-media");
         media.replaceChildren(...[...source.childNodes].map((n) => n.cloneNode(true)));
-        media.querySelectorAll("img").forEach((img) => img.removeAttribute("loading"));
+        media.querySelectorAll("img").forEach((img) => {
+          img.removeAttribute("loading");
+          // The grid shows a cropped thumbnail; the lightbox shows the whole photo.
+          if (a.dataset.full) {
+            img.src = a.dataset.full;
+            img.removeAttribute("width");
+            img.removeAttribute("height");
+          }
+        });
         media.classList.toggle("is-video", a.dataset.kind === "video");
+        media.classList.toggle("is-photo", !!a.dataset.full);
         $("[data-lb-count]").textContent = index + 1 + " / " + list.length;
         $("[data-lb-cat]").textContent = nameOf(pane);
         $("[data-lb-title]").textContent = a.dataset.title;

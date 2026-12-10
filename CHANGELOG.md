@@ -6,6 +6,17 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.11.0] - 2026-12-10
+### Ditambahkan
+- Foto dokumentasi asli dari Drive di galeri: 14 foto Sosialisasi (31 Oktober 2026), 11 foto Kunjungan LPPM (25 November 2026), dan 20 foto Pemasangan alat (7 November sampai 5 Desember 2026). Semua sudah diberi watermark dan tanpa metadata lokasi.
+- Thumbnail 800x450 untuk grid galeri (`image.src`) dan foto utuh untuk lightbox serta etalase beranda (field baru `full` di `dokumentasi.json`).
+- Opsi `--thumb` pada alat watermark, dipakai otomatis oleh `make watermark`.
+### Diubah
+- Lightbox menampilkan foto dengan bentuk aslinya, sehingga foto tegak tampil besar di ponsel.
+- Etalase beranda hanya menampilkan foto asli begitu ada kategori yang punya foto; placeholder tidak ikut.
+- Foto dokumentasi disimpan dengan sisi terpanjang 1600 px dan kualitas 78 supaya galeri lebih ringan.
+- Kategori Peresmian, Monev, dan Pelatihan masih memakai placeholder sampai fotonya tersedia.
+
 ## [0.10.3] - 2026-12-10
 ### Diubah
 - Logo Kemendiktisaintek di footer kini lambangnya saja, tanpa tulisan nama kementerian.

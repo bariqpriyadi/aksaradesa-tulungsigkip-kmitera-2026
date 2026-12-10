@@ -278,8 +278,25 @@ type DocCard struct {
 }
 
 // showcaseDocs picks up to n items, taking one from each category in turn so the
-// landing showcase shows every activity instead of only the first one.
+// landing showcase shows every activity instead of only the first one. Once any
+// category has real photos, placeholders are left out.
 func showcaseDocs(groups []content.DocGroup, n int) []DocCard {
+	var withPhotos []content.DocGroup
+	for _, g := range groups {
+		var items []content.DocItem
+		for _, it := range g.Items {
+			if it.Image.Src != "" {
+				items = append(items, it)
+			}
+		}
+		if len(items) > 0 {
+			g.Items = items
+			withPhotos = append(withPhotos, g)
+		}
+	}
+	if len(withPhotos) > 0 {
+		groups = withPhotos
+	}
 	var out []DocCard
 	for i := 0; len(out) < n; i++ {
 		added := false

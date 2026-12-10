@@ -15,7 +15,7 @@
         <ul class="gallery" role="list">
           {{range $i, $it := $g.Items}}{{$id := printf "%s-%d" $g.Slug (add $i 1)}}
           <li class="gallery-item{{if eq .Kind "video"}} is-video{{end}}" id="{{$id}}">
-            <a class="gallery-link" href="{{if .URL}}{{.URL}}{{else if .Image.Src}}{{src .Image.Src}}{{else}}#{{$id}}{{end}}"{{if .URL}} target="_blank" rel="noopener" data-url="{{.URL}}"{{end}} data-open data-kind="{{.Kind}}" data-title="{{.Title}}" data-date="{{date .Date}}">
+            <a class="gallery-link" href="{{if .URL}}{{.URL}}{{else if .Large.Src}}{{src .Large.Src}}{{else}}#{{$id}}{{end}}"{{if .URL}} target="_blank" rel="noopener" data-url="{{.URL}}"{{end}}{{if .Full}} data-full="{{src .Full}}"{{end}} data-open data-kind="{{.Kind}}" data-title="{{.Title}}" data-date="{{date .Date}}">
               <div class="gallery-media">{{template "img" .Image}}{{if eq .Kind "video"}}<span class="video-play">{{icon "play"}}</span>{{end}}</div>
               <span class="gallery-go">{{icon "arrow-right"}}</span>
               <span class="visually-hidden">{{if eq .Kind "video"}}Video: {{end}}{{.Title}}, {{date .Date}}</span>

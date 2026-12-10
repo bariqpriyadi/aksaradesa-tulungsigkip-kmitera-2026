@@ -5,6 +5,8 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+
+	"github.com/bariqpriyadi/aksaradesa-tulungsigkip-kmitera-2026/backend/internal/content"
 )
 
 func newApp(t *testing.T, base string) http.Handler {
@@ -87,5 +89,28 @@ func TestBasePath(t *testing.T) {
 		if !strings.Contains(body, want) {
 			t.Errorf("missing %q", want)
 		}
+	}
+}
+
+func TestShowcaseDocs(t *testing.T) {
+	photo := func(title string) content.DocItem {
+		return content.DocItem{Title: title, Image: content.Image{Src: "img/" + title + ".webp"}}
+	}
+	ph := content.DocItem{Title: "ph"}
+	groups := []content.DocGroup{
+		{DocCategory: content.DocCategory{Slug: "a", Name: "A"}, Items: []content.DocItem{photo("a1"), ph, photo("a2")}},
+		{DocCategory: content.DocCategory{Slug: "b", Name: "B"}, Items: []content.DocItem{ph, ph}},
+		{DocCategory: content.DocCategory{Slug: "c", Name: "C"}, Items: []content.DocItem{photo("c1")}},
+	}
+	var got []string
+	for _, d := range showcaseDocs(groups, 10) {
+		got = append(got, d.Title+"/"+d.CategoryName)
+	}
+	if want := "a1/A c1/C a2/A"; strings.Join(got, " ") != want {
+		t.Errorf("showcaseDocs = %v, want %s (photos only, one category at a time)", got, want)
+	}
+	only := showcaseDocs(groups[1:2], 10)
+	if len(only) != 2 {
+		t.Errorf("without photos showcaseDocs gave %d items, want the 2 placeholders", len(only))
 	}
 }

@@ -19,5 +19,6 @@ build:    ## binary server ke bin/server
 
 IN ?= foto-asli
 OUT ?= frontend/static/img/dokumentasi
-watermark: ## watermark foto dokumentasi (dari akar repo): make watermark IN=foto-asli/pelatihan
-	python3 tools/watermark/watermark.py $(IN) -o $(OUT)
+THUMB ?= 800x450
+watermark: ## watermark foto dan thumbnail galeri: make watermark IN=foto-asli/pelatihan OUT=frontend/static/img/dokumentasi/pelatihan
+	python3 tools/watermark/watermark.py $(IN) -o $(OUT) --thumb $(THUMB)

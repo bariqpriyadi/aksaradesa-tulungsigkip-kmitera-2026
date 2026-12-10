@@ -73,7 +73,7 @@
 
 <section class="showcase" aria-labelledby="dok-title" data-showcase>
   <div class="showcase-stage" aria-hidden="true">
-    {{range $i, $d := .Data.Docs}}<div class="showcase-bg{{if eq $i 0}} is-active{{end}}" data-bg="{{$i}}">{{template "img" $d.Image}}</div>
+    {{range $i, $d := .Data.Docs}}<div class="showcase-bg{{if eq $i 0}} is-active{{end}}" data-bg="{{$i}}">{{template "img" $d.Large}}</div>
     {{end}}
   </div>
   <div class="scrim showcase-scrim"></div>

@@ -6,6 +6,7 @@ dengan bayangan tipis. Foto diputar sesuai EXIF, dikecilkan, lalu disimpan
 sebagai WebP tanpa metadata (lokasi GPS dari kamera ikut terhapus).
 
     python3 tools/watermark/watermark.py FOLDER_ATAU_FOTO... -o FOLDER_KELUAR
+    python3 tools/watermark/watermark.py FOTO... -o FOLDER_KELUAR --thumb 800x450
     python3 tools/watermark/watermark.py --overlay 1920x1080 -o overlay.png
 
 Isi lencana dan nama akun diatur di tools/watermark/watermark.json. Jalankan
@@ -37,6 +38,9 @@ PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"} | HEIC
 MARGIN = 0.04
 LOGO_H = 0.05
 TEXT = 0.022
+# Titik tengah potongan thumbnail foto tegak, dari atas (0) ke bawah (1): sedikit di atas
+# tengah, karena wajah dan spanduk biasanya di sana.
+PORTRAIT_FOCUS = 0.4
 
 
 # ---------- Ikon (geometri sama dengan frontend/icons/*.svg, kotak 24x24) ----------
@@ -152,16 +156,35 @@ def process(src, dst, cfg):
     return im.size
 
 
+def thumbnail(src, dst, cfg, size, focus=None):
+    """Potongan seukuran size (lebar, tinggi) untuk grid galeri, dengan watermark sendiri.
+
+    focus adalah titik tengah potongan dari atas (0) ke bawah (1)."""
+    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
+    if focus is None:
+        focus = 0.5 if im.width >= im.height else PORTRAIT_FOCUS
+    im = ImageOps.fit(im, size, Image.LANCZOS, centering=(0.5, focus)).convert("RGBA")
+    im.alpha_composite(overlay(*size, cfg))
+    im.convert("RGB").save(dst, "WEBP", quality=cfg.get("thumbQuality", cfg["quality"]), method=6)
+    return size
+
+
+def parse_size(text):
+    w, h = (int(v) for v in text.lower().split("x"))
+    return w, h
+
+
 def main():
     ap = argparse.ArgumentParser(description="Beri watermark foto dokumentasi.")
     ap.add_argument("inputs", nargs="*", help="foto atau folder berisi foto")
     ap.add_argument("-o", "--out", required=True, help="folder keluaran (atau file PNG untuk --overlay)")
     ap.add_argument("--overlay", metavar="LEBARxTINGGI", help="hanya buat lapisan watermark PNG transparan, untuk video")
+    ap.add_argument("--thumb", metavar="LEBARxTINGGI", help="buat juga thumbnail terpotong di subfolder thumb/, untuk grid galeri")
     args = ap.parse_args()
     cfg = json.loads(CONFIG.read_text(encoding="utf-8"))
 
     if args.overlay:
-        w, h = (int(v) for v in args.overlay.lower().split("x"))
+        w, h = parse_size(args.overlay)
         overlay(w, h, cfg).save(args.out)
         print(f"{args.out} ({w}x{h})")
         return
@@ -175,6 +198,9 @@ def main():
         sys.exit("tidak ada foto; beri folder atau file .jpg/.png/.webp")
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
+    thumb = parse_size(args.thumb) if args.thumb else None
+    if thumb:
+        (out / "thumb").mkdir(exist_ok=True)
     seen = set()
     for f in files:
         name = out_name(f)
@@ -183,6 +209,8 @@ def main():
         seen.add(name)
         w, h = process(f, out / name, cfg)
         print(f"{f} -> {out / name} ({w}x{h})")
+        if thumb:
+            thumbnail(f, out / "thumb" / name, cfg, thumb)
 
 
 if __name__ == "__main__":
