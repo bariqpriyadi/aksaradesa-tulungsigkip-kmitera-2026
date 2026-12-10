@@ -3,18 +3,24 @@
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Header: transparent over a hero, solid once the page scrolls or the menu opens.
+  // Once the footer comes into view the bar shrinks, since the footer repeats the links.
   const header = document.querySelector("[data-header]");
+  const footer = document.querySelector(".site-footer");
   const toggle = document.querySelector("[data-menu-toggle]");
   const panel = document.querySelector("[data-menu-panel]");
   const subs = [...document.querySelectorAll("[data-sub]")];
   let menuOpen = false;
   const updateHeader = () => {
-    if (!header || !header.classList.contains("is-overlay")) return;
+    if (!header) return;
+    const atFooter = !!footer && window.scrollY > 24 && footer.getBoundingClientRect().top < window.innerHeight;
+    header.classList.toggle("is-compact", atFooter && !menuOpen);
+    if (!header.classList.contains("is-overlay")) return;
     const subOpen = subs.some((li) => li.classList.contains("is-open"));
     header.classList.toggle("is-solid", menuOpen || subOpen || window.scrollY > 24);
   };
   updateHeader();
   addEventListener("scroll", updateHeader, { passive: true });
+  addEventListener("resize", updateHeader, { passive: true });
 
   const setMenu = (open) => {
     menuOpen = open;
