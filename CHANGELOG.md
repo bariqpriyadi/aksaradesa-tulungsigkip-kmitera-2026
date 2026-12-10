@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.10.2] - 2026-12-10
+### Dihapus
+- Dua screenshot uji di `backend/shots/` yang ikut ter-commit di 0.10.1.
+
 ## [0.10.1] - 2026-12-10
 ### Diubah
 - Halaman Personalia rata tengah: judul kelompok, teks kartu, dan baris kartu yang tidak penuh kini berada di tengah.
