@@ -1,33 +1,48 @@
 {{define "content"}}
 {{template "page-head" .}}
-<div class="band band-white docs-band">
+<div class="band band-paper gallery-band">
   <div class="wrap">
-    <nav class="chips" aria-label="Kategori dokumentasi">
-      <ul role="list">
-        <li><a href="#semua" class="chip" data-chip="semua" aria-current="true">Semua</a></li>
-        {{range .Data}}<li><a href="#{{.Slug}}" class="chip" data-chip="{{.Slug}}">{{.Name}}</a></li>
-        {{end}}
-      </ul>
-    </nav>
-    <div id="semua">
-    {{range .Data}}
-    <section class="doc-group" id="{{.Slug}}" data-group="{{.Slug}}" aria-labelledby="g-{{.Slug}}">
-      <h2 id="g-{{.Slug}}">{{.Name}}</h2>
-      <ul class="gallery" role="list">
-        {{range .Items}}
-        <li class="gallery-item{{if eq .Kind "video"}} is-video{{end}}">
-          <figure>
-            {{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener">{{end}}
-            <div class="gallery-media">{{template "img" .Image}}{{if eq .Kind "video"}}<span class="video-play">{{icon "play"}}</span>{{end}}</div>
-            {{if .URL}}</a>{{end}}
-            <figcaption>{{.Title}}<time datetime="{{.Date}}">{{date .Date}}</time></figcaption>
-          </figure>
-        </li>
-        {{end}}
-      </ul>
+    <section class="gallery-panel" aria-label="Galeri dokumentasi" data-gallery>
+      <nav class="gallery-tabs" aria-label="Kategori dokumentasi">
+        <ul role="list">
+          {{range $i, $g := .Data}}<li><a href="#{{$g.Slug}}" data-tab="{{$g.Slug}}"{{if eq $i 0}} aria-current="true"{{end}}>{{$g.Name}}</a></li>
+          {{end}}
+        </ul>
+      </nav>
+      {{range .Data}}{{$g := .}}
+      <section class="gallery-pane" id="{{$g.Slug}}" data-pane="{{$g.Slug}}" aria-labelledby="g-{{$g.Slug}}">
+        <h2 class="gallery-pane-title" id="g-{{$g.Slug}}">{{$g.Name}}</h2>
+        <ul class="gallery" role="list">
+          {{range $i, $it := $g.Items}}{{$id := printf "%s-%d" $g.Slug (add $i 1)}}
+          <li class="gallery-item{{if eq .Kind "video"}} is-video{{end}}" id="{{$id}}">
+            <a class="gallery-link" href="{{if .URL}}{{.URL}}{{else if .Image.Src}}{{src .Image.Src}}{{else}}#{{$id}}{{end}}"{{if .URL}} target="_blank" rel="noopener" data-url="{{.URL}}"{{end}} data-open data-kind="{{.Kind}}" data-title="{{.Title}}" data-date="{{date .Date}}">
+              <div class="gallery-media">{{template "img" .Image}}{{if eq .Kind "video"}}<span class="video-play">{{icon "play"}}</span>{{end}}</div>
+              <span class="gallery-go">{{icon "arrow-right"}}</span>
+              <span class="visually-hidden">{{if eq .Kind "video"}}Video: {{end}}{{.Title}}, {{date .Date}}</span>
+            </a>
+          </li>{{end}}
+        </ul>
+      </section>
+      {{end}}
     </section>
-    {{end}}
-    </div>
   </div>
 </div>
+
+<dialog class="lightbox" aria-labelledby="lb-title" data-lightbox>
+  <div class="lightbox-bar">
+    <p class="lightbox-count" data-lb-count></p>
+    <button type="button" class="lightbox-btn" data-lb-close aria-label="Tutup pratinjau">{{icon "close"}}</button>
+  </div>
+  <figure class="lightbox-figure">
+    <div class="lightbox-media" data-lb-media></div>
+    <figcaption class="lightbox-caption">
+      <span class="lightbox-cat" data-lb-cat></span>
+      <span class="lightbox-title" id="lb-title" data-lb-title></span>
+      <span class="lightbox-date" data-lb-date></span>
+      <a class="btn btn-light btn-small" data-lb-link target="_blank" rel="noopener" hidden>Tonton video {{icon "arrow-up-right"}}</a>
+    </figcaption>
+  </figure>
+  <button type="button" class="lightbox-btn lightbox-prev" data-lb-step="-1" aria-label="Sebelumnya">{{icon "arrow-left"}}</button>
+  <button type="button" class="lightbox-btn lightbox-next" data-lb-step="1" aria-label="Berikutnya">{{icon "arrow-right"}}</button>
+</dialog>
 {{end}}

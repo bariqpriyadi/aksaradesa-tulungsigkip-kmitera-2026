@@ -6,7 +6,22 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
-## [0.3.0] - 2026-12-11
+## [0.4.0] - 2026-12-10
+### Ditambahkan
+- Halaman Dokumentasi bergaya galeri PIONIR UGM: satu panel berbingkai berisi tab kategori, grid foto 16:9 tiga kolom (satu kolom di ponsel), dan nomor halaman di kanan bawah. Setiap halaman berisi sembilan item.
+- Tombol panah kecil di pojok kanan bawah setiap foto.
+- Pratinjau layar penuh (lightbox) saat foto diklik: nomor urut, kategori, judul, tanggal, panah sebelumnya dan berikutnya, tombol tutup, serta tombol "Tonton video" bila item video punya tautan. Bisa dioperasikan dengan tombol panah kiri, kanan, dan Esc.
+- Alamat bisa menunjuk kategori (`#pelatihan`) atau satu item (`#pelatihan-12`); halaman galeri ikut menyesuaikan.
+- Data contoh dokumentasi diperbanyak menjadi 75 item agar nomor halaman terlihat, dengan tanggal per kegiatan.
+### Diubah
+- Showcase dokumentasi di beranda mengambil item bergiliran dari setiap kategori, bukan sepuluh item pertama.
+- Tanpa JavaScript, semua kategori tetap tampil berurutan lengkap dengan judulnya.
+### Diperbaiki
+- Tanggal entri 0.2.0 sampai 0.3.0 di changelog ini (sebelumnya tertulis 2026-12-11).
+### Dihapus
+- Chip filter dan daftar per kategori yang lama di halaman Dokumentasi.
+
+## [0.3.0] - 2026-12-10
 ### Ditambahkan
 - Navigasi seluruh situs di footer: kolom Jelajahi (enam halaman utama) dan kolom Tentang (sepuluh halaman rincian).
 ### Diubah
@@ -14,7 +29,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - Label tautan situs web di data media sosial menjadi "Laman".
 - Di ponsel, kolom Jelajahi dan Tentang tampil berdampingan.
 
-## [0.2.1] - 2026-12-11
+## [0.2.1] - 2026-12-10
 ### Ditambahkan
 - Panah sebelumnya dan berikutnya di showcase dokumentasi beranda; berputar dari foto terakhir ke pertama dan sebaliknya.
 ### Diubah
@@ -23,7 +38,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 ### Dihapus
 - Tombol jeda dan putar di showcase dokumentasi. Rotasi otomatis tetap berhenti saat kursor atau fokus ada di section.
 
-## [0.2.0] - 2026-12-11
+## [0.2.0] - 2026-12-10
 ### Ditambahkan
 - Dokumentasi di beranda jadi seperti layar pemilihan karakter: foto terpilih menjadi latar section, daftar thumbnail untuk memilih, titik sebagai indikator, berganti otomatis tiap 5 detik dengan tombol jeda. Berhenti saat disentuh kursor atau fokus, dan tidak berputar jika pengguna memilih kurangi gerakan.
 - Tombol Belanja di setiap produk hasil desa di beranda.

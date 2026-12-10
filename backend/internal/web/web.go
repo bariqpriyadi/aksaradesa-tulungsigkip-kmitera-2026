@@ -241,6 +241,25 @@ type DocCard struct {
 	CategoryName string
 }
 
+// showcaseDocs picks up to n items, taking one from each category in turn so the
+// landing showcase shows every activity instead of only the first one.
+func showcaseDocs(groups []content.DocGroup, n int) []DocCard {
+	var out []DocCard
+	for i := 0; len(out) < n; i++ {
+		added := false
+		for _, g := range groups {
+			if i < len(g.Items) && len(out) < n {
+				out = append(out, DocCard{DocItem: g.Items[i], CategoryName: g.Name})
+				added = true
+			}
+		}
+		if !added {
+			break
+		}
+	}
+	return out
+}
+
 func (a *App) home(w http.ResponseWriter, r *http.Request, y *content.Year) (string, *Page, error) {
 	p := a.page(y, fmt.Sprintf("/%d/", y.Year), "beranda", "", "")
 	p.Overlay = true
@@ -248,18 +267,7 @@ func (a *App) home(w http.ResponseWriter, r *http.Request, y *content.Year) (str
 	if len(cards) > 3 {
 		cards = cards[:3]
 	}
-	names := map[string]string{}
-	for _, c := range y.Docs.Categories {
-		names[c.Slug] = c.Name
-	}
-	var docs []DocCard
-	for _, it := range y.Docs.Items {
-		if len(docs) == 10 {
-			break
-		}
-		docs = append(docs, DocCard{DocItem: it, CategoryName: names[it.Category]})
-	}
-	p.Data = homeData{News: cards, Docs: docs}
+	p.Data = homeData{News: cards, Docs: showcaseDocs(y.Docs.Groups(), 10)}
 	return "home", p, nil
 }
 

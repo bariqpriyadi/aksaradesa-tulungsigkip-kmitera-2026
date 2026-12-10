@@ -99,20 +99,126 @@
     start();
   }
 
-  // Documentation chips: show one category at a time.
-  const chips = document.querySelectorAll("[data-chip]");
-  const groups = document.querySelectorAll("[data-group]");
-  if (chips.length && groups.length) {
-    const show = (slug, push) => {
-      if (![...chips].some((c) => c.dataset.chip === slug)) slug = "semua";
-      chips.forEach((c) => c.setAttribute("aria-current", String(c.dataset.chip === slug)));
-      groups.forEach((g) => { g.hidden = slug !== "semua" && g.dataset.group !== slug; });
-      if (push) history.replaceState(null, "", slug === "semua" ? location.pathname : "#" + slug);
+  // Documentation gallery: one category at a time, nine items per page, and a lightbox
+  // that steps through the open category. Without JavaScript every item is listed.
+  const gallery = document.querySelector("[data-gallery]");
+  if (gallery) {
+    const PER_PAGE = 9;
+    const tabs = [...gallery.querySelectorAll("[data-tab]")];
+    const panes = [...gallery.querySelectorAll("[data-pane]")];
+    const itemsOf = (pane) => [...pane.querySelectorAll(".gallery-item")];
+    const nameOf = (pane) => pane.querySelector(".gallery-pane-title").textContent;
+
+    const setPage = (pane, page, scroll) => {
+      const items = itemsOf(pane);
+      const pages = Math.max(1, Math.ceil(items.length / PER_PAGE));
+      page = Math.min(Math.max(page, 0), pages - 1);
+      items.forEach((li, i) => { li.hidden = Math.floor(i / PER_PAGE) !== page; });
+      pane.querySelectorAll("[data-page]").forEach((b) => {
+        if (Number(b.dataset.page) === page) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+      if (scroll && gallery.getBoundingClientRect().top < 0) {
+        gallery.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+      }
     };
-    chips.forEach((c) => c.addEventListener("click", (e) => {
+
+    panes.forEach((pane) => {
+      const pages = Math.ceil(itemsOf(pane).length / PER_PAGE);
+      if (pages > 1) {
+        const nav = document.createElement("nav");
+        nav.className = "gallery-pager";
+        nav.setAttribute("aria-label", "Halaman " + nameOf(pane));
+        const ul = document.createElement("ul");
+        ul.setAttribute("role", "list");
+        for (let i = 0; i < pages; i++) {
+          const li = document.createElement("li");
+          const b = document.createElement("button");
+          b.type = "button";
+          b.dataset.page = i;
+          b.textContent = i + 1;
+          b.setAttribute("aria-label", "Halaman " + (i + 1));
+          b.addEventListener("click", () => setPage(pane, i, true));
+          li.append(b);
+          ul.append(li);
+        }
+        nav.append(ul);
+        pane.append(nav);
+      }
+      setPage(pane, 0, false);
+    });
+
+    const select = (slug, push) => {
+      const pane = panes.find((p) => p.dataset.pane === slug) || panes[0];
+      panes.forEach((p) => { p.hidden = p !== pane; });
+      tabs.forEach((t) => {
+        if (t.dataset.tab === pane.dataset.pane) t.setAttribute("aria-current", "true");
+        else t.removeAttribute("aria-current");
+      });
+      if (push) history.replaceState(null, "", "#" + pane.dataset.pane);
+    };
+    tabs.forEach((t) => t.addEventListener("click", (e) => {
       e.preventDefault();
-      show(c.dataset.chip, true);
+      select(t.dataset.tab, true);
     }));
-    show(location.hash.slice(1) || "semua", false);
+
+    // The address may name a category (#pelatihan) or one item (#pelatihan-12).
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const startPane = target && target.closest("[data-pane]");
+    select(startPane ? startPane.dataset.pane : "", false);
+    if (startPane && target.classList.contains("gallery-item")) {
+      setPage(startPane, Math.floor(itemsOf(startPane).indexOf(target) / PER_PAGE), false);
+    }
+    gallery.dataset.ready = "";
+
+    const lb = document.querySelector("[data-lightbox]");
+    if (lb && typeof lb.showModal === "function") {
+      const $ = (sel) => lb.querySelector(sel);
+      const media = $("[data-lb-media]"), link = $("[data-lb-link]");
+      const arrows = lb.querySelectorAll("[data-lb-step]");
+      let list = [], index = 0, pane = null;
+
+      const render = () => {
+        const a = list[index];
+        const source = a.querySelector(".gallery-media");
+        media.replaceChildren(...[...source.childNodes].map((n) => n.cloneNode(true)));
+        media.querySelectorAll("img").forEach((img) => img.removeAttribute("loading"));
+        media.classList.toggle("is-video", a.dataset.kind === "video");
+        $("[data-lb-count]").textContent = index + 1 + " / " + list.length;
+        $("[data-lb-cat]").textContent = nameOf(pane);
+        $("[data-lb-title]").textContent = a.dataset.title;
+        $("[data-lb-date]").textContent = a.dataset.date;
+        link.hidden = !a.dataset.url;
+        if (a.dataset.url) link.href = a.dataset.url;
+        arrows.forEach((b) => { b.hidden = list.length < 2; });
+        // Keep the grid on the page of the item shown, so closing lands on it.
+        setPage(pane, Math.floor(index / PER_PAGE), false);
+      };
+      const step = (d) => { index = (index + d + list.length) % list.length; render(); };
+
+      gallery.addEventListener("click", (e) => {
+        const a = e.target.closest("[data-open]");
+        if (!a || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        pane = a.closest("[data-pane]");
+        list = [...pane.querySelectorAll("[data-open]")];
+        index = list.indexOf(a);
+        render();
+        lb.showModal();
+      });
+      arrows.forEach((b) => b.addEventListener("click", () => step(Number(b.dataset.lbStep))));
+      $("[data-lb-close]").addEventListener("click", () => lb.close());
+      lb.addEventListener("click", (e) => {
+        if (e.target === lb || e.target.classList.contains("lightbox-figure")) lb.close();
+      });
+      lb.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+      });
+      lb.addEventListener("close", () => {
+        media.replaceChildren();
+        if (list[index]) list[index].focus();
+      });
+    }
   }
 })();
