@@ -6,6 +6,14 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.3.0] - 2026-12-11
+### Ditambahkan
+- Navigasi seluruh situs di footer: kolom Jelajahi (enam halaman utama) dan kolom Tentang (sepuluh halaman rincian).
+### Diubah
+- Media sosial di footer hanya berupa ikon, satu baris per organisasi. Setiap ikon punya label untuk pembaca layar dan tooltip.
+- Label tautan situs web di data media sosial menjadi "Laman".
+- Di ponsel, kolom Jelajahi dan Tentang tampil berdampingan.
+
 ## [0.2.1] - 2026-12-11
 ### Ditambahkan
 - Panah sebelumnya dan berikutnya di showcase dokumentasi beranda; berputar dari foto terakhir ke pertama dan sebaliknya.

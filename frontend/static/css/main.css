@@ -559,17 +559,28 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 @media (min-width: 72em) { .lockup { margin-left: auto; } }
 
 .footer-main { background: var(--ink); color: var(--white); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; }
-.footer-grid { display: grid; gap: 2.5rem; }
-@media (min-width: 40em) { .footer-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 56em) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 80em) { .footer-grid { grid-template-columns: 1.6fr repeat(5, 1fr); } }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
+.footer-address, .footer-social { grid-column: 1 / -1; }
+@media (min-width: 64em) { .footer-address, .footer-social { grid-column: auto; } }
+@media (min-width: 40em) { .footer-grid { gap: 3rem 2.5rem; } }
+@media (min-width: 64em) { .footer-grid { grid-template-columns: 1.3fr .8fr 1.3fr 1.5fr; } }
 .footer-grid h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 1rem; }
 .footer-address address { color: rgba(255, 255, 255, .8); line-height: 1.75; }
 .footer-address .link-arrow { margin-top: 1rem; }
 .footer-links { list-style: none; margin: 0; padding: 0; }
 .footer-links li + li { margin-top: .625rem; }
-.footer-links a { display: inline-flex; align-items: center; gap: .625rem; color: rgba(255, 255, 255, .8); text-decoration: none; }
+.footer-links a { color: rgba(255, 255, 255, .8); text-decoration: none; }
 .footer-links a:hover { color: var(--white); text-decoration: underline; }
+
+.social-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.social-groups > li { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: .5rem; }
+.social-groups h3 { font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, .8); }
+.social-icons { display: flex; list-style: none; margin: 0 0 0 -.5rem; padding: 0; }
+.social-icons a {
+  display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  color: rgba(255, 255, 255, .85); transition: background-color .15s var(--ease), color .15s var(--ease);
+}
+.social-icons a:hover { background: rgba(255, 255, 255, .12); color: var(--white); }
 .footer-bottom {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem;
   margin-top: clamp(3rem, 5vw, 4rem); padding-top: 1.5rem;
