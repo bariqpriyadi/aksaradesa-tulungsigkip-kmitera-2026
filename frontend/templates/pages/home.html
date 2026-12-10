@@ -30,7 +30,6 @@
   <div class="wrap">
     <div class="band-head">
       <h2 id="produk-title" class="display">{{$h.Products.Title}}</h2>
-      <a class="link-arrow" href="{{url (printf "%sprogram/#belanja" $base)}}">Belanja produk desa{{icon "arrow-right"}}</a>
     </div>
     <ul class="product-row" role="list" data-products>
       {{range $h.Products.Items}}{{$photos := .Photos}}
@@ -38,8 +37,8 @@
         <div class="product-media" data-product-media>
           <div class="product-slides" data-slides>
             {{range $i, $im := $photos}}<div class="product-slide{{if eq $i 0}} is-active{{end}}"{{if $i}} aria-hidden="true"{{end}}>{{template "img" $im}}</div>{{end}}
+            {{if gt (len $photos) 1}}<span class="product-dots" aria-hidden="true">{{range $i, $im := $photos}}<i{{if eq $i 0}} class="is-active"{{end}}></i>{{end}}</span>{{end}}
           </div>
-          {{if gt (len $photos) 1}}<span class="product-dots" aria-hidden="true">{{range $i, $im := $photos}}<i{{if eq $i 0}} class="is-active"{{end}}></i>{{end}}</span>{{end}}
           {{if .Summary}}<div class="product-info" data-product-info>
             <p>{{.Summary}}</p>
             {{if .Price}}<p class="product-price">{{.Price}}</p>{{end}}
@@ -51,6 +50,9 @@
       </li>
       {{end}}
     </ul>
+    <div class="band-foot product-foot">
+      <a class="btn btn-light-outline" href="{{url (printf "%sprogram/#belanja" $base)}}">Belanja produk desa{{icon "arrow-right"}}</a>
+    </div>
   </div>
   <div class="product-dim" data-product-dim hidden></div>
 </section>

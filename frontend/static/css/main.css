@@ -315,8 +315,9 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .product-media { aspect-ratio: 4 / 5; }
 .product h3 { margin-top: 1.125rem; font-size: 1.1875rem; }
 .product { display: flex; flex-direction: column; }
-.product-source { margin-top: .25rem; color: var(--leaf); font-size: .9375rem; }
-.product .btn { margin-top: 1.25rem; align-self: flex-start; }
+.product-source { margin-top: .25rem; margin-bottom: 1.25rem; color: var(--leaf); font-size: .9375rem; }
+/* Buttons sit on one line across a row, even when a name or source wraps. */
+.product .btn { margin-top: auto; align-self: stretch; }
 
 /* Product popup: on hover or focus the card lifts in place above a dimmed page, shows a
    short description and rotates its photos. Nothing around it moves. */
@@ -326,8 +327,9 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .product-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); }
 .product-slide.is-active { opacity: 1; }
 .product-slide > img, .product-slide > .ph { width: 100%; height: 100%; object-fit: cover; }
+/* The dots sit at the bottom centre of the photo, just above the description. */
 .product-dots {
-  position: absolute; top: .75rem; right: .75rem; display: flex; gap: .3rem;
+  position: absolute; bottom: .75rem; left: 50%; translate: -50% 0; display: flex; gap: .3rem;
   opacity: 0; transition: opacity .25s var(--ease);
 }
 .product-dots i {
@@ -350,6 +352,9 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 }
 .product-dim.is-visible { opacity: 1; pointer-events: auto; }
 @media (max-width: 55.99em) {
+  /* Two narrow columns: everything centred. Wide screens keep the text left-aligned. */
+  .product, .product-info { text-align: center; }
+  .product-foot .btn { width: 100%; }
   .product.is-open { scale: 1.03; }
   .product-info { padding: .75rem; font-size: .8125rem; line-height: 1.45; }
 }

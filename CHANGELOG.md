@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.7.2] - 2026-12-10
+### Diubah
+- Titik penanda foto produk pindah ke tengah bawah foto.
+- Tombol Belanja di kartu produk selebar kartu dan sejajar di setiap baris, walau nama sumber produk memakai dua baris.
+- Teks kartu produk rata kiri di desktop dan rata tengah di ponsel dan tablet (di bawah 896 px), karena kartunya sempit.
+- Tombol "Belanja produk desa" pindah dari samping judul ke bawah daftar produk, berbentuk tombol garis tepi; di ponsel selebar konten.
+
 ## [0.7.1] - 2026-12-10
 ### Ditambahkan
 - Tautan Instagram Sosmas KM-ITERA di grup KM-ITERA pada footer (alamat masih `#`).
