@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.9.2] - 2026-12-10
+### Ditambahkan
+- Pengaturan `layout` di `tools/watermark/watermark.json`: `stack` (satu akun per baris) atau `row` (sebaris).
+### Diubah
+- Watermark memakai akun asli Bina Desa: Instagram `@aksara.desa_tulungsingkip` dan TikTok `@binadesa.km_itera`, bertumpuk dua baris di kiri bawah. Versi sebaris memakan 71% lebar foto tegak, jadi dipilih bertumpuk untuk semua foto agar seragam.
+- Tautan Instagram dan TikTok Bina Desa di footer kini mengarah ke akun tersebut dan terbuka di tab baru.
+
 ## [0.9.1] - 2026-12-10
 ### Diubah
 - Watermark: logo ITERA dan Bina Desa kini putih polos tanpa lencana, sedikit lebih besar (5% sisi terpendek foto), dengan bayangan tipis yang sama seperti teks nama akun.

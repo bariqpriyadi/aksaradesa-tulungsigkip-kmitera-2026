@@ -69,13 +69,13 @@ Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
 
 ## Watermark dokumentasi
 
-Setiap foto dokumentasi diberi logo ITERA dan Bina Desa berwarna putih di kiri atas, serta ikon Instagram dan TikTok dengan nama akun Bina Desa di kiri bawah. Semua tanda putih diberi bayangan tipis agar tetap terbaca di foto yang terang. Watermark menyatu dengan file, jadi ikut terbawa saat foto diunduh.
+Setiap foto dokumentasi diberi logo ITERA dan Bina Desa berwarna putih di kiri atas, serta akun Instagram dan TikTok Bina Desa beserta ikonnya di kiri bawah, satu akun per baris. Semua tanda putih diberi bayangan tipis agar tetap terbaca di foto yang terang. Watermark menyatu dengan file, jadi ikut terbawa saat foto diunduh.
 
 1. Taruh foto asli di `foto-asli/` (diabaikan git), boleh dalam subfolder per kategori.
 2. Jalankan dari akar repo: `make watermark IN=foto-asli/pelatihan OUT=frontend/static/img/dokumentasi/pelatihan`.
 3. Hasilnya WebP dengan sisi terpanjang 1920 px, sudah diputar sesuai kamera, dan tanpa metadata (lokasi GPS ikut terhapus). Pakai path hasilnya di `dokumentasi.json`.
 
-Logo, nama akun, font, ukuran maksimum, dan kualitas diatur di `tools/watermark/watermark.json`. Untuk video, buat lapisan watermark seukuran video lalu tempelkan dengan ffmpeg sebelum diunggah:
+Logo, nama akun, font, ukuran maksimum, dan kualitas diatur di `tools/watermark/watermark.json`. `layout` bernilai `stack` (satu akun per baris, akun pertama paling atas) atau `row` (semua akun dalam satu baris). Untuk video, buat lapisan watermark seukuran video lalu tempelkan dengan ffmpeg sebelum diunggah:
 
 ```bash
 python3 tools/watermark/watermark.py --overlay 1920x1080 -o overlay.png

@@ -96,20 +96,27 @@ def overlay(width, height, cfg):
         marks.alpha_composite(solid, (x, m))
         x += im.width + round(lh * 0.35)
 
-    # Ikon media sosial dan nama akun di kiri bawah.
+    # Ikon media sosial dan nama akun di kiri bawah: "stack" satu akun per baris
+    # (akun pertama paling atas), "row" semua akun dalam satu baris.
     fs = round(TEXT * base)
     font = ImageFont.truetype(str(ROOT / cfg["font"]), fs)
     isz = round(fs * 1.15)
     draw = ImageDraw.Draw(marks)
-    y_mid = height - m - isz / 2
+    handles = cfg["handles"]
+    stack = cfg.get("layout", "stack") == "stack"
+    line = round(fs * 1.75)
+    y_mid = height - m - isz / 2 - (len(handles) - 1) * line * stack
     x = m
-    for group in cfg["handles"]:
+    for group in handles:
         for name in group["icons"]:
             marks.alpha_composite(icon(name, isz, white), (round(x), round(y_mid - isz / 2)))
             x += isz + fs * 0.3
         x += fs * 0.15
         draw.text((x, y_mid), group["text"], font=font, fill=white, anchor="lm")
-        x += draw.textlength(group["text"], font=font) + fs * 1.4
+        if stack:
+            x, y_mid = m, y_mid + line
+        else:
+            x += draw.textlength(group["text"], font=font) + fs * 1.4
 
     # Bayangan tipis di bawah semua tanda putih agar tetap terbaca di latar terang.
     shadow = Image.new("RGBA", (width, height), (14, 20, 17, 0))
