@@ -6,6 +6,12 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.10.1] - 2026-12-10
+### Diubah
+- Halaman Personalia rata tengah: judul kelompok, teks kartu, dan baris kartu yang tidak penuh kini berada di tengah.
+### Ditambahkan
+- Alat watermark membaca foto HEIC dari iPhone bila `pillow-heif` terpasang, dan memberi peringatan bila belum.
+
 ## [0.10.0] - 2026-12-10
 ### Ditambahkan
 - Kolom `group` pada data personalia. Halaman Personalia kini memisahkan Dosen dan Mahasiswa ke section masing-masing dengan latar kertas dan putih bergantian, berurutan sesuai kemunculan pertama kelompok di data.

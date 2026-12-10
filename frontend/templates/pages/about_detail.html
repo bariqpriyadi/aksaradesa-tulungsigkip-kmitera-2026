@@ -8,7 +8,7 @@
     </div>
   </div>
   {{range $gi, $g := $s.PeopleGroups}}
-  <section class="band {{if odd $gi}}band-white{{else}}band-paper{{end}}" id="personalia-{{$gi}}" aria-labelledby="personalia-{{$gi}}-title">
+  <section class="band people-group {{if odd $gi}}band-white{{else}}band-paper{{end}}" id="personalia-{{$gi}}" aria-labelledby="personalia-{{$gi}}-title">
     <div class="wrap">
       <h2 id="personalia-{{$gi}}-title" class="display">{{or $g.Title "Daftar personalia"}}</h2>
       <ul class="people" role="list">{{range $g.People}}{{template "person" .}}{{end}}</ul>

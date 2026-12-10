@@ -18,7 +18,7 @@ Butuh Go 1.22 atau lebih baru.
 make dev      # http://localhost:8080, template dan data dimuat ulang tiap request
 make test     # gofmt, go vet, go test
 make pages    # ekspor statis seperti di GitHub Pages ke dist/
-make watermark IN=foto-asli/pelatihan   # watermark foto dokumentasi, butuh Python 3 + Pillow
+make watermark IN=foto-asli/pelatihan   # watermark foto dokumentasi, butuh Python 3 + Pillow (+ pillow-heif untuk HEIC)
 ```
 
 ## Struktur

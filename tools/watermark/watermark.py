@@ -9,7 +9,8 @@ sebagai WebP tanpa metadata (lokasi GPS dari kamera ikut terhapus).
     python3 tools/watermark/watermark.py --overlay 1920x1080 -o overlay.png
 
 Isi lencana dan nama akun diatur di tools/watermark/watermark.json. Jalankan
-dari akar repo; butuh Python 3 dan Pillow dengan dukungan WebP.
+dari akar repo; butuh Python 3 dan Pillow dengan dukungan WebP, ditambah
+pillow-heif untuk foto HEIC dari iPhone.
 """
 
 import argparse
@@ -21,9 +22,16 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
+try:  # foto iPhone (HEIC) butuh pillow-heif: pip install pillow-heif
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+    HEIC = {".heic", ".heif"}
+except ImportError:
+    HEIC = set()
+
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = Path(__file__).with_name("watermark.json")
-PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"}
+PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"} | HEIC
 
 # Ukuran relatif terhadap sisi terpendek foto, supaya sama di foto mendatar dan tegak.
 MARGIN = 0.04
@@ -161,6 +169,8 @@ def main():
     files = []
     for p in map(Path, args.inputs):
         files += sorted(f for f in p.rglob("*") if f.suffix.lower() in PHOTO_EXT) if p.is_dir() else [p]
+    if not HEIC and any(f.suffix.lower() in {".heic", ".heif"} for p in map(Path, args.inputs) for f in (p.rglob("*") if p.is_dir() else [p])):
+        print("peringatan: foto HEIC dilewati; pasang dulu: pip install pillow-heif", file=sys.stderr)
     if not files:
         sys.exit("tidak ada foto; beri folder atau file .jpg/.png/.webp")
     out = Path(args.out)

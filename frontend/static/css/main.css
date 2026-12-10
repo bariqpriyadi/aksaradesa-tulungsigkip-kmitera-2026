@@ -486,6 +486,11 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .person h3 { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.35; letter-spacing: 0; }
 .person-role { margin-top: .25rem; font-size: .9375rem; font-weight: 500; color: var(--green); }
 .person-unit { font-size: .875rem; color: var(--ink-soft); }
+/* Personalia page: headings, cards and an unfilled last row are all centred. */
+.people-group { text-align: center; }
+.people-group .people { display: flex; flex-wrap: wrap; justify-content: center; }
+.people-group .person { flex: 0 0 calc((100% - 1.25rem) / 2); }
+@media (min-width: 56em) { .people-group .person { flex-basis: calc((100% - 3 * 1.5rem) / 4); } }
 
 .partners { display: grid; gap: 0; margin-top: 2.5rem; }
 .partner { display: grid; gap: 1.5rem; padding-block: 2rem; border-top: 1px solid var(--ink); }
