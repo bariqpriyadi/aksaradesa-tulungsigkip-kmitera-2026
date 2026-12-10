@@ -318,6 +318,8 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .product h3 { margin-top: 1.125rem; font-size: 1.1875rem; }
 .product { display: flex; flex-direction: column; }
 .product-source { margin-top: .25rem; margin-bottom: 1.25rem; color: var(--leaf); font-size: .9375rem; }
+.product-source:has(+ .product-price) { margin-bottom: .5rem; }
+.product-price { margin-bottom: 1.25rem; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
 /* Buttons sit on one line across a row, even when a name or source wraps. */
 .product .btn { margin-top: auto; align-self: stretch; }
 
@@ -345,7 +347,6 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
   translate: 0 100%; transition: translate .35s var(--ease);
 }
 .product-info p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
-.product-info .product-price { margin-top: .5rem; font-weight: 600; color: var(--green); }
 .product.is-open .product-info { translate: 0 0; }
 .product.is-open .product-dots { opacity: 1; }
 .product-dim {

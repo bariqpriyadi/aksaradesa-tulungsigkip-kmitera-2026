@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.11.2] - 2026-12-10
+### Diubah
+- Harga produk tampil langsung di kartu, di bawah nama dan asal produk, bukan lagi di dalam penjelasan yang muncul saat kartu disorot. Berlaku di beranda dan di section Belanja halaman Program.
+
 ## [0.11.1] - 2026-12-10
 ### Diubah
 - Menu ponsel lebih bersih: tanpa panah di tautan, dan tombol submenu tinggal tanda panah bawah tanpa lingkaran.

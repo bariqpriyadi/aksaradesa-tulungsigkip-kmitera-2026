@@ -71,11 +71,11 @@
       </div>
       {{if .Summary}}<div class="product-info" data-product-info>
         <p>{{.Summary}}</p>
-        {{if .Price}}<p class="product-price">{{.Price}}</p>{{end}}
       </div>{{end}}
     </div>
     <h3>{{.Name}}</h3>
     <p class="product-source">{{.Source}}</p>
+    {{if .Price}}<p class="product-price">{{.Price}}</p>{{end}}
     <a class="btn btn-light btn-small" href="{{or .URL "#"}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon "bag"}}Belanja<span class="visually-hidden"> {{.Name}}</span></a>
   </li>
   {{end}}
