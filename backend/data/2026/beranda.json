@@ -27,6 +27,7 @@
       {
         "name": "Lele segar",
         "source": "Kolam lele bioflok",
+        "url": "#",
         "image": {
           "alt": "Foto lele segar",
           "tone": "leaf"
@@ -35,6 +36,7 @@
       {
         "name": "Abon lele",
         "source": "Olahan lele",
+        "url": "#",
         "image": {
           "alt": "Foto abon lele",
           "tone": "sand"
@@ -43,6 +45,7 @@
       {
         "name": "Nugget lele",
         "source": "Olahan lele",
+        "url": "#",
         "image": {
           "alt": "Foto nugget lele",
           "tone": "paper"
@@ -51,6 +54,7 @@
       {
         "name": "Sayur hidroponik",
         "source": "Kelompok Wanita Tani",
+        "url": "#",
         "image": {
           "alt": "Foto sayur hidroponik",
           "tone": "leaf"

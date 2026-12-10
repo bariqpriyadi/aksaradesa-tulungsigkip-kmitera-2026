@@ -163,6 +163,26 @@
           "icon": "instagram"
         }
       ]
+    },
+    {
+      "name": "KM ITERA",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "#",
+          "icon": "instagram"
+        },
+        {
+          "label": "TikTok",
+          "url": "#",
+          "icon": "tiktok"
+        },
+        {
+          "label": "YouTube",
+          "url": "#",
+          "icon": "youtube"
+        }
+      ]
     }
   ]
 }

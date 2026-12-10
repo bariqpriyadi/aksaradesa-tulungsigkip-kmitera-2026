@@ -6,6 +6,19 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.2.0] - 2026-12-11
+### Ditambahkan
+- Dokumentasi di beranda jadi seperti layar pemilihan karakter: foto terpilih menjadi latar section, daftar thumbnail untuk memilih, titik sebagai indikator, berganti otomatis tiap 5 detik dengan tombol jeda. Berhenti saat disentuh kursor atau fokus, dan tidak berputar jika pengguna memilih kurangi gerakan.
+- Tombol Belanja di setiap produk hasil desa di beranda.
+- Kolom media sosial KM ITERA di footer, paling kanan.
+### Diubah
+- Footer dibuka dengan garis hijau dan pita logo berwarna kertas supaya tidak menyatu dengan section terakhir halaman.
+- Section Jelajah Desa di halaman Program berlatar putih.
+- Footer memakai 3 kolom di layar sedang dan 6 kolom di layar lebar.
+### Dihapus
+- Garis pemisah antarlogo di navbar.
+- Scrollbar dan tombol panah di galeri dokumentasi beranda.
+
 ## [0.1.0] - 2026-12-10
 ### Ditambahkan
 - Website Aksara Peduli Kemdiktisaintek ITERA 2026: Beranda, Tentang (dengan 10 halaman rincian), Program, Panduan & FAQ, Berita, dan Dokumentasi.

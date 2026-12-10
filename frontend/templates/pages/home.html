@@ -38,6 +38,7 @@
         <div class="product-media">{{template "img" .Image}}</div>
         <h3>{{.Name}}</h3>
         <p>{{.Source}}</p>
+        <a class="btn btn-light btn-small" href="{{or .URL "#"}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon "bag"}}Belanja<span class="visually-hidden"> {{.Name}}</span></a>
       </li>
       {{end}}
     </ul>
@@ -58,26 +59,39 @@
   </div>
 </section>
 
-<section class="band band-ink band-scroller" aria-labelledby="dok-title">
-  <div class="wrap band-head">
-    <h2 id="dok-title" class="display">Dokumentasi</h2>
-    <div class="scroller-nav">
-      <button type="button" class="icon-btn" data-scroll="-1" aria-label="Foto sebelumnya">{{icon "arrow-left"}}</button>
-      <button type="button" class="icon-btn" data-scroll="1" aria-label="Foto berikutnya">{{icon "arrow-right"}}</button>
-    </div>
-  </div>
-  <ul class="scroller" role="list" data-scroller tabindex="0" aria-label="Galeri dokumentasi">
-    {{range .Data.Docs}}
-    <li>
-      <figure>
-        {{template "img" .Image}}
-        <figcaption>{{.Title}}</figcaption>
-      </figure>
-    </li>
+<section class="showcase" aria-labelledby="dok-title" data-showcase>
+  <div class="showcase-stage" aria-hidden="true">
+    {{range $i, $d := .Data.Docs}}<div class="showcase-bg{{if eq $i 0}} is-active{{end}}" data-bg="{{$i}}">{{template "img" $d.Image}}</div>
     {{end}}
-  </ul>
-  <div class="wrap band-foot">
-    <a class="btn btn-light-outline" href="{{url (printf "%sdokumentasi/" $base)}}">Lihat semua dokumentasi{{icon "arrow-right"}}</a>
+  </div>
+  <div class="scrim showcase-scrim"></div>
+  <div class="wrap showcase-inner">
+    <div class="showcase-head">
+      <h2 id="dok-title" class="display">Dokumentasi</h2>
+      <a class="btn btn-light-outline" href="{{url (printf "%sdokumentasi/" $base)}}">Lihat semua dokumentasi{{icon "arrow-right"}}</a>
+    </div>
+    <div class="showcase-info" aria-live="polite">
+      {{range $i, $d := .Data.Docs}}
+      <div class="showcase-caption" data-caption="{{$i}}"{{if ne $i 0}} hidden{{end}}>
+        <p class="showcase-cat">{{$d.CategoryName}}</p>
+        <p class="showcase-title">{{$d.Title}}</p>
+        <p class="showcase-date"><time datetime="{{$d.Date}}">{{date $d.Date}}</time></p>
+      </div>
+      {{end}}
+    </div>
+    <ul class="showcase-roster" role="list" data-roster>
+      {{range $i, $d := .Data.Docs}}
+      <li><button type="button" class="roster-item{{if eq $i 0}} is-active{{end}}" data-select="{{$i}}" aria-pressed="{{if eq $i 0}}true{{else}}false{{end}}" aria-label="{{$d.Title}}">{{template "img" $d.Image}}</button></li>
+      {{end}}
+    </ul>
+    <div class="showcase-controls">
+      <div class="dots" role="group" aria-label="Pilih foto">
+        {{range $i, $d := .Data.Docs}}<button type="button" class="dot{{if eq $i 0}} is-active{{end}}" data-select="{{$i}}" aria-label="Foto {{add $i 1}} dari {{len $.Data.Docs}}"></button>{{end}}
+      </div>
+      <button type="button" class="icon-btn showcase-toggle" data-showcase-toggle aria-pressed="false" aria-label="Jeda putar otomatis" hidden>
+        <span class="when-playing">{{icon "pause"}}</span><span class="when-paused">{{icon "play"}}</span>
+      </button>
+    </div>
   </div>
 </section>
 {{end}}

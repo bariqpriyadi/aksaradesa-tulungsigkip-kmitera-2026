@@ -46,16 +46,66 @@
     sync();
   }
 
-  // Horizontal scroller buttons.
-  document.querySelectorAll("[data-scroll]").forEach((btn) => {
-    const scroller = btn.closest("section")?.querySelector("[data-scroller]");
-    if (!scroller) return;
-    btn.addEventListener("click", () => {
-      const item = scroller.querySelector("li");
-      const step = item ? item.getBoundingClientRect().width + 16 : scroller.clientWidth * 0.8;
-      scroller.scrollBy({ left: step * Number(btn.dataset.scroll), behavior: reduceMotion ? "auto" : "smooth" });
-    });
-  });
+  // Documentation showcase: the selected photo becomes the section backdrop.
+  // Advances every 5 s; stops on hover or focus, when the tab is hidden, when paused,
+  // and never starts for reduced motion.
+  const showcase = document.querySelector("[data-showcase]");
+  if (showcase) {
+    const bgs = showcase.querySelectorAll("[data-bg]");
+    const captions = showcase.querySelectorAll("[data-caption]");
+    const roster = showcase.querySelector("[data-roster]");
+    const items = showcase.querySelectorAll(".roster-item");
+    const dots = showcase.querySelectorAll(".dot");
+    const toggleBtn = showcase.querySelector("[data-showcase-toggle]");
+    const count = bgs.length;
+    let current = 0, timer = null, paused = reduceMotion, hovering = false;
+
+    const select = (i) => {
+      current = (i + count) % count;
+      bgs.forEach((el, n) => el.classList.toggle("is-active", n === current));
+      captions.forEach((el, n) => { el.hidden = n !== current; });
+      items.forEach((el, n) => {
+        el.classList.toggle("is-active", n === current);
+        el.setAttribute("aria-pressed", String(n === current));
+      });
+      dots.forEach((el, n) => {
+        el.classList.toggle("is-active", n === current);
+        if (n === current) el.setAttribute("aria-current", "true"); else el.removeAttribute("aria-current");
+      });
+      // Keep the active thumbnail in view without scrolling the page.
+      const item = items[current];
+      if (roster && item) {
+        const left = item.offsetLeft - roster.offsetLeft;
+        if (left < roster.scrollLeft || left + item.offsetWidth > roster.scrollLeft + roster.clientWidth) {
+          roster.scrollTo({ left: left - 8, behavior: reduceMotion ? "auto" : "smooth" });
+        }
+      }
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    const start = () => {
+      stop();
+      if (!paused && !hovering && !document.hidden && count > 1) timer = setInterval(() => select(current + 1), 5000);
+    };
+    const syncToggle = () => {
+      toggleBtn.setAttribute("aria-pressed", String(paused));
+      toggleBtn.setAttribute("aria-label", paused ? "Putar otomatis" : "Jeda putar otomatis");
+    };
+
+    showcase.querySelectorAll("[data-select]").forEach((btn) =>
+      btn.addEventListener("click", () => { select(Number(btn.dataset.select)); start(); }));
+    if (toggleBtn) {
+      toggleBtn.hidden = count < 2;
+      toggleBtn.addEventListener("click", () => { paused = !paused; syncToggle(); start(); });
+      syncToggle();
+    }
+    showcase.addEventListener("mouseenter", () => { hovering = true; stop(); });
+    showcase.addEventListener("mouseleave", () => { hovering = false; start(); });
+    showcase.addEventListener("focusin", () => { hovering = true; stop(); });
+    showcase.addEventListener("focusout", (e) => { if (!showcase.contains(e.relatedTarget)) { hovering = false; start(); } });
+    document.addEventListener("visibilitychange", start);
+    select(0);
+    start();
+  }
 
   // Documentation chips: show one category at a time.
   const chips = document.querySelectorAll("[data-chip]");

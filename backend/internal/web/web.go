@@ -232,7 +232,13 @@ func (a *App) NotFound(w http.ResponseWriter) {
 
 type homeData struct {
 	News []NewsCard
-	Docs []content.DocItem
+	Docs []DocCard
+}
+
+// DocCard is a documentation item with its category name, for the landing showcase.
+type DocCard struct {
+	content.DocItem
+	CategoryName string
 }
 
 func (a *App) home(w http.ResponseWriter, r *http.Request, y *content.Year) (string, *Page, error) {
@@ -242,9 +248,16 @@ func (a *App) home(w http.ResponseWriter, r *http.Request, y *content.Year) (str
 	if len(cards) > 3 {
 		cards = cards[:3]
 	}
-	docs := y.Docs.Items
-	if len(docs) > 10 {
-		docs = docs[:10]
+	names := map[string]string{}
+	for _, c := range y.Docs.Categories {
+		names[c.Slug] = c.Name
+	}
+	var docs []DocCard
+	for _, it := range y.Docs.Items {
+		if len(docs) == 10 {
+			break
+		}
+		docs = append(docs, DocCard{DocItem: it, CategoryName: names[it.Category]})
 	}
 	p.Data = homeData{News: cards, Docs: docs}
 	return "home", p, nil
