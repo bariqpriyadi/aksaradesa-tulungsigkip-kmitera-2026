@@ -40,10 +40,16 @@
   ],
   "footerLogos": [
     {
-      "src": "img/logo/kemdiktisaintek-emblem.webp",
+      "src": "img/logo/kemdiktisaintek.webp",
       "alt": "Kemendiktisaintek",
-      "width": 158,
-      "height": 160
+      "width": 721,
+      "height": 160,
+      "compact": {
+        "src": "img/logo/kemdiktisaintek-emblem.webp",
+        "alt": "Kemendiktisaintek",
+        "width": 158,
+        "height": 160
+      }
     },
     {
       "src": "img/footer/02-ditjen-risbang.webp",
@@ -193,11 +199,6 @@
           "icon": "instagram"
         },
         {
-          "label": "Instagram Sosmas",
-          "url": "https://www.instagram.com/sosmaskm.itera/",
-          "icon": "instagram"
-        },
-        {
           "label": "TikTok",
           "url": "#",
           "icon": "tiktok"
@@ -211,6 +212,16 @@
           "label": "Email",
           "url": "#",
           "icon": "mail"
+        }
+      ]
+    },
+    {
+      "name": "Sosmas KM-ITERA",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/sosmaskm.itera/",
+          "icon": "instagram"
         }
       ]
     }

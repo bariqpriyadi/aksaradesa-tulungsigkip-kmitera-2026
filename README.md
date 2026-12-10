@@ -62,11 +62,12 @@ Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
 - **Gambar:** `{"src": "img/...", "alt": "..."}`, path relatif ke `frontend/static/`. Tanpa `src`, yang tampil adalah placeholder berwarna berlabel `alt`; `tone` mengatur warnanya (`green`, `ink`, `paper`, `sand`, `leaf`). Untuk gambar teknik atau foto produk yang tidak boleh terpotong, tambahkan `"fit": "contain"`.
 - **Isi halaman rincian** (`body`) berupa blok: `p`, `h2`, `h3`, `ul`, `ol`, `table`, `figure`, `quote`.
 - **Berita:** halaman berita menggabungkan artikel di `berita.json` dengan hasil Google News untuk `keyword`, diurutkan dari yang terbaru. Artikel dummy bisa dihapus setelah pemberitaan nyata muncul.
-- **Logo footer:** tambahkan entri di `footerLogos` pada `site.json`. Bina Desa selalu tampil paling kanan.
-- **Produk di beranda** (`beranda.json`): `summary` adalah penjelasan singkat yang muncul saat kartu disorot, `image` foto utama, dan `images` foto tambahan yang berganti otomatis.
+- **Logo footer:** tambahkan entri di `footerLogos` pada `site.json`. Bina Desa selalu tampil paling kanan. Isi `compact` untuk versi ringkas di layar kecil, misalnya lambang Kemendiktisaintek tanpa tulisan.
+- **Produk** (`beranda.json`, bagian `products`): tampil di beranda dan di section Belanja halaman Program dengan kartu yang sama. `summary` adalah penjelasan singkat yang muncul saat kartu disorot, `price` harga di bawahnya, `image` foto utama, dan `images` foto tambahan yang berganti otomatis. Tautan toko desa diisi di `program.json`, bagian `shop.url`.
+- **Latar belakang di beranda** (`beranda.json`, bagian `background`): `short` adalah versi singkat yang menggantikan `text` di layar kecil.
 - **Personalia** (`tentang.json`, bagian `personalia`): `group` menentukan kelompok, misalnya `Dosen` atau `Mahasiswa`. Tiap kelompok tampil sebagai section sendiri, berurutan sesuai kemunculan pertamanya di daftar.
 - **Dropdown navigasi** dibuat otomatis: Tentang dari `sections`, Program dari `programs` (plus Belanja dan Jelajah Desa), Dokumentasi dari kategori yang punya item.
-- **Media sosial** (`site.json`, `socials`): ikon yang tersedia `globe`, `instagram`, `tiktok`, `youtube`, `mail`. Untuk email, isi `url` dengan `mailto:alamat@contoh`.
+- **Media sosial** (`site.json`, `socials`): ikon yang tersedia `globe`, `instagram`, `tiktok`, `youtube`, `mail`. Untuk email, isi `url` dengan `mailto:alamat@contoh`. Tautan dengan `url` kosong atau `#` belum tampil, dan organisasi tanpa tautan aktif ikut disembunyikan.
 
 ## Watermark dokumentasi
 

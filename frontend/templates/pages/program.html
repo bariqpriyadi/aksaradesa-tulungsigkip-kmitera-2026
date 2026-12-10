@@ -24,22 +24,13 @@
   <div class="wrap">
     <div class="band-head">
       <h2 id="belanja-title" class="display">{{$pg.Shop.Title}}</h2>
-      <a class="link-arrow" href="{{$pg.Shop.URL}}"{{if external $pg.Shop.URL}} target="_blank" rel="noopener"{{end}}>Kunjungi toko desa{{icon "arrow-up-right"}}</a>
     </div>
-    <ul class="shop" role="list">
-      {{range $pg.Shop.Items}}
-      <li class="shop-item">
-        <div class="shop-media">{{template "img" .Image}}</div>
-        <div class="shop-body">
-          <h3>{{.Name}}</h3>
-          <p class="shop-source">{{.Source}}</p>
-          <p class="shop-price"><data value="{{.Price}}">{{.Price}}</data></p>
-          <a class="btn btn-light" href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon "bag"}}Belanja</a>
-        </div>
-      </li>
-      {{end}}
-    </ul>
+    {{template "product-cards" .Y.Home.Products.Items}}
+    <div class="band-foot product-foot">
+      <a class="btn btn-light-outline" href="{{$pg.Shop.URL}}"{{if external $pg.Shop.URL}} target="_blank" rel="noopener"{{end}}>Kunjungi toko desa{{icon "arrow-up-right"}}</a>
+    </div>
   </div>
+  <div class="product-dim" data-product-dim hidden></div>
 </section>
 
 <section class="band band-white" id="jelajah-desa" aria-labelledby="game-title">

@@ -65,6 +65,18 @@ type SocialGroup struct {
 	Links []Link `json:"links"`
 }
 
+// Live is the links that go somewhere: an empty or "#" URL is a placeholder still
+// waiting for the real address, and is left out of the page.
+func (g SocialGroup) Live() []Link {
+	var out []Link
+	for _, l := range g.Links {
+		if l.URL != "" && l.URL != "#" {
+			out = append(out, l)
+		}
+	}
+	return out
+}
+
 type Site struct {
 	Name        string        `json:"name"`
 	ShortName   string        `json:"shortName"`
@@ -74,7 +86,7 @@ type Site struct {
 	MapsURL     string        `json:"mapsUrl"`
 	Copyright   string        `json:"copyright"`
 	NavLogos    []NavLogo     `json:"navLogos"`
-	FooterLogos []Logo        `json:"footerLogos"`
+	FooterLogos []NavLogo     `json:"footerLogos"`
 	Socials     []SocialGroup `json:"socials"`
 	// Years with content, newest first. Filled by Load.
 	Years []int `json:"-"`
@@ -117,7 +129,9 @@ type Home struct {
 	Background struct {
 		Title string   `json:"title"`
 		Text  []string `json:"text"`
-		Image Image    `json:"image"`
+		// Short replaces Text on phones when set.
+		Short string `json:"short,omitempty"`
+		Image Image  `json:"image"`
 	} `json:"background"`
 	Products struct {
 		Title string    `json:"title"`
@@ -207,11 +221,11 @@ type Program struct {
 type ProgramPage struct {
 	Hero     Image     `json:"hero"`
 	Programs []Program `json:"programs"`
-	Shop     struct {
-		Title string    `json:"title"`
-		Text  string    `json:"text"`
-		URL   string    `json:"url"`
-		Items []Product `json:"items"`
+	// Shop shows the landing page's products (beranda.json) with a link to the village store.
+	Shop struct {
+		Title string `json:"title"`
+		Text  string `json:"text"`
+		URL   string `json:"url"`
 	} `json:"shop"`
 	Game struct {
 		Title string `json:"title"`

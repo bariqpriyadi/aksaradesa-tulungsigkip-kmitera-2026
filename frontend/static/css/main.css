@@ -181,15 +181,15 @@ main:focus { outline: none; }
   font-size: 1.625rem; font-weight: 500; text-decoration: none;
 }
 .menu-panel a[aria-current="page"] { color: var(--green); }
-/* Sections with sub-pages: the label opens the page, the round button unfolds its list. */
+/* Sections with sub-pages: the label opens the page, the chevron unfolds its list. */
 .menu-row { display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--line); }
 .menu-panel .menu-row > a { flex: 1; border-bottom: 0; }
 .menu-sub-toggle {
   display: grid; place-items: center; flex-shrink: 0; width: 2.75rem; height: 2.75rem; padding: 0;
-  border: 1px solid var(--line); border-radius: 50%; background: none; color: var(--ink);
+  border: 0; background: none; color: var(--ink);
 }
-.menu-sub-toggle .icon { width: 1.25rem; height: 1.25rem; transition: rotate .2s var(--ease); }
-.menu-sub-toggle[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+.menu-sub-toggle .icon { width: 1.5rem; height: 1.5rem; transition: rotate .2s var(--ease); }
+.menu-sub-toggle[aria-expanded="true"] { color: var(--green); }
 .menu-sub-toggle[aria-expanded="true"] .icon { rotate: 180deg; }
 .menu-panel .menu-sub { margin: 0; padding: .5rem 1.25rem; background: var(--paper); border-bottom: 1px solid var(--line); }
 .menu-panel .menu-sub a { padding: .625rem 0; border-bottom: 0; font-size: 1.0625rem; font-weight: 400; }
@@ -249,11 +249,11 @@ body.menu-open { overflow: hidden; }
 .video-media .ph .icon, .gallery-item.is-video .ph .icon, .lightbox-media.is-video .ph .icon { display: none; }
 img.fit-contain { object-fit: contain !important; background: var(--white); }
 
-.product-media, .split-media-img, .program-media, .shop-media, .video-media,
+.product-media, .split-media-img, .program-media, .video-media,
 .gallery-media, .partner-media, .person-photo {
   position: relative; overflow: hidden;
 }
-.product-media > img, .split-media-img > img, .program-media > img, .shop-media > img,
+.product-media > img, .split-media-img > img, .program-media > img,
 .video-media > img, .gallery-media > img, .partner-media > img, .person-photo > img { width: 100%; height: 100%; object-fit: cover; }
 
 .bleed { margin: 0; height: clamp(20rem, 50vw, 46rem); }
@@ -548,14 +548,6 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .program-text li + li { margin-top: .5rem; }
 .program-text li::marker { color: var(--green); }
 
-.shop { display: grid; gap: 2.5rem 1.5rem; }
-@media (min-width: 48em) { .shop { grid-template-columns: repeat(3, 1fr); } }
-.shop-media { aspect-ratio: 1; }
-.shop-body { padding-top: 1.25rem; }
-.shop h3 { font-size: 1.375rem; }
-.shop-source { margin-top: .25rem; color: var(--leaf); font-size: .9375rem; }
-.shop-price { margin-block: .75rem 1.5rem; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em; }
-
 .game { display: grid; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
 @media (min-width: 56em) { .game { grid-template-columns: 1fr 1fr; } }
 .game-art { display: grid; place-items: center; aspect-ratio: 4 / 3; background: var(--green); color: var(--leaf); }
@@ -738,6 +730,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .footer-logos { background: var(--paper); padding-block: 2.5rem; }
 .footer-logos-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.25rem; }
 .footer-logos-row img { height: 2.75rem; width: auto; }
+.footer-logos-row picture { display: flex; }
 .lockup { display: inline-flex; align-items: center; gap: .625rem; font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
 @media (min-width: 72em) { .lockup { margin-left: auto; } }
 @media (max-width: 55.99em) {
@@ -765,16 +758,23 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .footer-links a { color: rgba(255, 255, 255, .8); text-decoration: none; }
 .footer-links a:hover { color: var(--white); text-decoration: underline; }
 
-/* Contact row under the columns: centred heading, organisations side by side, each name
-   centred over its icons. One column on phones. */
-.footer-social { margin-top: clamp(2.5rem, 4vw, 3rem); text-align: center; }
-.footer-social h2 { margin-bottom: 1.25rem; }
-.social-groups { display: grid; gap: 1.25rem; margin: 0; }
-.social-groups h3 { margin-bottom: .25rem; font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, .8); }
-@media (min-width: 40em) { .social-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; } }
-@media (min-width: 56em) { .social-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 80em) { .social-groups { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-.social-icons { display: flex; flex-wrap: wrap; justify-content: center; list-style: none; margin: 0; padding: 0; }
+/* Contact: on phones one row per organisation, name on the left and icons on the right;
+   from 56em the organisations sit side by side, each name centred over its icons. */
+.footer-social { margin-top: clamp(2.5rem, 4vw, 3rem); }
+.footer-social h2 { margin-bottom: .5rem; }
+.social-groups { display: grid; margin: 0; }
+.social-groups > li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .375rem; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+.social-groups h3 { margin: 0; font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, .8); }
+@media (min-width: 56em) {
+  .footer-social { text-align: center; }
+  .footer-social h2 { margin-bottom: 1.25rem; }
+  .social-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem 2rem; }
+  .social-groups > li { display: block; padding: 0; border: 0; }
+  .social-groups h3 { margin-bottom: .25rem; }
+  .social-groups .social-icons { justify-content: center; }
+}
+@media (min-width: 80em) { .social-groups { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+.social-icons { display: flex; flex-wrap: wrap; justify-content: flex-end; list-style: none; margin: 0 -.5rem 0 0; padding: 0; }
 .social-icons a {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
   color: rgba(255, 255, 255, .85); transition: background-color .15s var(--ease), color .15s var(--ease);
@@ -790,4 +790,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Text with a shorter version for phones (beranda: Latar belakang). */
+.text-short { display: none; }
+@media (max-width: 55.99em) {
+  .text-short { display: block; }
+  .text-full { display: none; }
 }

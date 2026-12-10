@@ -12,6 +12,7 @@
   },
   "background": {
     "title": "Latar belakang",
+    "short": "Desa Tulung Singkip memiliki potensi pertanian dan perikanan air tawar yang besar, tetapi budidayanya masih konvensional dan bergantung pada pengamatan visual. Teknologi tepat guna dapat membuatnya lebih efisien dan produktif.",
     "text": [
       "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna.",
       "Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
@@ -48,6 +49,7 @@
         "name": "Abon lele",
         "source": "Olahan lele",
         "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+        "price": "Rp 35.000",
         "url": "#",
         "image": {
           "alt": "Foto abon lele",
@@ -68,6 +70,7 @@
         "name": "Nugget lele",
         "source": "Olahan lele",
         "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+        "price": "Rp 28.000",
         "url": "#",
         "image": {
           "alt": "Foto nugget lele",
@@ -88,6 +91,7 @@
         "name": "Sayur hidroponik",
         "source": "Kelompok Wanita Tani",
         "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+        "price": "Rp 10.000",
         "url": "#",
         "image": {
           "alt": "Foto sayur hidroponik",

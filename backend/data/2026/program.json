@@ -86,39 +86,7 @@
   ],
   "shop": {
     "title": "Belanja produk desa",
-    "url": "#",
-    "items": [
-      {
-        "name": "Abon lele",
-        "source": "Olahan lele",
-        "price": "Rp 35.000",
-        "url": "#",
-        "image": {
-          "alt": "Foto abon lele",
-          "tone": "sand"
-        }
-      },
-      {
-        "name": "Nugget lele",
-        "source": "Olahan lele",
-        "price": "Rp 28.000",
-        "url": "#",
-        "image": {
-          "alt": "Foto nugget lele",
-          "tone": "paper"
-        }
-      },
-      {
-        "name": "Sayur hidroponik",
-        "source": "Kelompok Wanita Tani",
-        "price": "Rp 10.000",
-        "url": "#",
-        "image": {
-          "alt": "Foto sayur hidroponik",
-          "tone": "leaf"
-        }
-      }
-    ]
+    "url": "#"
   },
   "game": {
     "title": "Jelajah Desa Tulung Singkip",

@@ -6,6 +6,18 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.11.1] - 2026-12-10
+### Diubah
+- Menu ponsel lebih bersih: tanpa panah di tautan, dan tombol submenu tinggal tanda panah bawah tanpa lingkaran.
+- Latar belakang di beranda memakai teks singkat di layar kecil (field baru `short` di `beranda.json`); layar lebar tetap memakai teks lengkap.
+- Hubungi kami di ponsel menjadi daftar rapi: satu baris per organisasi, nama di kiri dan ikon di kanan. Sosmas KM-ITERA kini punya barisnya sendiri.
+- Tautan media sosial yang belum diisi (`#`) tidak lagi tampil sebagai ikon mati; organisasi tanpa tautan aktif ikut disembunyikan.
+- Logo Kemendiktisaintek di footer kembali bertulisan di layar lebar dan hanya lambangnya di layar kecil (field `compact` pada `footerLogos`).
+- Section Belanja di halaman Program memakai kartu produk yang sama dengan beranda, termasuk tombol Belanja selebar kartu dan tombol Kunjungi toko desa di bawah kartu.
+- Harga produk pindah ke `beranda.json` dan tampil di kartu saat disorot, di beranda maupun di halaman Program.
+### Dihapus
+- Daftar produk terpisah di `program.json` (`shop.items`) beserta gaya kartu lamanya.
+
 ## [0.11.0] - 2026-12-10
 ### Ditambahkan
 - Foto dokumentasi asli dari Drive di galeri: 14 foto Sosialisasi (31 Oktober 2026), 11 foto Kunjungan LPPM (25 November 2026), dan 20 foto Pemasangan alat (7 November sampai 5 Desember 2026). Semua sudah diberi watermark dan tanpa metadata lokasi.

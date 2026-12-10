@@ -34,3 +34,17 @@ func TestDocItemLarge(t *testing.T) {
 		t.Errorf("Large() without Full = %+v, want the grid image", got)
 	}
 }
+
+func TestSocialGroupLive(t *testing.T) {
+	g := SocialGroup{Name: "KM-ITERA", Links: []Link{
+		{Label: "Instagram", URL: "https://www.instagram.com/km_itera/"},
+		{Label: "TikTok", URL: "#"},
+		{Label: "Email", URL: ""},
+	}}
+	if got := g.Live(); len(got) != 1 || got[0].Label != "Instagram" {
+		t.Errorf("Live() = %+v, want only the Instagram link", got)
+	}
+	if got := (SocialGroup{Links: []Link{{URL: "#"}}}).Live(); len(got) != 0 {
+		t.Errorf("Live() with only placeholders = %+v, want none", got)
+	}
+}

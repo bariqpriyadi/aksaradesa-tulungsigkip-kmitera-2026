@@ -38,7 +38,7 @@
           {{range .Children}}<li><a href="{{url .Path}}">{{.Label}}</a></li>
           {{end}}
         </ul>
-      </li>{{else}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}{{icon "arrow-right"}}</a></li>{{end}}
+      </li>{{else}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}</a></li>{{end}}
       {{end}}
     </ul>
   </nav>
