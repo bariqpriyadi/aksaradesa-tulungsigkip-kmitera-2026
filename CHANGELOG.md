@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.10.3] - 2026-12-10
+### Diubah
+- Logo Kemendiktisaintek di footer kini lambangnya saja, tanpa tulisan nama kementerian.
+- Deretan logo footer di layar kecil rata tengah, sedikit lebih kecil, dan jaraknya lebih rapat.
+### Dihapus
+- Berkas logo Kemendiktisaintek bertulisan untuk footer yang tidak dipakai lagi.
+
 ## [0.10.2] - 2026-12-10
 ### Dihapus
 - Dua screenshot uji di `backend/shots/` yang ikut ter-commit di 0.10.1.

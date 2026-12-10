@@ -736,6 +736,10 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .footer-logos-row img { height: 2.75rem; width: auto; }
 .lockup { display: inline-flex; align-items: center; gap: .625rem; font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
 @media (min-width: 72em) { .lockup { margin-left: auto; } }
+@media (max-width: 55.99em) {
+  .footer-logos-row { justify-content: center; gap: 1.25rem 1.75rem; }
+  .footer-logos-row img { height: 2.25rem; }
+}
 
 .footer-main { background: var(--ink); color: var(--white); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
