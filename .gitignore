@@ -5,3 +5,4 @@ bin/
 
 # Foto asli sebelum diberi watermark (bisa memuat lokasi GPS dari kamera)
 foto-asli/
+__pycache__/

@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.9.3] - 2026-12-10
+### Dihapus
+- File cache Python `tools/watermark/__pycache__/` yang ikut ter-commit di 0.9.2; folder `__pycache__/` kini diabaikan git.
+
 ## [0.9.2] - 2026-12-10
 ### Ditambahkan
 - Pengaturan `layout` di `tools/watermark/watermark.json`: `stack` (satu akun per baris) atau `row` (sebaris).
