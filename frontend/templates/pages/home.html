@@ -32,17 +32,27 @@
       <h2 id="produk-title" class="display">{{$h.Products.Title}}</h2>
       <a class="link-arrow" href="{{url (printf "%sprogram/#belanja" $base)}}">Belanja produk desa{{icon "arrow-right"}}</a>
     </div>
-    <ul class="product-row" role="list">
-      {{range $h.Products.Items}}
-      <li class="product">
-        <div class="product-media">{{template "img" .Image}}</div>
+    <ul class="product-row" role="list" data-products>
+      {{range $h.Products.Items}}{{$photos := .Photos}}
+      <li class="product" data-product>
+        <div class="product-media" data-product-media>
+          <div class="product-slides" data-slides>
+            {{range $i, $im := $photos}}<div class="product-slide{{if eq $i 0}} is-active{{end}}"{{if $i}} aria-hidden="true"{{end}}>{{template "img" $im}}</div>{{end}}
+          </div>
+          {{if gt (len $photos) 1}}<span class="product-dots" aria-hidden="true">{{range $i, $im := $photos}}<i{{if eq $i 0}} class="is-active"{{end}}></i>{{end}}</span>{{end}}
+          {{if .Summary}}<div class="product-info" data-product-info>
+            <p>{{.Summary}}</p>
+            {{if .Price}}<p class="product-price">{{.Price}}</p>{{end}}
+          </div>{{end}}
+        </div>
         <h3>{{.Name}}</h3>
-        <p>{{.Source}}</p>
+        <p class="product-source">{{.Source}}</p>
         <a class="btn btn-light btn-small" href="{{or .URL "#"}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon "bag"}}Belanja<span class="visually-hidden"> {{.Name}}</span></a>
       </li>
       {{end}}
     </ul>
   </div>
+  <div class="product-dim" data-product-dim hidden></div>
 </section>
 
 <section class="band band-white" aria-labelledby="berita-title">

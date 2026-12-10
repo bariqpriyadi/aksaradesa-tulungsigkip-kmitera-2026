@@ -61,6 +61,8 @@ Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
 - **Isi halaman rincian** (`body`) berupa blok: `p`, `h2`, `h3`, `ul`, `ol`, `table`, `figure`, `quote`.
 - **Berita:** halaman berita menggabungkan artikel di `berita.json` dengan hasil Google News untuk `keyword`, diurutkan dari yang terbaru. Artikel dummy bisa dihapus setelah pemberitaan nyata muncul.
 - **Logo footer:** tambahkan entri di `footerLogos` pada `site.json`. Bina Desa selalu tampil paling kanan.
+- **Produk di beranda** (`beranda.json`): `summary` adalah penjelasan singkat yang muncul saat kartu disorot, `image` foto utama, dan `images` foto tambahan yang berganti otomatis.
+- **Media sosial** (`site.json`, `socials`): ikon yang tersedia `globe`, `instagram`, `tiktok`, `youtube`, `mail`. Untuk email, isi `url` dengan `mailto:alamat@contoh`.
 
 ## Deploy ke server
 

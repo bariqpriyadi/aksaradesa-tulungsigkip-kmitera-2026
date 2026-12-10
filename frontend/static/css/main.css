@@ -275,8 +275,44 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .product-media { aspect-ratio: 4 / 5; }
 .product h3 { margin-top: 1.125rem; font-size: 1.1875rem; }
 .product { display: flex; flex-direction: column; }
-.product p { margin-top: .25rem; color: var(--leaf); font-size: .9375rem; }
+.product-source { margin-top: .25rem; color: var(--leaf); font-size: .9375rem; }
 .product .btn { margin-top: 1.25rem; align-self: flex-start; }
+
+/* Product popup: on hover or focus the card lifts in place above a dimmed page, shows a
+   short description and rotates its photos. Nothing around it moves. */
+.product { position: relative; transition: scale .35s var(--ease), z-index 0s linear .35s; }
+.product.is-open { z-index: 61; scale: 1.05; transition: scale .35s var(--ease), z-index 0s; }
+.product-slides { position: absolute; inset: 0; transition: bottom .35s var(--ease); }
+.product-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .6s var(--ease); }
+.product-slide.is-active { opacity: 1; }
+.product-slide > img, .product-slide > .ph { width: 100%; height: 100%; object-fit: cover; }
+.product-dots {
+  position: absolute; top: .75rem; right: .75rem; display: flex; gap: .3rem;
+  opacity: 0; transition: opacity .25s var(--ease);
+}
+.product-dots i {
+  width: .45rem; height: .45rem; border-radius: 999px; background: rgba(255, 255, 255, .6);
+  box-shadow: 0 0 0 1px rgba(14, 20, 17, .2); transition: width .3s var(--ease), background-color .3s var(--ease);
+}
+.product-dots i.is-active { width: 1.1rem; background: var(--white); }
+.product-info {
+  position: absolute; inset: auto 0 0; padding: 1rem 1.125rem 1.125rem;
+  background: var(--white); color: var(--ink); font-size: .9375rem; line-height: 1.55;
+  translate: 0 100%; transition: translate .35s var(--ease);
+}
+.product-info p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+.product-info .product-price { margin-top: .5rem; font-weight: 600; color: var(--green); }
+.product.is-open .product-info { translate: 0 0; }
+.product.is-open .product-dots { opacity: 1; }
+.product-dim {
+  position: fixed; inset: 0; z-index: 60; background: rgba(14, 20, 17, .72);
+  opacity: 0; pointer-events: none; transition: opacity .3s var(--ease);
+}
+.product-dim.is-visible { opacity: 1; pointer-events: auto; }
+@media (max-width: 55.99em) {
+  .product.is-open { scale: 1.03; }
+  .product-info { padding: .75rem; font-size: .8125rem; line-height: 1.45; }
+}
 .btn-small { min-height: 2.75rem; padding: .5rem 1.125rem; font-size: .9375rem; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -639,22 +675,41 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 .footer-main { background: var(--ink); color: var(--white); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; }
 .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem 1.5rem; }
-.footer-address, .footer-social { grid-column: 1 / -1; }
-@media (min-width: 64em) { .footer-address, .footer-social { grid-column: auto; } }
+.footer-address { grid-column: 1 / -1; }
+@media (min-width: 64em) { .footer-address { grid-column: auto; } }
 @media (min-width: 40em) { .footer-grid { gap: 3rem 2.5rem; } }
-@media (min-width: 64em) { .footer-grid { grid-template-columns: 1.3fr .8fr 1.3fr 1.5fr; } }
-.footer-grid h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 1rem; }
+@media (min-width: 64em) { .footer-grid { grid-template-columns: 1.2fr .8fr 2fr; } }
+.footer-grid h2, .footer-social h2 { font-size: 1rem; letter-spacing: 0; margin-bottom: 1rem; }
 .footer-address address { color: rgba(255, 255, 255, .8); line-height: 1.75; }
 .footer-address .link-arrow { margin-top: 1rem; }
 .footer-links { list-style: none; margin: 0; padding: 0; }
 .footer-links li + li { margin-top: .625rem; }
+/* The ten Tentang pages sit in two columns on wide screens. */
+@media (min-width: 64em) {
+  .footer-links-split { columns: 2; column-gap: 2.5rem; }
+  .footer-links-split li { break-inside: avoid; padding-bottom: .625rem; }
+  .footer-links-split li + li { margin-top: 0; }
+}
 .footer-links a { color: rgba(255, 255, 255, .8); text-decoration: none; }
 .footer-links a:hover { color: var(--white); text-decoration: underline; }
 
-.social-groups { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+/* Social media: its own row under the columns. Organisations side by side, icons under each
+   name. On phones each organisation is one line: name, then icons. */
+.footer-social {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem); padding-top: clamp(2rem, 4vw, 2.75rem);
+  border-top: 1px solid rgba(255, 255, 255, .15);
+}
+.social-groups { display: grid; gap: .5rem; margin: 0; }
 .social-groups > li { display: grid; grid-template-columns: 7.5rem 1fr; align-items: center; gap: .5rem; }
 .social-groups h3 { font-size: .9375rem; font-weight: 500; letter-spacing: 0; color: rgba(255, 255, 255, .8); }
-.social-icons { display: flex; list-style: none; margin: 0 0 0 -.5rem; padding: 0; }
+@media (min-width: 40em) {
+  .social-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 2rem; }
+  .social-groups > li { display: block; }
+  .social-groups h3 { margin-bottom: .375rem; }
+}
+@media (min-width: 56em) { .social-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 80em) { .social-groups { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+.social-icons { display: flex; flex-wrap: wrap; list-style: none; margin: 0 0 0 -.5rem; padding: 0; }
 .social-icons a {
   display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%;
   color: rgba(255, 255, 255, .85); transition: background-color .15s var(--ease), color .15s var(--ease);

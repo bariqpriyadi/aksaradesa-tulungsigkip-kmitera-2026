@@ -24,26 +24,26 @@
       {{if .Y}}
       <nav class="footer-nav" aria-labelledby="footer-tentang">
         <h2 id="footer-tentang">Tentang</h2>
-        <ul class="footer-links">
+        <ul class="footer-links footer-links-split">
           {{range .Y.About.Sections}}<li><a href="{{url (printf "/%d/tentang/%s/" $.Year .Slug)}}">{{.Title}}</a></li>
           {{end}}
         </ul>
       </nav>
       {{end}}
-      <section class="footer-social" aria-labelledby="footer-sosmed">
-        <h2 id="footer-sosmed">Media sosial</h2>
-        <ul class="social-groups">
-          {{range $g := .Site.Socials}}
-          <li>
-            <h3>{{$g.Name}}</h3>
-            <ul class="social-icons">
-              {{range $g.Links}}<li><a href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}} aria-label="{{.Label}} {{$g.Name}}" title="{{.Label}} {{$g.Name}}">{{icon .Icon}}</a></li>{{end}}
-            </ul>
-          </li>
-          {{end}}
-        </ul>
-      </section>
     </div>
+    <section class="wrap footer-social" aria-labelledby="footer-sosmed">
+      <h2 id="footer-sosmed">Media sosial</h2>
+      <ul class="social-groups" role="list">
+        {{range $g := .Site.Socials}}
+        <li>
+          <h3>{{$g.Name}}</h3>
+          <ul class="social-icons" role="list">
+            {{range $g.Links}}<li><a href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}} aria-label="{{.Label}} {{$g.Name}}" title="{{.Label}} {{$g.Name}}">{{icon .Icon}}</a></li>{{end}}
+          </ul>
+        </li>
+        {{end}}
+      </ul>
+    </section>
     <div class="wrap footer-bottom">
       <p>{{.Site.Copyright}}</p>
       <p>v{{.Version}}</p>

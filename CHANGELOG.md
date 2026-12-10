@@ -6,6 +6,15 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.5.0] - 2026-12-10
+### Ditambahkan
+- Popup produk hasil desa di beranda. Saat kartu disorot (atau difokus dengan keyboard, atau fotonya diketuk di ponsel), kartu terangkat di tempatnya, latar halaman menggelap, penjelasan singkat produk muncul di bawah foto, dan foto produk berganti otomatis tiap 1,6 detik dengan titik penanda. Kartu lain tidak bergeser. Tutup dengan menggeser kursor keluar, Esc, atau mengetuk latar gelap. Foto tidak berputar jika pengguna memilih kurangi gerakan.
+- Data produk punya `summary` (penjelasan singkat) dan `images` (foto tambahan). Data contoh berisi tiga foto per produk.
+- Ikon email di setiap organisasi pada media sosial footer (alamat masih `#`).
+### Diubah
+- Media sosial di footer pindah ke baris tersendiri di bawah kolom navigasi: organisasi berjajar horizontal, ikon di bawah nama. Di ponsel tiap organisasi tetap satu baris (nama lalu ikon).
+- Kolom Tentang di footer dibagi dua kolom di layar lebar sehingga ruang bekas media sosial terisi.
+
 ## [0.4.0] - 2026-12-10
 ### Ditambahkan
 - Halaman Dokumentasi bergaya galeri PIONIR UGM: satu panel berbingkai berisi tab kategori, grid foto 16:9 tiga kolom (satu kolom di ponsel), dan nomor halaman di kanan bawah. Setiap halaman berisi sembilan item.

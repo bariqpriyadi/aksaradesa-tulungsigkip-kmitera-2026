@@ -46,6 +46,72 @@
     sync();
   }
 
+  // Village products: on hover (or keyboard focus, or a tap on the photo) the card lifts in
+  // place above a dimmed page, shows its short description and rotates its photos.
+  const productRow = document.querySelector("[data-products]");
+  const dim = document.querySelector("[data-product-dim]");
+  if (productRow && dim) {
+    dim.hidden = false;
+    let open = null, rotate = null, intent = null, pointer = "mouse";
+
+    const showSlide = (card, n) => {
+      card.dataset.slide = n;
+      card.querySelectorAll(".product-slide").forEach((s, i) => {
+        s.classList.toggle("is-active", i === n);
+        if (i === n) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
+      });
+      card.querySelectorAll(".product-dots i").forEach((d, i) => d.classList.toggle("is-active", i === n));
+    };
+    const close = () => {
+      clearTimeout(intent);
+      clearInterval(rotate);
+      if (!open) return;
+      const card = open;
+      open = null;
+      card.classList.remove("is-open");
+      card.querySelector("[data-slides]").style.bottom = "";
+      dim.classList.remove("is-visible");
+      setTimeout(() => { if (open !== card) showSlide(card, 0); }, 400);
+    };
+    const show = (card) => {
+      clearTimeout(intent);
+      if (open === card) return;
+      close();
+      open = card;
+      card.classList.add("is-open");
+      dim.classList.add("is-visible");
+      // The photos shrink to the space above the description instead of hiding under it.
+      const info = card.querySelector("[data-product-info]");
+      if (info) card.querySelector("[data-slides]").style.bottom = info.offsetHeight + "px";
+      const count = card.querySelectorAll(".product-slide").length;
+      if (count > 1 && !reduceMotion) {
+        rotate = setInterval(() => showSlide(card, (Number(card.dataset.slide || 0) + 1) % count), 1600);
+      }
+    };
+
+    productRow.querySelectorAll("[data-product]").forEach((card) => {
+      card.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(intent);
+        intent = setTimeout(() => show(card), 120);
+      });
+      card.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        clearTimeout(intent);
+        if (open === card) close();
+      });
+      card.addEventListener("focusin", () => show(card));
+      card.addEventListener("focusout", (e) => { if (open === card && !card.contains(e.relatedTarget)) close(); });
+      card.querySelector("[data-product-media]").addEventListener("click", () => {
+        if (pointer === "mouse") return;
+        if (open === card) close(); else show(card);
+      });
+    });
+    addEventListener("pointerdown", (e) => { pointer = e.pointerType; }, { capture: true, passive: true });
+    dim.addEventListener("click", close);
+    addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  }
+
   // Documentation showcase: the selected photo becomes the section backdrop.
   // Advances every 5 s; stops while the pointer or focus is inside, when the tab is
   // hidden, and never starts for reduced motion.

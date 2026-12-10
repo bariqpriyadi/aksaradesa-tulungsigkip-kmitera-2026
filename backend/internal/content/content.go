@@ -98,11 +98,18 @@ type Hero struct {
 }
 
 type Product struct {
-	Name   string `json:"name"`
-	Source string `json:"source"`
-	Price  string `json:"price,omitempty"`
-	URL    string `json:"url,omitempty"`
-	Image  Image  `json:"image"`
+	Name    string  `json:"name"`
+	Source  string  `json:"source"`
+	Summary string  `json:"summary,omitempty"` // short description shown when the card opens
+	Price   string  `json:"price,omitempty"`
+	URL     string  `json:"url,omitempty"`
+	Image   Image   `json:"image"`
+	Images  []Image `json:"images,omitempty"` // more photos, rotated after Image when the card opens
+}
+
+// Photos is the main image followed by the extra ones.
+func (p Product) Photos() []Image {
+	return append([]Image{p.Image}, p.Images...)
 }
 
 type Home struct {

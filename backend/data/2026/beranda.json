@@ -27,38 +27,82 @@
       {
         "name": "Lele segar",
         "source": "Kolam lele bioflok",
+        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "url": "#",
         "image": {
           "alt": "Foto lele segar",
           "tone": "leaf"
-        }
+        },
+        "images": [
+          {
+            "alt": "Foto lele segar 2",
+            "tone": "green"
+          },
+          {
+            "alt": "Foto lele segar 3",
+            "tone": "sand"
+          }
+        ]
       },
       {
         "name": "Abon lele",
         "source": "Olahan lele",
+        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "url": "#",
         "image": {
           "alt": "Foto abon lele",
           "tone": "sand"
-        }
+        },
+        "images": [
+          {
+            "alt": "Foto abon lele 2",
+            "tone": "ink"
+          },
+          {
+            "alt": "Foto abon lele 3",
+            "tone": "leaf"
+          }
+        ]
       },
       {
         "name": "Nugget lele",
         "source": "Olahan lele",
+        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "url": "#",
         "image": {
           "alt": "Foto nugget lele",
           "tone": "paper"
-        }
+        },
+        "images": [
+          {
+            "alt": "Foto nugget lele 2",
+            "tone": "leaf"
+          },
+          {
+            "alt": "Foto nugget lele 3",
+            "tone": "green"
+          }
+        ]
       },
       {
         "name": "Sayur hidroponik",
         "source": "Kelompok Wanita Tani",
+        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "url": "#",
         "image": {
           "alt": "Foto sayur hidroponik",
           "tone": "leaf"
-        }
+        },
+        "images": [
+          {
+            "alt": "Foto sayur hidroponik 2",
+            "tone": "sand"
+          },
+          {
+            "alt": "Foto sayur hidroponik 3",
+            "tone": "ink"
+          }
+        ]
       }
     ]
   }
