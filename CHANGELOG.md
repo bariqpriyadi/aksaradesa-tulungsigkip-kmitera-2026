@@ -6,11 +6,19 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.7.1] - 2026-12-10
+### Ditambahkan
+- Tautan Instagram Sosmas KM-ITERA di grup KM-ITERA pada footer (alamat masih `#`).
+### Diubah
+- Panah sebelumnya dan berikutnya di showcase dokumentasi beranda pindah ke ruang kosong di kiri dan kanan section, di tengah tinggi section, dengan lingkaran tipis. Berlaku di layar mulai 1536 px; di layar lebih kecil panah tetap di samping titik.
+### Diperbaiki
+- Penulisan "KM ITERA" menjadi "KM-ITERA" di judul halaman Tentang, nama grup media sosial, teks alternatif logo footer, README, dan changelog ini. Alamat halaman `/2026/tentang/km-itera/` tidak berubah.
+
 ## [0.7.0] - 2026-12-10
 ### Ditambahkan
 - Sub-halaman di menu ponsel untuk Tentang, Program, dan Dokumentasi. Label membuka halamannya, tombol bulat di kanan membuka daftar sub-halaman. Hanya satu daftar terbuka sekaligus, dan daftar untuk halaman yang sedang dibuka langsung terbuka.
 ### Diubah
-- Logo ITERA di deretan logo footer juga dipotong menjadi pulau Sumatera saja, sama dengan navbar. Logo LPPM, KKN, dan KM ITERA tidak diubah.
+- Logo ITERA di deretan logo footer juga dipotong menjadi pulau Sumatera saja, sama dengan navbar. Logo LPPM, KKN, dan KM-ITERA tidak diubah.
 ### Diperbaiki
 - Memilih kategori dokumentasi dari dropdown atau menu ponsel saat sudah berada di halaman Dokumentasi kini mengganti tab galeri dan menggulir ke galeri. Sebelumnya hanya alamat yang berubah.
 - Dropdown dan menu ponsel tertutup setelah sebuah tautan dipilih, termasuk tautan ke bagian di halaman yang sama.
@@ -69,7 +77,7 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 ### Ditambahkan
 - Dokumentasi di beranda jadi seperti layar pemilihan karakter: foto terpilih menjadi latar section, daftar thumbnail untuk memilih, titik sebagai indikator, berganti otomatis tiap 5 detik dengan tombol jeda. Berhenti saat disentuh kursor atau fokus, dan tidak berputar jika pengguna memilih kurangi gerakan.
 - Tombol Belanja di setiap produk hasil desa di beranda.
-- Kolom media sosial KM ITERA di footer, paling kanan.
+- Kolom media sosial KM-ITERA di footer, paling kanan.
 ### Diubah
 - Footer dibuka dengan garis hijau dan pita logo berwarna kertas supaya tidak menyatu dengan section terakhir halaman.
 - Section Jelajah Desa di halaman Program berlatar putih.
