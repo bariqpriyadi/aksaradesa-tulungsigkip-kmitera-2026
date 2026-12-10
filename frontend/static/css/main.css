@@ -105,8 +105,10 @@ main:focus { outline: none; }
   position: fixed; inset: 0 0 auto; z-index: 50;
   background: var(--white); color: var(--ink);
   border-bottom: 1px solid var(--line);
-  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+  transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), translate .35s var(--ease);
 }
+/* Slid up out of view once the footer is on screen; keyboard focus brings it back. */
+.site-header.is-hidden:not(:focus-within) { translate: 0 -100%; }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 2rem;
   height: var(--header-h);
@@ -115,18 +117,10 @@ main:focus { outline: none; }
 .brand { display: flex; align-items: center; gap: 1.25rem; text-decoration: none; flex-shrink: 0; }
 .brand-logo { display: flex; }
 .logo-white { display: none; }
-.brand img { height: 2.25rem; width: auto; transition: filter .2s var(--ease), height .3s var(--ease); }
+.brand img { height: 2.25rem; width: auto; transition: filter .2s var(--ease); }
 @media (max-width: 40em) {
   .brand { gap: .75rem; }
   .brand img { height: 2rem; }
-}
-/* Minimised bar once the footer is in view. */
-.header-inner { transition: height .3s var(--ease); }
-.site-header.is-compact .header-inner { height: 3.25rem; }
-.site-header.is-compact .brand img { height: 1.625rem; }
-@media (max-width: 40em) {
-  .site-header.is-compact .header-inner { height: 3rem; }
-  .site-header.is-compact .brand img { height: 1.5rem; }
 }
 
 .primary-nav { align-self: stretch; }

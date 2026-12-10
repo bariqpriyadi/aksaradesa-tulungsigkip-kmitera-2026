@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.9.5] - 2026-12-10
+### Diubah
+- Header tidak lagi mengecil saat footer terlihat, tetapi bergeser ke atas dan tersembunyi sepenuhnya. Header turun kembali saat halaman digulir ke atas, saat menu ponsel atau dropdown terbuka, dan saat elemen di dalamnya mendapat fokus keyboard.
+
 ## [0.9.4] - 2026-12-10
 ### Diubah
 - Tautan Instagram di footer kini mengarah ke akun resminya: ITERA (`@iteraofficial`), LPPM ITERA (`@lppm.itera`), KKN ITERA (`@kkn_itera`), KM-ITERA (`@km_itera`), dan Sosmas KM-ITERA (`@sosmaskm.itera`).
