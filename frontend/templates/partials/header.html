@@ -9,7 +9,16 @@
     </a>
     <nav class="primary-nav" aria-label="Navigasi utama">
       <ul>
-        {{range .NavItems}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}</a></li>
+        {{range .NavItems}}{{if .Children}}<li class="has-sub" data-sub>
+          <a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}</a>
+          <button type="button" class="sub-toggle" aria-expanded="false" aria-controls="sub-{{.Key}}" data-sub-toggle><span class="visually-hidden">Submenu {{.Label}}</span>{{icon "chevron-down"}}</button>
+          <div class="sub-menu" id="sub-{{.Key}}">
+            <ul role="list">
+              {{range .Children}}<li><a href="{{url .Path}}">{{.Label}}</a></li>
+              {{end}}
+            </ul>
+          </div>
+        </li>{{else}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}</a></li>{{end}}
         {{end}}
       </ul>
     </nav>

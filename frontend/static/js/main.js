@@ -6,10 +6,12 @@
   const header = document.querySelector("[data-header]");
   const toggle = document.querySelector("[data-menu-toggle]");
   const panel = document.querySelector("[data-menu-panel]");
+  const subs = [...document.querySelectorAll("[data-sub]")];
   let menuOpen = false;
   const updateHeader = () => {
     if (!header || !header.classList.contains("is-overlay")) return;
-    header.classList.toggle("is-solid", menuOpen || window.scrollY > 24);
+    const subOpen = subs.some((li) => li.classList.contains("is-open"));
+    header.classList.toggle("is-solid", menuOpen || subOpen || window.scrollY > 24);
   };
   updateHeader();
   addEventListener("scroll", updateHeader, { passive: true });
@@ -28,6 +30,50 @@
       if (e.key === "Escape" && menuOpen) { setMenu(false); toggle.focus(); }
     });
     matchMedia("(min-width: 64em)").addEventListener("change", (e) => { if (e.matches && menuOpen) setMenu(false); });
+  }
+
+  // Navigation dropdowns: open on mouse hover or with the arrow button (keyboard, touch).
+  // Over a hero the header turns solid while one is open.
+  const setSub = (li, open) => {
+    li.classList.toggle("is-open", open);
+    li.querySelector("[data-sub-toggle]").setAttribute("aria-expanded", String(open));
+  };
+  const closeSubs = (except) => subs.forEach((li) => { if (li !== except) setSub(li, false); });
+  subs.forEach((li) => {
+    li.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return;
+      closeSubs(li);
+      setSub(li, true);
+      updateHeader();
+    });
+    li.addEventListener("pointerleave", (e) => {
+      if (e.pointerType !== "mouse") return;
+      setSub(li, false);
+      updateHeader();
+    });
+    li.querySelector("[data-sub-toggle]").addEventListener("click", (e) => {
+      // A mouse has already opened it by hovering; keyboard and touch toggle.
+      const open = e.pointerType === "mouse" || !li.classList.contains("is-open");
+      closeSubs(li);
+      setSub(li, open);
+      updateHeader();
+    });
+    li.addEventListener("focusout", (e) => {
+      if (!li.contains(e.relatedTarget)) { setSub(li, false); updateHeader(); }
+    });
+  });
+  if (subs.length) {
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-sub]")) { closeSubs(); updateHeader(); }
+    });
+    addEventListener("keydown", (e) => {
+      const open = subs.find((li) => li.classList.contains("is-open"));
+      if (e.key === "Escape" && open) {
+        setSub(open, false);
+        updateHeader();
+        open.querySelector("[data-sub-toggle]").focus();
+      }
+    });
   }
 
   // Hero video: muted autoplay with a pause button; paused for reduced motion.

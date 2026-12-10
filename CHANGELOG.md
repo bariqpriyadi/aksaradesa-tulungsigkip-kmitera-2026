@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.6.0] - 2026-12-10
+### Ditambahkan
+- Dropdown di navigasi utama untuk Tentang (sepuluh halaman rincian), Program (lima program, Belanja produk desa, Jelajah Desa) dan Dokumentasi (kategori, langsung membuka tab galeri). Terbuka saat kursor di atasnya; untuk keyboard dan layar sentuh ada tombol panah di samping label. Esc dan klik di luar menutupnya. Di atas hero, header berubah putih selama dropdown terbuka. Isinya dibuat otomatis dari data konten.
+### Diubah
+- Logo ITERA di navbar dipotong menjadi pulau Sumatera saja, tanpa tulisan ITERA (`img/logo/itera-pulau.webp`). Logo lengkap tetap dipakai di deretan logo footer.
+- Bagian media sosial di footer berjudul "Hubungi kami", tanpa garis pembatas di atasnya dan lebih dekat ke kolom navigasi. Judul, nama organisasi, dan ikon rata tengah; di ponsel organisasi tersusun satu kolom.
+
 ## [0.5.0] - 2026-12-10
 ### Ditambahkan
 - Popup produk hasil desa di beranda. Saat kartu disorot (atau difokus dengan keyboard, atau fotonya diketuk di ponsel), kartu terangkat di tempatnya, latar halaman menggelap, penjelasan singkat produk muncul di bawah foto, dan foto produk berganti otomatis tiap 1,6 detik dengan titik penanda. Kartu lain tidak bergeser. Tutup dengan menggeser kursor keluar, Esc, atau mengetuk latar gelap. Foto tidak berputar jika pengguna memilih kurangi gerakan.

@@ -97,13 +97,49 @@ var navItems = []struct{ Key, Label, Path string }{
 	{"dokumentasi", "Dokumentasi", "dokumentasi/"},
 }
 
-// NavItem is used by the header template.
-type NavItem struct{ Key, Label, Path string }
+// NavItem is used by the header template. Children fill the dropdown on wide screens.
+type NavItem struct {
+	Key, Label, Path string
+	Children         []NavLink
+}
+
+// NavLink is one entry of a dropdown.
+type NavLink struct{ Label, Path string }
 
 func (p *Page) NavItems() []NavItem {
 	out := make([]NavItem, len(navItems))
 	for i, n := range navItems {
-		out[i] = NavItem{n.Key, n.Label, fmt.Sprintf("/%d/%s", p.Year, n.Path)}
+		path := fmt.Sprintf("/%d/%s", p.Year, n.Path)
+		out[i] = NavItem{Key: n.Key, Label: n.Label, Path: path}
+		if p.Y != nil {
+			out[i].Children = navChildren(n.Key, path, p.Y)
+		}
+	}
+	return out
+}
+
+// navChildren lists the pages and sections a top-level item opens onto.
+func navChildren(key, path string, y *content.Year) []NavLink {
+	var out []NavLink
+	switch key {
+	case "tentang":
+		for _, s := range y.About.Sections {
+			out = append(out, NavLink{s.Title, path + s.Slug + "/"})
+		}
+	case "program":
+		for _, pr := range y.Program.Programs {
+			out = append(out, NavLink{pr.Title, path + "#" + pr.Slug})
+		}
+		if y.Program.Shop.Title != "" {
+			out = append(out, NavLink{y.Program.Shop.Title, path + "#belanja"})
+		}
+		if y.Program.Game.Title != "" {
+			out = append(out, NavLink{y.Program.Game.Title, path + "#jelajah-desa"})
+		}
+	case "dokumentasi":
+		for _, g := range y.Docs.Groups() {
+			out = append(out, NavLink{g.Name, path + "#" + g.Slug})
+		}
 	}
 	return out
 }
