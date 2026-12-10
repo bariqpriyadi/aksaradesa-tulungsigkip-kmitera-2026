@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Watermark foto dokumentasi.
 
-Lencana putih berisi logo di kiri atas, ikon media sosial dan nama akun di
-kiri bawah. Foto diputar sesuai EXIF, dikecilkan, lalu disimpan sebagai WebP
-tanpa metadata (lokasi GPS dari kamera ikut terhapus).
+Logo putih di kiri atas, ikon media sosial dan nama akun di kiri bawah,
+dengan bayangan tipis. Foto diputar sesuai EXIF, dikecilkan, lalu disimpan
+sebagai WebP tanpa metadata (lokasi GPS dari kamera ikut terhapus).
 
     python3 tools/watermark/watermark.py FOLDER_ATAU_FOTO... -o FOLDER_KELUAR
     python3 tools/watermark/watermark.py --overlay 1920x1080 -o overlay.png
@@ -27,7 +27,7 @@ PHOTO_EXT = {".jpg", ".jpeg", ".png", ".webp", ".tif", ".tiff", ".bmp"}
 
 # Ukuran relatif terhadap sisi terpendek foto, supaya sama di foto mendatar dan tegak.
 MARGIN = 0.04
-BADGE_H = 0.06
+LOGO_H = 0.05
 TEXT = 0.022
 
 
@@ -82,48 +82,42 @@ def icon(name, size, color):
 def overlay(width, height, cfg):
     base = min(width, height)
     m = round(MARGIN * base)
-    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    white = (255, 255, 255, 255)
+    marks = Image.new("RGBA", (width, height), (0, 0, 0, 0))
 
-    # Lencana putih: logo berjajar di dalam kapsul.
-    h = round(BADGE_H * base)
-    lh = round(h * 0.68)
-    pad, gap = round(h * 0.34), round(h * 0.22)
-    logos = []
+    # Logo putih polos di kiri atas, tanpa lencana.
+    lh = round(LOGO_H * base)
+    x = m
     for p in cfg["logos"]:
         im = Image.open(ROOT / p).convert("RGBA")
-        logos.append(im.resize((max(1, round(im.width * lh / im.height)), lh), Image.LANCZOS))
-    bw = 2 * pad + sum(im.width for im in logos) + gap * (len(logos) - 1)
-    shadow = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    ImageDraw.Draw(shadow).rounded_rectangle((m, m + round(h * .05), m + bw, m + h + round(h * .05)), radius=h / 2, fill=(14, 20, 17, 60))
-    layer.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(h * .12)))
-    ImageDraw.Draw(layer).rounded_rectangle((m, m, m + bw, m + h), radius=h / 2, fill=(255, 255, 255, 255))
-    x = m + pad
-    for im in logos:
-        layer.alpha_composite(im, (x, m + (h - lh) // 2))
-        x += im.width + gap
+        im = im.resize((max(1, round(im.width * lh / im.height)), lh), Image.LANCZOS)
+        solid = Image.new("RGBA", im.size, white)
+        solid.putalpha(im.getchannel("A"))
+        marks.alpha_composite(solid, (x, m))
+        x += im.width + round(lh * 0.35)
 
-    # Nama akun di kiri bawah, putih dengan bayangan tipis agar terbaca di latar terang.
+    # Ikon media sosial dan nama akun di kiri bawah.
     fs = round(TEXT * base)
     font = ImageFont.truetype(str(ROOT / cfg["font"]), fs)
     isz = round(fs * 1.15)
-    row = Image.new("RGBA", (width, height), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(row)
-    asc, desc = font.getmetrics()
+    draw = ImageDraw.Draw(marks)
     y_mid = height - m - isz / 2
     x = m
     for group in cfg["handles"]:
         for name in group["icons"]:
-            row.alpha_composite(icon(name, isz, (255, 255, 255, 255)), (round(x), round(y_mid - isz / 2)))
+            marks.alpha_composite(icon(name, isz, white), (round(x), round(y_mid - isz / 2)))
             x += isz + fs * 0.3
         x += fs * 0.15
-        draw.text((x, y_mid), group["text"], font=font, fill=(255, 255, 255, 255), anchor="lm")
+        draw.text((x, y_mid), group["text"], font=font, fill=white, anchor="lm")
         x += draw.textlength(group["text"], font=font) + fs * 1.4
-    alpha = row.getchannel("A")
-    dark = Image.new("RGBA", (width, height), (14, 20, 17, 0))
-    dark.putalpha(alpha.point(lambda a: a * 170 // 255))
-    dark = dark.filter(ImageFilter.GaussianBlur(fs * 0.18))
-    layer.alpha_composite(dark, (0, max(1, round(fs * 0.06))))
-    layer.alpha_composite(row)
+
+    # Bayangan tipis di bawah semua tanda putih agar tetap terbaca di latar terang.
+    shadow = Image.new("RGBA", (width, height), (14, 20, 17, 0))
+    shadow.putalpha(marks.getchannel("A").point(lambda a: a * 170 // 255))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(fs * 0.18))
+    layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    layer.alpha_composite(shadow, (0, max(1, round(fs * 0.06))))
+    layer.alpha_composite(marks)
     return layer
 
 

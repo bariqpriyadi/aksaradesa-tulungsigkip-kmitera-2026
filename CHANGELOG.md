@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.9.1] - 2026-12-10
+### Diubah
+- Watermark: logo ITERA dan Bina Desa kini putih polos tanpa lencana, sedikit lebih besar (5% sisi terpendek foto), dengan bayangan tipis yang sama seperti teks nama akun.
+
 ## [0.9.0] - 2026-12-10
 ### Ditambahkan
 - Alat watermark foto dokumentasi (`tools/watermark/`, `make watermark`). Lencana putih berisi logo ITERA dan Bina Desa di kiri atas, ikon Instagram dan TikTok dengan nama akun Bina Desa di kiri bawah. Ukurannya mengikuti sisi terpendek foto, jadi sama di foto mendatar dan tegak. Foto diputar sesuai kamera, dikecilkan ke sisi terpanjang 1920 px, disimpan sebagai WebP, dan metadatanya (termasuk lokasi GPS) dihapus.

@@ -69,7 +69,7 @@ Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
 
 ## Watermark dokumentasi
 
-Setiap foto dokumentasi diberi lencana putih berisi logo ITERA dan Bina Desa di kiri atas, serta ikon Instagram dan TikTok dengan nama akun Bina Desa di kiri bawah. Watermark menyatu dengan file, jadi ikut terbawa saat foto diunduh.
+Setiap foto dokumentasi diberi logo ITERA dan Bina Desa berwarna putih di kiri atas, serta ikon Instagram dan TikTok dengan nama akun Bina Desa di kiri bawah. Semua tanda putih diberi bayangan tipis agar tetap terbaca di foto yang terang. Watermark menyatu dengan file, jadi ikut terbawa saat foto diunduh.
 
 1. Taruh foto asli di `foto-asli/` (diabaikan git), boleh dalam subfolder per kategori.
 2. Jalankan dari akar repo: `make watermark IN=foto-asli/pelatihan OUT=frontend/static/img/dokumentasi/pelatihan`.
