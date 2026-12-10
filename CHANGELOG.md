@@ -6,6 +6,12 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.10.0] - 2026-12-10
+### Ditambahkan
+- Kolom `group` pada data personalia. Halaman Personalia kini memisahkan Dosen dan Mahasiswa ke section masing-masing dengan latar kertas dan putih bergantian, berurutan sesuai kemunculan pertama kelompok di data.
+### Diubah
+- Keterangan unit dosen contoh tidak lagi berbunyi "Dosen" karena sudah tercakup judul kelompok; diganti nama program studi contoh.
+
 ## [0.9.5] - 2026-12-10
 ### Diubah
 - Header tidak lagi mengecil saat footer terlihat, tetapi bergeser ke atas dan tersembunyi sepenuhnya. Header turun kembali saat halaman digulir ke atas, saat menu ponsel atau dropdown terbuka, dan saat elemen di dalamnya mendapat fokus keyboard.

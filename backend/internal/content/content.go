@@ -133,7 +133,14 @@ type Person struct {
 	Title string `json:"title"` // gelar, e.g. "S.T., M.T."
 	Role  string `json:"role"`
 	Unit  string `json:"unit,omitempty"`
+	Group string `json:"group,omitempty"` // kelompok di halaman personalia, e.g. "Dosen", "Mahasiswa"
 	Photo Image  `json:"photo"`
+}
+
+// PeopleGroup is one block of the personalia page.
+type PeopleGroup struct {
+	Title  string
+	People []Person
 }
 
 type Partner struct {
@@ -159,6 +166,23 @@ type AboutSection struct {
 type About struct {
 	Hero     Image          `json:"hero"`
 	Sections []AboutSection `json:"sections"`
+}
+
+// PeopleGroups splits People by Group, in the order each group first appears.
+// People without a group form one untitled block.
+func (s AboutSection) PeopleGroups() []PeopleGroup {
+	var out []PeopleGroup
+	at := map[string]int{}
+	for _, p := range s.People {
+		i, ok := at[p.Group]
+		if !ok {
+			i = len(out)
+			at[p.Group] = i
+			out = append(out, PeopleGroup{Title: p.Group})
+		}
+		out[i].People = append(out[i].People, p)
+	}
+	return out
 }
 
 func (a About) Section(slug string) (AboutSection, bool) {

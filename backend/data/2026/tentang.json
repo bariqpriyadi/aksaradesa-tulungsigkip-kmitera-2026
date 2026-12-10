@@ -576,7 +576,8 @@
           "name": "Lorem Ipsum Dolor",
           "title": "S.T., M.T.",
           "role": "Ketua Pelaksana",
-          "unit": "Dosen Teknik Elektro",
+          "unit": "Teknik Elektro",
+          "group": "Dosen",
           "photo": {
             "alt": "Foto formal Lorem Ipsum Dolor"
           }
@@ -585,7 +586,8 @@
           "name": "Consectetur Adipiscing",
           "title": "S.Si., M.Si.",
           "role": "Anggota Pelaksana",
-          "unit": "Dosen",
+          "unit": "Biologi",
+          "group": "Dosen",
           "photo": {
             "alt": "Foto formal Consectetur Adipiscing"
           }
@@ -594,7 +596,8 @@
           "name": "Sed Do Eiusmod",
           "title": "S.P., M.P.",
           "role": "Anggota Pelaksana",
-          "unit": "Dosen",
+          "unit": "Akuakultur",
+          "group": "Dosen",
           "photo": {
             "alt": "Foto formal Sed Do Eiusmod"
           }
@@ -604,6 +607,7 @@
           "title": "",
           "role": "Koordinator Mahasiswa",
           "unit": "Teknik Elektro",
+          "group": "Mahasiswa",
           "photo": {
             "alt": "Foto formal Tempor Incididunt"
           }
@@ -613,6 +617,7 @@
           "title": "",
           "role": "Divisi IoT",
           "unit": "Teknik Elektro",
+          "group": "Mahasiswa",
           "photo": {
             "alt": "Foto formal Labore Et Dolore"
           }
@@ -622,6 +627,7 @@
           "title": "",
           "role": "Divisi Web Development",
           "unit": "Teknik Informatika",
+          "group": "Mahasiswa",
           "photo": {
             "alt": "Foto formal Magna Aliqua Ut"
           }
@@ -631,6 +637,7 @@
           "title": "",
           "role": "Divisi Budidaya",
           "unit": "Akuakultur",
+          "group": "Mahasiswa",
           "photo": {
             "alt": "Foto formal Enim Ad Minim"
           }
@@ -640,6 +647,7 @@
           "title": "",
           "role": "Divisi Dokumentasi",
           "unit": "Desain Komunikasi Visual",
+          "group": "Mahasiswa",
           "photo": {
             "alt": "Foto formal Veniam Quis Nostrud"
           }
