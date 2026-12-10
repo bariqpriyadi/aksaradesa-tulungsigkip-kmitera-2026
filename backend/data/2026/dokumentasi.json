@@ -1,0 +1,230 @@
+{
+  "categories": [
+    {
+      "slug": "sosialisasi",
+      "name": "Sosialisasi"
+    },
+    {
+      "slug": "peresmian",
+      "name": "Peresmian"
+    },
+    {
+      "slug": "kunjungan-lppm",
+      "name": "Kunjungan LPPM"
+    },
+    {
+      "slug": "monev-kemdiktisaintek",
+      "name": "Monev bersama Kemdiktisaintek"
+    },
+    {
+      "slug": "pelatihan",
+      "name": "Pelatihan"
+    },
+    {
+      "slug": "pemasangan-alat",
+      "name": "Pemasangan alat"
+    }
+  ],
+  "items": [
+    {
+      "kind": "foto",
+      "title": "Sosialisasi 1",
+      "category": "sosialisasi",
+      "date": "2026-10-01",
+      "image": {
+        "alt": "Foto sosialisasi",
+        "tone": "green"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Sosialisasi 2",
+      "category": "sosialisasi",
+      "date": "2026-10-04",
+      "image": {
+        "alt": "Foto sosialisasi",
+        "tone": "sand"
+      }
+    },
+    {
+      "kind": "video",
+      "title": "Sosialisasi 3",
+      "category": "sosialisasi",
+      "date": "2026-10-07",
+      "image": {
+        "alt": "Cuplikan video sosialisasi",
+        "tone": "ink"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Sosialisasi 4",
+      "category": "sosialisasi",
+      "date": "2026-10-10",
+      "image": {
+        "alt": "Foto sosialisasi",
+        "tone": "leaf"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Peresmian 1",
+      "category": "peresmian",
+      "date": "2026-10-13",
+      "image": {
+        "alt": "Foto peresmian",
+        "tone": "paper"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Peresmian 2",
+      "category": "peresmian",
+      "date": "2026-10-16",
+      "image": {
+        "alt": "Foto peresmian",
+        "tone": "green"
+      }
+    },
+    {
+      "kind": "video",
+      "title": "Peresmian 3",
+      "category": "peresmian",
+      "date": "2026-10-19",
+      "image": {
+        "alt": "Cuplikan video peresmian",
+        "tone": "sand"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Kunjungan LPPM 1",
+      "category": "kunjungan-lppm",
+      "date": "2026-10-22",
+      "image": {
+        "alt": "Foto kunjungan lppm",
+        "tone": "ink"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Kunjungan LPPM 2",
+      "category": "kunjungan-lppm",
+      "date": "2026-11-25",
+      "image": {
+        "alt": "Foto kunjungan lppm",
+        "tone": "leaf"
+      }
+    },
+    {
+      "kind": "video",
+      "title": "Kunjungan LPPM 3",
+      "category": "kunjungan-lppm",
+      "date": "2026-11-01",
+      "image": {
+        "alt": "Cuplikan video kunjungan lppm",
+        "tone": "paper"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Monev bersama Kemdiktisaintek 1",
+      "category": "monev-kemdiktisaintek",
+      "date": "2026-11-04",
+      "image": {
+        "alt": "Foto monev bersama kemdiktisaintek",
+        "tone": "green"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Monev bersama Kemdiktisaintek 2",
+      "category": "monev-kemdiktisaintek",
+      "date": "2026-11-07",
+      "image": {
+        "alt": "Foto monev bersama kemdiktisaintek",
+        "tone": "sand"
+      }
+    },
+    {
+      "kind": "video",
+      "title": "Monev bersama Kemdiktisaintek 3",
+      "category": "monev-kemdiktisaintek",
+      "date": "2026-11-10",
+      "image": {
+        "alt": "Cuplikan video monev bersama kemdiktisaintek",
+        "tone": "ink"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Pelatihan 1",
+      "category": "pelatihan",
+      "date": "2026-11-13",
+      "image": {
+        "alt": "Foto pelatihan",
+        "tone": "leaf"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Pelatihan 2",
+      "category": "pelatihan",
+      "date": "2026-11-16",
+      "image": {
+        "alt": "Foto pelatihan",
+        "tone": "paper"
+      }
+    },
+    {
+      "kind": "video",
+      "title": "Pelatihan 3",
+      "category": "pelatihan",
+      "date": "2026-11-19",
+      "image": {
+        "alt": "Cuplikan video pelatihan",
+        "tone": "green"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Pelatihan 4",
+      "category": "pelatihan",
+      "date": "2026-12-22",
+      "image": {
+        "alt": "Foto pelatihan",
+        "tone": "sand"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Pemasangan alat 1",
+      "category": "pemasangan-alat",
+      "date": "2026-12-25",
+      "image": {
+        "alt": "Foto pemasangan alat",
+        "tone": "ink"
+      }
+    },
+    {
+      "kind": "foto",
+      "title": "Pemasangan alat 2",
+      "category": "pemasangan-alat",
+      "date": "2026-12-01",
+      "image": {
+        "alt": "Foto pemasangan alat",
+        "tone": "leaf"
+      }
+    },
+    {
+      "kind": "video",
+      "title": "Pemasangan alat 3",
+      "category": "pemasangan-alat",
+      "date": "2026-12-04",
+      "image": {
+        "alt": "Cuplikan video pemasangan alat",
+        "tone": "paper"
+      }
+    }
+  ]
+}

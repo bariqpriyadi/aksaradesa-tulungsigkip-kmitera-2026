@@ -1,0 +1,59 @@
+{{define "content"}}{{$g := .Y.Guide}}
+{{template "page-head" .}}
+
+<section class="band band-white" aria-labelledby="dokumen-title">
+  <div class="wrap">
+    <h2 id="dokumen-title" class="display">Dokumen panduan</h2>
+    <ul class="doc-list" role="list">
+      {{range $g.Docs}}
+      <li class="doc-row">
+        <span class="doc-icon">{{icon "document"}}</span>
+        <div class="doc-main">
+          <p class="doc-device">{{.Device}}</p>
+          <h3>{{.Title}}</h3>
+          <p>{{.Summary}}</p>
+        </div>
+        <p class="doc-meta">{{.Format}} · {{.Size}}</p>
+        <a class="btn btn-outline" href="{{url .URL}}" download>{{icon "download"}}Unduh</a>
+      </li>
+      {{end}}
+    </ul>
+    {{if $g.Apps}}
+    <ul class="app-links" role="list">
+      {{range $g.Apps}}<li><a class="link-arrow" href="{{.URL}}" target="_blank" rel="noopener">{{.Label}}{{icon "arrow-up-right"}}</a></li>{{end}}
+    </ul>
+    {{end}}
+  </div>
+</section>
+
+<section class="band band-ink" aria-labelledby="video-title">
+  <div class="wrap">
+    <h2 id="video-title" class="display">Video tutorial</h2>
+    <ul class="videos" role="list">
+      {{range $g.Videos}}
+      <li class="video">
+        <a href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>
+          <div class="video-media">{{template "img" .Image}}<span class="video-play">{{icon "play"}}</span></div>
+          <h3>{{.Title}}</h3>
+          <p>{{.Duration}}</p>
+        </a>
+      </li>
+      {{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="band band-white" aria-labelledby="faq-title">
+  <div class="wrap split-text">
+    <h2 id="faq-title" class="display">FAQ</h2>
+    <div class="faq">
+      {{range $g.FAQ}}
+      <details>
+        <summary><h3>{{.Q}}</h3></summary>
+        <p>{{.A}}</p>
+      </details>
+      {{end}}
+    </div>
+  </div>
+</section>
+{{end}}

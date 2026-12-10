@@ -1,0 +1,61 @@
+{
+  "hero": {
+    "title": "Aksara Peduli Kemdiktisaintek ITERA",
+    "lead": "Tumbuh bersama Desa Tulung Singkip: dari kolam, kebun, dan cahaya matahari menuju desa yang mandiri.",
+    "video": "video/profil-placeholder.mp4",
+    "videoWebm": "video/profil-placeholder.webm",
+    "poster": "video/profil-poster.webp",
+    "cta": {
+      "label": "Lihat program",
+      "url": "/2026/program/"
+    }
+  },
+  "background": {
+    "title": "Latar belakang",
+    "text": [
+      "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna.",
+      "Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
+    ],
+    "image": {
+      "alt": "Foto kolam lele dan kebun hidroponik desa",
+      "tone": "leaf"
+    }
+  },
+  "products": {
+    "title": "Produk hasil desa",
+    "items": [
+      {
+        "name": "Lele segar",
+        "source": "Kolam lele bioflok",
+        "image": {
+          "alt": "Foto lele segar",
+          "tone": "leaf"
+        }
+      },
+      {
+        "name": "Abon lele",
+        "source": "Olahan lele",
+        "image": {
+          "alt": "Foto abon lele",
+          "tone": "sand"
+        }
+      },
+      {
+        "name": "Nugget lele",
+        "source": "Olahan lele",
+        "image": {
+          "alt": "Foto nugget lele",
+          "tone": "paper"
+        }
+      },
+      {
+        "name": "Sayur hidroponik",
+        "source": "Kelompok Wanita Tani",
+        "image": {
+          "alt": "Foto sayur hidroponik",
+          "tone": "leaf"
+        }
+      }
+    ]
+  }
+}

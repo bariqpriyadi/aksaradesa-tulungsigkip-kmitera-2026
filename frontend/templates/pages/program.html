@@ -1,0 +1,55 @@
+{{define "content"}}{{$pg := .Y.Program}}
+{{template "image-hero" (dict "P" . "Img" $pg.Hero)}}
+
+<section class="band band-white" aria-labelledby="program-list">
+  <div class="wrap">
+    <h2 id="program-list" class="display">Program {{.Year}}</h2>
+    <ol class="programs" role="list">
+      {{range $i, $p := $pg.Programs}}
+      <li class="program{{if odd $i}} is-reverse{{end}}" id="{{$p.Slug}}">
+        <div class="program-media">{{template "img" $p.Image}}</div>
+        <div class="program-text">
+          <p class="program-num" aria-hidden="true">{{pad2 (add $i 1)}}</p>
+          <h3>{{$p.Title}}</h3>
+          <p>{{$p.Summary}}</p>
+          {{if $p.Points}}<ul>{{range $p.Points}}<li>{{.}}</li>{{end}}</ul>{{end}}
+        </div>
+      </li>
+      {{end}}
+    </ol>
+  </div>
+</section>
+
+<section class="band band-green" id="belanja" aria-labelledby="belanja-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="belanja-title" class="display">{{$pg.Shop.Title}}</h2>
+      <a class="link-arrow" href="{{$pg.Shop.URL}}"{{if external $pg.Shop.URL}} target="_blank" rel="noopener"{{end}}>Kunjungi toko desa{{icon "arrow-up-right"}}</a>
+    </div>
+    <ul class="shop" role="list">
+      {{range $pg.Shop.Items}}
+      <li class="shop-item">
+        <div class="shop-media">{{template "img" .Image}}</div>
+        <div class="shop-body">
+          <h3>{{.Name}}</h3>
+          <p class="shop-source">{{.Source}}</p>
+          <p class="shop-price"><data value="{{.Price}}">{{.Price}}</data></p>
+          <a class="btn btn-light" href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon "bag"}}Belanja</a>
+        </div>
+      </li>
+      {{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="band band-paper" id="jelajah-desa" aria-labelledby="game-title">
+  <div class="wrap game">
+    <div class="game-art" aria-hidden="true">{{icon "map"}}</div>
+    <div class="game-text">
+      <h2 id="game-title" class="display">{{$pg.Game.Title}}</h2>
+      <p>{{$pg.Game.Text}}</p>
+      <p class="game-status">Segera hadir</p>
+    </div>
+  </div>
+</section>
+{{end}}

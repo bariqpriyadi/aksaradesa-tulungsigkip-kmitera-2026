@@ -1,0 +1,695 @@
+{
+  "hero": {
+    "alt": "Foto suasana Desa Tulung Singkip",
+    "tone": "ink"
+  },
+  "sections": [
+    {
+      "slug": "latar-belakang",
+      "title": "Latar belakang",
+      "style": "split",
+      "summary": "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna.",
+      "image": {
+        "src": "img/program/rancang-kiri.webp",
+        "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
+        "width": 1022,
+        "height": 668,
+        "fit": "contain",
+        "caption": "Rancang bangun sistem integrasi, tampak kiri."
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna."
+        },
+        {
+          "type": "p",
+          "text": "Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
+        },
+        {
+          "type": "p",
+          "text": "Lokasi sasaran dapat dikembangkan sebagai kawasan percontohan budidaya ikan dan tanaman secara terintegrasi, untuk meningkatkan efisiensi penggunaan sumber daya sekaligus memberi alternatif kegiatan produktif bagi masyarakat."
+        },
+        {
+          "type": "h2",
+          "text": "Permasalahan mitra"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Budidaya: pengelolaan budidaya ikan masih konvensional dan belum didukung pemantauan kualitas air secara real-time.",
+            "Teknologi: belum tersedia instrumentasi yang mengukur dan mencatat parameter kualitas air secara berkala.",
+            "Lingkungan: air hasil budidaya yang mengandung sisa metabolisme dan nutrien belum dimanfaatkan untuk produksi tanaman.",
+            "Energi: pompa, aerator, dan perangkat pendukung masih bergantung pada listrik konvensional.",
+            "Sumber daya manusia: pengetahuan dan keterampilan masyarakat tentang IoT, instrumentasi, hidroponik, bioflok, dan energi surya perlu ditingkatkan."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Kondisi mitra sasaran"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Mitra",
+            "Hulu",
+            "Proses",
+            "Hilir"
+          ],
+          "rows": [
+            [
+              "Kelompok Wanita Tani (mitra produktif)",
+              "Berpengalaman bertani, metode masih konvensional.",
+              "Hidroponik dan integrasi dengan budidaya lele belum optimal dan belum dipantau dengan teknologi.",
+              "Hasil budidaya berpotensi menjadi pangan dan pendapatan, nilai tambah masih terbatas."
+            ],
+            [
+              "Karang Taruna (mitra nonproduktif)",
+              "Berpotensi menjadi penggerak pemberdayaan masyarakat.",
+              "Keterampilan IoT, sensor, mikrokontroler, dan PLTS perlu ditingkatkan.",
+              "Diarahkan menjadi kader teknologi desa untuk pengoperasian dan pemeliharaan sistem."
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Kontribusi pada SDGs"
+        },
+        {
+          "type": "p",
+          "text": "Program mendukung SDGs 2 (tanpa kelaparan), 7 (energi bersih dan terjangkau), dan 12 (konsumsi dan produksi yang bertanggung jawab) melalui peningkatan produksi pangan, pemanfaatan energi surya, serta sirkulasi air dan nutrien dalam konsep ekonomi sirkular."
+        }
+      ]
+    },
+    {
+      "slug": "itera",
+      "title": "Institut Teknologi Sumatera",
+      "style": "image",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "image": {
+        "alt": "Foto kampus Institut Teknologi Sumatera",
+        "tone": "ink"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "type": "p",
+          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "h2",
+          "text": "Lorem ipsum dolor"
+        },
+        {
+          "type": "p",
+          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ]
+    },
+    {
+      "slug": "aksara-peduli",
+      "title": "Program Aksara Peduli",
+      "style": "color",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "type": "p",
+          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "h2",
+          "text": "Lorem ipsum dolor"
+        },
+        {
+          "type": "p",
+          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "image": {
+        "alt": "",
+        "tone": "green"
+      }
+    },
+    {
+      "slug": "lokasi",
+      "title": "Desa Tulung Singkip",
+      "style": "split",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "image": {
+        "alt": "Peta lokasi Desa Tulung Singkip",
+        "tone": "sand"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "type": "p",
+          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "h2",
+          "text": "Lorem ipsum dolor"
+        },
+        {
+          "type": "p",
+          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ]
+    },
+    {
+      "slug": "masyarakat",
+      "title": "Masyarakat desa",
+      "style": "split",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "image": {
+        "alt": "Foto masyarakat Desa Tulung Singkip",
+        "tone": "leaf"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "type": "p",
+          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "h2",
+          "text": "Lorem ipsum dolor"
+        },
+        {
+          "type": "p",
+          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ]
+    },
+    {
+      "slug": "program-2026",
+      "title": "Program 2026",
+      "style": "image",
+      "summary": "Smart Aquaponic yang mengintegrasikan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan IoT, dan panel surya bersama Kelompok Wanita Tani dan Karang Taruna.",
+      "image": {
+        "alt": "Foto instalasi Smart Aquaponic",
+        "tone": "green"
+      },
+      "body": [
+        {
+          "type": "h2",
+          "text": "Latar belakang"
+        },
+        {
+          "type": "p",
+          "text": "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna. Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
+        },
+        {
+          "type": "h2",
+          "text": "Sasaran"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kelompok Wanita Tani Desa Tulung Singkip sebagai mitra produktif, penggerak ekonomi desa pada aspek produksi, manajemen usaha, dan pemasaran.",
+            "Karang Taruna Desa Tulung Singkip sebagai mitra nonproduktif, disiapkan menjadi kader teknologi desa."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Permasalahan prioritas dan solusi"
+        },
+        {
+          "type": "table",
+          "text": "Pemetaan permasalahan Kelompok Wanita Tani",
+          "head": [
+            "Aspek",
+            "Permasalahan",
+            "Sub-permasalahan",
+            "Solusi"
+          ],
+          "rows": [
+            [
+              "Produksi",
+              "Metode pertanian masih konvensional sehingga hasil panen belum optimal.",
+              "Belum ada teknologi pemantauan tanaman; pengelolaan mengandalkan pengamatan langsung.",
+              "Pelatihan dan pendampingan teknologi pertanian."
+            ],
+            [
+              "Manajemen usaha",
+              "Integrasi hidroponik dengan budidaya lele belum dimanfaatkan.",
+              "Nutrien dari budidaya lele belum diolah untuk produksi tanaman.",
+              "Pendampingan sistem budidaya terintegrasi hidroponik dan akuakultur."
+            ],
+            [
+              "Pemasaran",
+              "Diversifikasi produk hasil pertanian masih terbatas.",
+              "Nilai tambah panen belum optimal karena minim pengolahan dan variasi produk.",
+              "Strategi diversifikasi dan pengolahan produk, dengan pelibatan anggota KWT dalam pembuatan komponen teknologi."
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Teknologi yang diterapkan"
+        },
+        {
+          "type": "p",
+          "text": "Solusi utama adalah Smart Aquaponic yang mengintegrasikan budidaya lele bioflok, hidroponik, IoT, dan PLTS dengan pendekatan teknologi tepat guna dan partisipatif."
+        },
+        {
+          "type": "h3",
+          "text": "Smart Bioflok Lele"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kolam dengan aerasi dan sirkulasi; rancangan berisi tiga kolam ikan berjajar.",
+            "Pemantauan kualitas air dengan sensor dan ESP32.",
+            "Pakan disalurkan ke kolam melalui pipa pakan dari tabung pakan bioflok."
+          ]
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/program/rancang-depan.webp",
+            "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan",
+            "width": 1599,
+            "height": 788,
+            "fit": "contain",
+            "caption": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan."
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Sistem otomasi pakan berbasis bioflok"
+        },
+        {
+          "type": "p",
+          "text": "Rak vertikal berukuran 51 cm x 150 cm berisi, dari atas ke bawah: tabung pengadukan, dua tabung fermentasi, dan box control. Sistem ini mengolah dan memfermentasi pakan bioflok, lalu menyalurkannya ke kolam secara otomatis."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/program/alat-pakan.webp",
+            "alt": "Sistem otomasi pakan berbasis bioflok dengan tabung pengadukan, dua tabung fermentasi, dan box control",
+            "width": 615,
+            "height": 806,
+            "fit": "contain",
+            "caption": "Sistem otomasi pakan berbasis bioflok, 51 cm x 150 cm."
+          }
+        },
+        {
+          "type": "h3",
+          "text": "Smart Aquaponic"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kolam lele terhubung dengan pipa hidroponik bertingkat pada rangka kayu.",
+            "Air dan nutrien sisa budidaya lele dimanfaatkan kembali untuk tanaman."
+          ]
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/program/rancang-kiri.webp",
+            "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
+            "width": 1022,
+            "height": 668,
+            "fit": "contain",
+            "caption": "Rancang bangun sistem integrasi, tampak kiri."
+          }
+        },
+        {
+          "type": "h3",
+          "text": "IoT dan PLTS"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kualitas air dipantau melalui dashboard digital, yaitu aplikasi IoT Bina Desa.",
+            "Panel surya dipasang sebagai atap rangka hidroponik dan memasok listrik untuk sensor, pompa, dan aerator."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Tahapan pelaksanaan"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Sosialisasi dan identifikasi: sosialisasi tujuan, manfaat, dan mekanisme program; identifikasi lahan, sumber daya, pola budidaya, dan kebutuhan teknologi; penyusunan desain dan kapasitas Smart Aquaponic.",
+            "Pelatihan: teori dan praktik budidaya serta pengoperasian sistem.",
+            "Penerapan teknologi: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Pendampingan dan evaluasi: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Keberlanjutan program: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Budidaya lele sistem bioflok.",
+            "Budidaya tanaman hidroponik.",
+            "Konsep dan pengoperasian Smart Aquaponic.",
+            "Pemantauan kualitas air menggunakan sensor.",
+            "Pengoperasian ESP32 dan sistem IoT.",
+            "Pengoperasian dan pemeliharaan PLTS.",
+            "Pencatatan produksi dan pemeliharaan sistem.",
+            "Pengelolaan serta pemasaran hasil produksi."
+          ],
+          "text": "Materi pelatihan:"
+        },
+        {
+          "type": "h2",
+          "text": "Indikator capaian"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Indikator",
+            "Target",
+            "Mitra"
+          ],
+          "rows": [
+            [
+              "Sistem Smart Aquaponic terpasang dan beroperasi",
+              "Akan ditetapkan",
+              "Kelompok Wanita Tani"
+            ],
+            [
+              "Kualitas air terpantau real-time melalui dashboard",
+              "Akan ditetapkan",
+              "Kelompok Wanita Tani"
+            ],
+            [
+              "Anggota mitra terlatih budidaya bioflok dan hidroponik",
+              "Akan ditetapkan",
+              "Kelompok Wanita Tani"
+            ],
+            [
+              "Produk olahan baru hasil diversifikasi",
+              "Akan ditetapkan",
+              "Kelompok Wanita Tani"
+            ],
+            [
+              "Kader teknologi desa terlatih IoT dan PLTS",
+              "Akan ditetapkan",
+              "Karang Taruna"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Keterkaitan kepakaran"
+        },
+        {
+          "type": "p",
+          "text": "Kepakaran Teknik Elektro berperan dalam pengembangan komponen sistem monitoring hidroponik terintegrasi, dan melibatkan anggota KWT dalam pemasangan serta pengoperasian alat monitoring. Kolaborasi ini memberi kesempatan mitra menguasai keterampilan teknis baru, meningkatkan nilai produk, dan memperluas sumber pendapatan."
+        },
+        {
+          "type": "h2",
+          "text": "SDGs"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "SDGs 2: peningkatan produksi pangan.",
+            "SDGs 7: pemanfaatan energi surya.",
+            "SDGs 12: sirkulasi air dan pemanfaatan nutrien dalam konsep ekonomi sirkular."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "km-itera",
+      "title": "Kementerian Sosial Masyarakat KM ITERA",
+      "style": "ink",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "type": "p",
+          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "h2",
+          "text": "Lorem ipsum dolor"
+        },
+        {
+          "type": "p",
+          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ],
+      "image": {
+        "alt": "",
+        "tone": "ink"
+      }
+    },
+    {
+      "slug": "lppm-itera",
+      "title": "LPPM ITERA",
+      "style": "split",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "image": {
+        "alt": "Foto kegiatan LPPM ITERA",
+        "tone": "paper"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        },
+        {
+          "type": "p",
+          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "h2",
+          "text": "Lorem ipsum dolor"
+        },
+        {
+          "type": "p",
+          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        }
+      ]
+    },
+    {
+      "slug": "personalia",
+      "title": "Personalia",
+      "style": "people",
+      "summary": "Anggota Program Aksara Peduli Kemdiktisaintek ITERA 2026.",
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+        }
+      ],
+      "image": {
+        "alt": "",
+        "tone": "paper"
+      },
+      "people": [
+        {
+          "name": "Lorem Ipsum Dolor",
+          "title": "S.T., M.T.",
+          "role": "Ketua Pelaksana",
+          "unit": "Dosen Teknik Elektro",
+          "photo": {
+            "alt": "Foto formal Lorem Ipsum Dolor"
+          }
+        },
+        {
+          "name": "Consectetur Adipiscing",
+          "title": "S.Si., M.Si.",
+          "role": "Anggota Pelaksana",
+          "unit": "Dosen",
+          "photo": {
+            "alt": "Foto formal Consectetur Adipiscing"
+          }
+        },
+        {
+          "name": "Sed Do Eiusmod",
+          "title": "S.P., M.P.",
+          "role": "Anggota Pelaksana",
+          "unit": "Dosen",
+          "photo": {
+            "alt": "Foto formal Sed Do Eiusmod"
+          }
+        },
+        {
+          "name": "Tempor Incididunt",
+          "title": "",
+          "role": "Koordinator Mahasiswa",
+          "unit": "Teknik Elektro",
+          "photo": {
+            "alt": "Foto formal Tempor Incididunt"
+          }
+        },
+        {
+          "name": "Labore Et Dolore",
+          "title": "",
+          "role": "Divisi IoT",
+          "unit": "Teknik Elektro",
+          "photo": {
+            "alt": "Foto formal Labore Et Dolore"
+          }
+        },
+        {
+          "name": "Magna Aliqua Ut",
+          "title": "",
+          "role": "Divisi Web Development",
+          "unit": "Teknik Informatika",
+          "photo": {
+            "alt": "Foto formal Magna Aliqua Ut"
+          }
+        },
+        {
+          "name": "Enim Ad Minim",
+          "title": "",
+          "role": "Divisi Budidaya",
+          "unit": "Akuakultur",
+          "photo": {
+            "alt": "Foto formal Enim Ad Minim"
+          }
+        },
+        {
+          "name": "Veniam Quis Nostrud",
+          "title": "",
+          "role": "Divisi Dokumentasi",
+          "unit": "Desain Komunikasi Visual",
+          "photo": {
+            "alt": "Foto formal Veniam Quis Nostrud"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "mitra",
+      "title": "Mitra desa",
+      "style": "color",
+      "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "image": {
+        "alt": "",
+        "tone": "green"
+      },
+      "body": [
+        {
+          "type": "p",
+          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        }
+      ],
+      "partners": [
+        {
+          "name": "Kelompok Wanita Tani",
+          "kind": "Mitra produktif",
+          "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "image": {
+            "alt": "Foto Kelompok Wanita Tani",
+            "tone": "leaf"
+          }
+        },
+        {
+          "name": "Karang Taruna Desa Tulung Singkip",
+          "kind": "Mitra nonproduktif",
+          "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "image": {
+            "alt": "Foto Karang Taruna",
+            "tone": "sand"
+          }
+        },
+        {
+          "name": "Pemerintah Desa Tulung Singkip",
+          "kind": "Fasilitator",
+          "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+          "image": {
+            "alt": "Foto Balai Desa Tulung Singkip",
+            "tone": "paper"
+          }
+        }
+      ]
+    }
+  ]
+}

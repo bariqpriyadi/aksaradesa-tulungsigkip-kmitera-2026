@@ -1,0 +1,370 @@
+// Package content holds the site's content model and loads it from JSON files.
+//
+// Layout of the data directory:
+//
+//	data/site.json            identity, logos, address, social links
+//	data/<year>/beranda.json  landing page
+//	data/<year>/tentang.json  about overview and its detail pages
+//	data/<year>/program.json  programs, shop highlight, game
+//	data/<year>/panduan.json  guide documents, tutorial videos, FAQ
+//	data/<year>/berita.json   news keyword and in-house articles
+//	data/<year>/dokumentasi.json  photo and video documentation
+package content
+
+import (
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strconv"
+)
+
+// Image is a picture. An empty Src renders a coloured placeholder labelled with Alt.
+type Image struct {
+	Src     string `json:"src,omitempty"`
+	Alt     string `json:"alt"`
+	Caption string `json:"caption,omitempty"`
+	// Tone of the placeholder: green, ink, paper, sand, leaf. Default: paper.
+	Tone string `json:"tone,omitempty"`
+	// Fit "contain" shows the whole picture (drawings, product shots); default is cover.
+	Fit    string `json:"fit,omitempty"`
+	Width  int    `json:"width,omitempty"`
+	Height int    `json:"height,omitempty"`
+}
+
+type Link struct {
+	Label string `json:"label"`
+	URL   string `json:"url"`
+	Icon  string `json:"icon,omitempty"`
+}
+
+type Logo struct {
+	Src string `json:"src"`
+	// WhiteSrc is an optional all-white version for the header over a hero.
+	// Without it the header whitens the logo with a CSS filter.
+	WhiteSrc string `json:"whiteSrc,omitempty"`
+	Alt      string `json:"alt"`
+	Width    int    `json:"width"`
+	Height   int    `json:"height"`
+}
+
+// Block is one piece of rich text in a detail page.
+// Type: p, h2, h3, ul, ol, table, figure, quote.
+type Block struct {
+	Type  string     `json:"type"`
+	Text  string     `json:"text,omitempty"`
+	Items []string   `json:"items,omitempty"`
+	Head  []string   `json:"head,omitempty"`
+	Rows  [][]string `json:"rows,omitempty"`
+	Image *Image     `json:"image,omitempty"`
+}
+
+type SocialGroup struct {
+	Name  string `json:"name"`
+	Links []Link `json:"links"`
+}
+
+type Site struct {
+	Name        string        `json:"name"`
+	ShortName   string        `json:"shortName"`
+	Description string        `json:"description"`
+	Village     string        `json:"village"`
+	Address     []string      `json:"address"`
+	MapsURL     string        `json:"mapsUrl"`
+	Copyright   string        `json:"copyright"`
+	NavLogos    []NavLogo     `json:"navLogos"`
+	FooterLogos []Logo        `json:"footerLogos"`
+	Socials     []SocialGroup `json:"socials"`
+	// Years with content, newest first. Filled by Load.
+	Years []int `json:"-"`
+}
+
+// NavLogo has an optional compact version for narrow screens.
+type NavLogo struct {
+	Logo
+	Compact *Logo `json:"compact,omitempty"`
+}
+
+// ---- Beranda ----
+
+type Hero struct {
+	Title     string `json:"title"`
+	Lead      string `json:"lead"`
+	Video     string `json:"video"`     // MP4 (H.264)
+	VideoWebM string `json:"videoWebm"` // optional WebM, tried first
+	Poster    string `json:"poster"`
+	CTA       Link   `json:"cta"`
+}
+
+type Product struct {
+	Name   string `json:"name"`
+	Source string `json:"source"`
+	Price  string `json:"price,omitempty"`
+	URL    string `json:"url,omitempty"`
+	Image  Image  `json:"image"`
+}
+
+type Home struct {
+	Hero       Hero `json:"hero"`
+	Background struct {
+		Title string   `json:"title"`
+		Text  []string `json:"text"`
+		Image Image    `json:"image"`
+	} `json:"background"`
+	Products struct {
+		Title string    `json:"title"`
+		Text  string    `json:"text"`
+		Items []Product `json:"items"`
+	} `json:"products"`
+}
+
+// ---- Tentang ----
+
+type Person struct {
+	Name  string `json:"name"`
+	Title string `json:"title"` // gelar, e.g. "S.T., M.T."
+	Role  string `json:"role"`
+	Unit  string `json:"unit,omitempty"`
+	Photo Image  `json:"photo"`
+}
+
+type Partner struct {
+	Name    string `json:"name"`
+	Kind    string `json:"kind"`
+	Summary string `json:"summary"`
+	Image   Image  `json:"image"`
+}
+
+type AboutSection struct {
+	Slug    string `json:"slug"`
+	Title   string `json:"title"`
+	Summary string `json:"summary"`
+	// Band style on the overview page: split (image beside text), color (green band),
+	// ink (dark band), image (full-bleed image band).
+	Style    string    `json:"style"`
+	Image    Image     `json:"image"`
+	Body     []Block   `json:"body"`
+	People   []Person  `json:"people,omitempty"`
+	Partners []Partner `json:"partners,omitempty"`
+}
+
+type About struct {
+	Hero     Image          `json:"hero"`
+	Sections []AboutSection `json:"sections"`
+}
+
+func (a About) Section(slug string) (AboutSection, bool) {
+	for _, s := range a.Sections {
+		if s.Slug == slug {
+			return s, true
+		}
+	}
+	return AboutSection{}, false
+}
+
+// ---- Program ----
+
+type Program struct {
+	Slug    string   `json:"slug"`
+	Title   string   `json:"title"`
+	Summary string   `json:"summary"`
+	Points  []string `json:"points"`
+	Image   Image    `json:"image"`
+}
+
+type ProgramPage struct {
+	Hero     Image     `json:"hero"`
+	Programs []Program `json:"programs"`
+	Shop     struct {
+		Title string    `json:"title"`
+		Text  string    `json:"text"`
+		URL   string    `json:"url"`
+		Items []Product `json:"items"`
+	} `json:"shop"`
+	Game struct {
+		Title string `json:"title"`
+		Text  string `json:"text"`
+	} `json:"game"`
+}
+
+// ---- Panduan ----
+
+type GuideDoc struct {
+	Title   string `json:"title"`
+	Device  string `json:"device"`
+	Summary string `json:"summary"`
+	Format  string `json:"format"`
+	Size    string `json:"size"`
+	URL     string `json:"url"`
+}
+
+type Video struct {
+	Title    string `json:"title"`
+	Duration string `json:"duration"`
+	URL      string `json:"url"`
+	Image    Image  `json:"image"`
+}
+
+type FAQ struct {
+	Q string `json:"q"`
+	A string `json:"a"`
+}
+
+type Guide struct {
+	Docs   []GuideDoc `json:"docs"`
+	Videos []Video    `json:"videos"`
+	FAQ    []FAQ      `json:"faq"`
+	Apps   []Link     `json:"apps"`
+}
+
+// ---- Berita ----
+
+type Article struct {
+	Slug    string  `json:"slug"`
+	Title   string  `json:"title"`
+	Date    string  `json:"date"` // YYYY-MM-DD
+	Author  string  `json:"author"`
+	Summary string  `json:"summary"`
+	Image   Image   `json:"image"`
+	Body    []Block `json:"body"`
+}
+
+type News struct {
+	// Keyword for the Google News search shown on the news page.
+	Keyword  string    `json:"keyword"`
+	Articles []Article `json:"articles"`
+}
+
+func (n News) Article(slug string) (Article, bool) {
+	for _, a := range n.Articles {
+		if a.Slug == slug {
+			return a, true
+		}
+	}
+	return Article{}, false
+}
+
+// ---- Dokumentasi ----
+
+type DocCategory struct {
+	Slug string `json:"slug"`
+	Name string `json:"name"`
+}
+
+type DocItem struct {
+	Kind     string `json:"kind"` // foto | video
+	Title    string `json:"title"`
+	Category string `json:"category"`
+	Date     string `json:"date"`
+	URL      string `json:"url,omitempty"`
+	Image    Image  `json:"image"`
+}
+
+type Docs struct {
+	Categories []DocCategory `json:"categories"`
+	Items      []DocItem     `json:"items"`
+}
+
+// DocGroup is a category with its items, for rendering.
+type DocGroup struct {
+	DocCategory
+	Items []DocItem
+}
+
+func (d Docs) Groups() []DocGroup {
+	var out []DocGroup
+	for _, c := range d.Categories {
+		g := DocGroup{DocCategory: c}
+		for _, it := range d.Items {
+			if it.Category == c.Slug {
+				g.Items = append(g.Items, it)
+			}
+		}
+		if len(g.Items) > 0 {
+			out = append(out, g)
+		}
+	}
+	return out
+}
+
+// ---- Tahun ----
+
+type Year struct {
+	Year    int         `json:"year"`
+	Home    Home        `json:"beranda"`
+	About   About       `json:"tentang"`
+	Program ProgramPage `json:"program"`
+	Guide   Guide       `json:"panduan"`
+	News    News        `json:"berita"`
+	Docs    Docs        `json:"dokumentasi"`
+}
+
+// Store is all loaded content.
+type Store struct {
+	Site  Site
+	Years map[int]*Year
+}
+
+func (s *Store) Latest() int {
+	if len(s.Site.Years) == 0 {
+		return 0
+	}
+	return s.Site.Years[0]
+}
+
+// Load reads site.json and every year directory under dir.
+func Load(dir string) (*Store, error) {
+	st := &Store{Years: map[int]*Year{}}
+	if err := readJSON(filepath.Join(dir, "site.json"), &st.Site); err != nil {
+		return nil, err
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return nil, err
+	}
+	for _, e := range entries {
+		y, err := strconv.Atoi(e.Name())
+		if !e.IsDir() || err != nil {
+			continue
+		}
+		yr := &Year{Year: y}
+		files := []struct {
+			name string
+			v    any
+		}{
+			{"beranda.json", &yr.Home},
+			{"tentang.json", &yr.About},
+			{"program.json", &yr.Program},
+			{"panduan.json", &yr.Guide},
+			{"berita.json", &yr.News},
+			{"dokumentasi.json", &yr.Docs},
+		}
+		for _, f := range files {
+			if err := readJSON(filepath.Join(dir, e.Name(), f.name), f.v); err != nil {
+				return nil, err
+			}
+		}
+		sort.SliceStable(yr.News.Articles, func(i, j int) bool {
+			return yr.News.Articles[i].Date > yr.News.Articles[j].Date
+		})
+		st.Years[y] = yr
+		st.Site.Years = append(st.Site.Years, y)
+	}
+	sort.Sort(sort.Reverse(sort.IntSlice(st.Site.Years)))
+	if len(st.Years) == 0 {
+		return nil, fmt.Errorf("no year directories in %s", dir)
+	}
+	return st, nil
+}
+
+func readJSON(path string, v any) error {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return err
+	}
+	if err := json.Unmarshal(b, v); err != nil {
+		return fmt.Errorf("%s: %w", path, err)
+	}
+	return nil
+}

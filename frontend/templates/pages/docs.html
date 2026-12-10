@@ -1,0 +1,33 @@
+{{define "content"}}
+{{template "page-head" .}}
+<div class="band band-white docs-band">
+  <div class="wrap">
+    <nav class="chips" aria-label="Kategori dokumentasi">
+      <ul role="list">
+        <li><a href="#semua" class="chip" data-chip="semua" aria-current="true">Semua</a></li>
+        {{range .Data}}<li><a href="#{{.Slug}}" class="chip" data-chip="{{.Slug}}">{{.Name}}</a></li>
+        {{end}}
+      </ul>
+    </nav>
+    <div id="semua">
+    {{range .Data}}
+    <section class="doc-group" id="{{.Slug}}" data-group="{{.Slug}}" aria-labelledby="g-{{.Slug}}">
+      <h2 id="g-{{.Slug}}">{{.Name}}</h2>
+      <ul class="gallery" role="list">
+        {{range .Items}}
+        <li class="gallery-item{{if eq .Kind "video"}} is-video{{end}}">
+          <figure>
+            {{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener">{{end}}
+            <div class="gallery-media">{{template "img" .Image}}{{if eq .Kind "video"}}<span class="video-play">{{icon "play"}}</span>{{end}}</div>
+            {{if .URL}}</a>{{end}}
+            <figcaption>{{.Title}}<time datetime="{{.Date}}">{{date .Date}}</time></figcaption>
+          </figure>
+        </li>
+        {{end}}
+      </ul>
+    </section>
+    {{end}}
+    </div>
+  </div>
+</div>
+{{end}}

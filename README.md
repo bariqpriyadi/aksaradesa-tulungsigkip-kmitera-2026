@@ -1,1 +1,84 @@
-# aksaradesa-tulungsigkip-kmitera-2026
+# Aksara Peduli Kemdiktisaintek ITERA
+
+Website informasi Program Aksara Peduli Kemdiktisaintek Institut Teknologi Sumatera di Desa Tulung Singkip. Halaman dirender di server dengan Go, jadi HTML-nya utuh untuk mesin pencari dan ringan di semua perangkat. Tidak ada framework JavaScript.
+
+## Preview
+
+https://bariqpriyadi.github.io/aksaradesa-tulungsigkip-kmitera-2026/
+
+GitHub Pages tidak bisa menjalankan Go, jadi preview memakai hasil ekspor statis dari server yang sama. Saat sudah ada VPS atau server ITERA, jalankan `backend/cmd/server` di sana. Lihat bagian Deploy.
+
+Aktifkan sekali di GitHub: Settings > Pages > Source: **GitHub Actions**.
+
+## Menjalankan
+
+Butuh Go 1.22 atau lebih baru.
+
+```bash
+make dev      # http://localhost:8080, template dan data dimuat ulang tiap request
+make test     # gofmt, go vet, go test
+make pages    # ekspor statis seperti di GitHub Pages ke dist/
+```
+
+## Struktur
+
+```
+backend/                Go (tanpa dependensi luar)
+  cmd/server/           server HTTP: halaman, file statis, API JSON
+  cmd/export/           ekspor semua halaman ke HTML statis (GitHub Pages)
+  internal/content/     model konten dan pemuat JSON
+  internal/news/        pencarian Google News lewat RSS, dengan cache
+  internal/web/         router, render template, SEO (sitemap, JSON-LD)
+  data/site.json        identitas, logo navbar dan footer, alamat, media sosial
+  data/2026/*.json      konten per tahun: beranda, tentang, program, panduan, berita, dokumentasi
+frontend/
+  templates/            base.html, partials/, pages/ (html/template)
+  icons/                ikon SVG garis, disisipkan langsung ke HTML
+  static/               css/, js/, fonts/ (Poppins), img/, video/
+VERSION                 versi situs
+```
+
+## Route
+
+| Halaman | Route |
+|---|---|
+| Beranda | `/2026/` (`/` dialihkan ke tahun terbaru) |
+| Tentang | `/2026/tentang/` |
+| Rincian tentang | `/2026/tentang/{latar-belakang, itera, aksara-peduli, lokasi, masyarakat, program-2026, km-itera, lppm-itera, personalia, mitra}/` |
+| Program | `/2026/program/` |
+| Panduan & FAQ | `/2026/panduan/` |
+| Berita | `/2026/berita/`, artikel `/2026/berita/{slug}/` |
+| Dokumentasi | `/2026/dokumentasi/` |
+| API | `/api/site`, `/api/2026`, `/api/2026/berita` (hanya di server Go) |
+
+Tahun baru cukup dengan folder baru, misalnya `backend/data/2027/`, berisi enam file JSON yang sama.
+
+## Mengubah konten
+
+Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
+
+- **Gambar:** `{"src": "img/...", "alt": "..."}`, path relatif ke `frontend/static/`. Tanpa `src`, yang tampil adalah placeholder berwarna berlabel `alt`; `tone` mengatur warnanya (`green`, `ink`, `paper`, `sand`, `leaf`). Untuk gambar teknik atau foto produk yang tidak boleh terpotong, tambahkan `"fit": "contain"`.
+- **Isi halaman rincian** (`body`) berupa blok: `p`, `h2`, `h3`, `ul`, `ol`, `table`, `figure`, `quote`.
+- **Berita:** halaman berita menggabungkan artikel di `berita.json` dengan hasil Google News untuk `keyword`, diurutkan dari yang terbaru. Artikel dummy bisa dihapus setelah pemberitaan nyata muncul.
+- **Logo footer:** tambahkan entri di `footerLogos` pada `site.json`. Bina Desa selalu tampil paling kanan.
+
+## Deploy ke server
+
+```bash
+cd backend
+go build -o ../bin/server ./cmd/server
+../bin/server -addr :8080 -site-url https://binadesa.itera.ac.id
+```
+
+Jalankan dari folder `backend/` (atau atur `-frontend` dan `-data`). Kalau situs berada di sub-folder, tambahkan `-base /sub-folder`. Di server, Google News diambil saat halaman dibuka dan disimpan 30 menit.
+
+## Desain
+
+- Tema terang. Font Poppins (dihosting sendiri).
+- Warna utama Hijau Daun `#1E5B3A` dari logo Bina Desa, Tinta `#0E1411`, Kertas `#F5F4EF`, dan aksen Pucuk `#B9DB8F` khusus di latar gelap. Biru Kemdiktisaintek dan emas ITERA sengaja tidak dipakai supaya ketiga logo tetap terpisah.
+- Pergantian section memakai gambar selebar layar dan blok warna, bukan kartu mengambang.
+- Tanpa emoji sebagai ikon, tanpa teks abu-abu di bawah judul, dan tanpa em dash.
+
+## Versi
+
+Setiap commit adalah satu versi (SemVer). Nomornya ada di `VERSION`, catatannya di [`CHANGELOG.md`](CHANGELOG.md), dan tag `vX.Y.Z` dibuat otomatis oleh workflow "Tag versi". Versi yang berjalan tampil di footer.

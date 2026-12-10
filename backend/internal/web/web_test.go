@@ -1,0 +1,91 @@
+package web
+
+import (
+	"net/http"
+	"net/http/httptest"
+	"strings"
+	"testing"
+)
+
+func newApp(t *testing.T, base string) http.Handler {
+	t.Helper()
+	a, err := New(Options{FrontendDir: "../../../frontend", DataDir: "../../data", BasePath: base, SiteURL: "https://example.test" + base, Version: "test"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return a.Handler()
+}
+
+func get(h http.Handler, path string) *httptest.ResponseRecorder {
+	rec := httptest.NewRecorder()
+	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, path, nil))
+	return rec
+}
+
+func TestEveryPageRenders(t *testing.T) {
+	a, err := New(Options{FrontendDir: "../../../frontend", DataDir: "../../data", SiteURL: "https://example.test", Version: "test"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := a.Handler()
+	for _, p := range a.Paths() {
+		rec := get(h, p)
+		if rec.Code != http.StatusOK {
+			t.Errorf("%s: HTTP %d", p, rec.Code)
+			continue
+		}
+		body := rec.Body.String()
+		for _, want := range []string{"<main", "<h1", `rel="canonical" href="https://example.test` + p + `"`, "application/ld+json"} {
+			if !strings.Contains(body, want) {
+				t.Errorf("%s: missing %q", p, want)
+			}
+		}
+		if strings.Count(body, "<h1") != 1 {
+			t.Errorf("%s: expected exactly one <h1>", p)
+		}
+		if strings.ContainsAny(body, "\u2014\u2013") {
+			t.Errorf("%s: contains an em or en dash", p)
+		}
+	}
+}
+
+func TestRouting(t *testing.T) {
+	h := newApp(t, "")
+	cases := []struct {
+		path string
+		code int
+		loc  string
+	}{
+		{"/", http.StatusFound, "/2026/"},
+		{"/2026/tentang", http.StatusMovedPermanently, "/2026/tentang/"},
+		{"/1999/", http.StatusNotFound, ""},
+		{"/2026/tentang/tidak-ada/", http.StatusNotFound, ""},
+		{"/2026/berita/tidak-ada/", http.StatusNotFound, ""},
+		{"/sitemap.xml", http.StatusOK, ""},
+		{"/api/2026", http.StatusOK, ""},
+		{"/static/css/main.css", http.StatusOK, ""},
+	}
+	for _, c := range cases {
+		rec := get(h, c.path)
+		if rec.Code != c.code {
+			t.Errorf("%s: HTTP %d, want %d", c.path, rec.Code, c.code)
+		}
+		if c.loc != "" && rec.Header().Get("Location") != c.loc {
+			t.Errorf("%s: Location %q, want %q", c.path, rec.Header().Get("Location"), c.loc)
+		}
+	}
+}
+
+func TestBasePath(t *testing.T) {
+	h := newApp(t, "/repo")
+	rec := get(h, "/repo/2026/")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("HTTP %d", rec.Code)
+	}
+	body := rec.Body.String()
+	for _, want := range []string{`href="/repo/2026/tentang/"`, `/repo/static/css/main.css`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("missing %q", want)
+		}
+	}
+}

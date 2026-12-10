@@ -1,0 +1,55 @@
+name: Deploy preview (GitHub Pages)
+
+# Renders every page to static HTML with the Go exporter and publishes it at
+#   https://<owner>.github.io/<repo>/
+# Google News results are fetched at build time; the daily schedule refreshes them
+# (GitHub runs schedules only on the default branch).
+# One-time setup: Settings > Pages > Source: "GitHub Actions".
+
+on:
+  push:
+    branches: [main, claude/magical-goodall-98vnkz]
+  schedule:
+    - cron: "17 22 * * *" # 05:17 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.mod
+      - name: Test
+        working-directory: backend
+        run: go test ./...
+      - name: Export static site
+        working-directory: backend
+        env:
+          REPO: ${{ github.event.repository.name }}
+          OWNER: ${{ github.repository_owner }}
+        run: go run ./cmd/export -out ../dist -base "/$REPO" -site-url "https://$OWNER.github.io/$REPO"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

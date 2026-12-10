@@ -1,0 +1,33 @@
+{{define "footer"}}
+<footer class="site-footer">
+  <div class="footer-logos">
+    <div class="wrap footer-logos-row">
+      {{range .Site.FooterLogos}}<img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">
+      {{end}}
+      <span class="lockup"><img src="{{src "img/logo/bina-desa.webp"}}" alt="" width="144" height="144" loading="lazy">Bina Desa</span>
+    </div>
+  </div>
+  <div class="footer-main">
+    <div class="wrap footer-grid">
+      <section class="footer-address" aria-labelledby="footer-itera">
+        <h2 id="footer-itera">Institut Teknologi Sumatera</h2>
+        <address>{{range .Site.Address}}{{.}}<br>{{end}}</address>
+        <a class="link-arrow" href="{{.Site.MapsURL}}" target="_blank" rel="noopener">{{icon "pin"}}Lihat peta</a>
+      </section>
+      {{range $i, $g := .Site.Socials}}
+      <section aria-labelledby="footer-social-{{$i}}">
+        <h2 id="footer-social-{{$i}}">{{$g.Name}}</h2>
+        <ul class="footer-links">
+          {{range $g.Links}}<li><a href="{{.URL}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon .Icon}}<span>{{.Label}}</span></a></li>
+          {{end}}
+        </ul>
+      </section>
+      {{end}}
+    </div>
+    <div class="wrap footer-bottom">
+      <p>{{.Site.Copyright}}</p>
+      <p>v{{.Version}}</p>
+    </div>
+  </div>
+</footer>
+{{end}}

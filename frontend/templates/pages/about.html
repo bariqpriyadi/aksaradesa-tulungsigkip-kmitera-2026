@@ -1,0 +1,53 @@
+{{define "content"}}{{$base := printf "/%d/tentang/" .Year}}
+{{template "image-hero" (dict "P" . "Img" .Y.About.Hero)}}
+{{range $i, $s := .Y.About.Sections}}{{$href := url (printf "%s%s/" $base $s.Slug)}}
+{{if eq $s.Style "color"}}
+<section class="band band-green" aria-labelledby="t-{{$s.Slug}}">
+  <div class="wrap split-text">
+    <h2 id="t-{{$s.Slug}}" class="display">{{$s.Title}}</h2>
+    <div class="prose"><p>{{$s.Summary}}</p><a class="btn btn-light" href="{{$href}}">Lihat selengkapnya{{icon "arrow-right"}}</a></div>
+  </div>
+</section>
+{{else if eq $s.Style "ink"}}
+<section class="band band-ink" aria-labelledby="t-{{$s.Slug}}">
+  <div class="wrap split-text">
+    <h2 id="t-{{$s.Slug}}" class="display">{{$s.Title}}</h2>
+    <div class="prose"><p>{{$s.Summary}}</p><a class="btn btn-light-outline" href="{{$href}}">Lihat selengkapnya{{icon "arrow-right"}}</a></div>
+  </div>
+</section>
+{{else if eq $s.Style "image"}}
+<section class="image-band" aria-labelledby="t-{{$s.Slug}}">
+  <div class="image-band-media">{{template "img" $s.Image}}</div>
+  <div class="scrim"></div>
+  <div class="wrap image-band-content">
+    <h2 id="t-{{$s.Slug}}" class="display">{{$s.Title}}</h2>
+    <p>{{$s.Summary}}</p>
+    <a class="btn btn-light" href="{{$href}}">Lihat selengkapnya{{icon "arrow-right"}}</a>
+  </div>
+</section>
+{{else if eq $s.Style "people"}}
+<section class="band band-paper" aria-labelledby="t-{{$s.Slug}}">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="t-{{$s.Slug}}" class="display">{{$s.Title}}</h2>
+      <a class="link-arrow" href="{{$href}}">Lihat selengkapnya{{icon "arrow-right"}}</a>
+    </div>
+    <ul class="people people-preview" role="list">
+      {{range $j, $p := $s.People}}{{if lt $j 4}}{{template "person" $p}}{{end}}{{end}}
+    </ul>
+  </div>
+</section>
+{{else}}
+<section class="band band-white about-split{{if odd $i}} is-reverse{{end}}" aria-labelledby="t-{{$s.Slug}}">
+  <div class="wrap split-media">
+    <div class="split-media-img">{{template "img" $s.Image}}</div>
+    <div class="split-media-text">
+      <h2 id="t-{{$s.Slug}}" class="display">{{$s.Title}}</h2>
+      <p>{{$s.Summary}}</p>
+      <a class="btn btn-outline" href="{{$href}}">Lihat selengkapnya{{icon "arrow-right"}}</a>
+    </div>
+  </div>
+</section>
+{{end}}
+{{end}}
+{{end}}

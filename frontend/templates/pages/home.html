@@ -1,0 +1,83 @@
+{{define "content"}}{{$h := .Y.Home}}{{$base := printf "/%d/" .Year}}
+<section class="hero" aria-labelledby="hero-title">
+  <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="{{src $h.Hero.Poster}}" data-hero-video aria-hidden="true">
+    {{if $h.Hero.VideoWebM}}<source src="{{src $h.Hero.VideoWebM}}" type="video/webm">{{end}}
+    <source src="{{src $h.Hero.Video}}" type="video/mp4">
+  </video>
+  <div class="scrim"></div>
+  <div class="wrap hero-content">
+    <h1 id="hero-title">{{$h.Hero.Title}}</h1>
+    <p class="hero-lead">{{$h.Hero.Lead}}</p>
+    <a class="btn btn-light" href="{{url $h.Hero.CTA.URL}}">{{$h.Hero.CTA.Label}}{{icon "arrow-right"}}</a>
+  </div>
+  <button class="hero-toggle" type="button" data-video-toggle aria-label="Jeda video" aria-pressed="false">
+    <span class="when-playing">{{icon "pause"}}</span><span class="when-paused">{{icon "play"}}</span>
+  </button>
+</section>
+
+<section class="band band-white" aria-labelledby="latar-title">
+  <div class="wrap split-text">
+    <h2 id="latar-title" class="display">{{$h.Background.Title}}</h2>
+    <div class="prose">
+      {{range $h.Background.Text}}<p>{{.}}</p>{{end}}
+      <a class="btn btn-primary" href="{{url (printf "%stentang/" $base)}}">Selengkapnya{{icon "arrow-right"}}</a>
+    </div>
+  </div>
+</section>
+<figure class="bleed">{{template "img" $h.Background.Image}}</figure>
+
+<section class="band band-green" aria-labelledby="produk-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="produk-title" class="display">{{$h.Products.Title}}</h2>
+      <a class="link-arrow" href="{{url (printf "%sprogram/#belanja" $base)}}">Belanja produk desa{{icon "arrow-right"}}</a>
+    </div>
+    <ul class="product-row" role="list">
+      {{range $h.Products.Items}}
+      <li class="product">
+        <div class="product-media">{{template "img" .Image}}</div>
+        <h3>{{.Name}}</h3>
+        <p>{{.Source}}</p>
+      </li>
+      {{end}}
+    </ul>
+  </div>
+</section>
+
+<section class="band band-white" aria-labelledby="berita-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="berita-title" class="display">Berita terkini</h2>
+    </div>
+    <div class="news-grid">
+      {{range .Data.News}}{{template "newscard" .}}{{end}}
+    </div>
+    <div class="band-foot">
+      <a class="btn btn-outline" href="{{url (printf "%sberita/" $base)}}">Lihat berita selengkapnya{{icon "arrow-right"}}</a>
+    </div>
+  </div>
+</section>
+
+<section class="band band-ink band-scroller" aria-labelledby="dok-title">
+  <div class="wrap band-head">
+    <h2 id="dok-title" class="display">Dokumentasi</h2>
+    <div class="scroller-nav">
+      <button type="button" class="icon-btn" data-scroll="-1" aria-label="Foto sebelumnya">{{icon "arrow-left"}}</button>
+      <button type="button" class="icon-btn" data-scroll="1" aria-label="Foto berikutnya">{{icon "arrow-right"}}</button>
+    </div>
+  </div>
+  <ul class="scroller" role="list" data-scroller tabindex="0" aria-label="Galeri dokumentasi">
+    {{range .Data.Docs}}
+    <li>
+      <figure>
+        {{template "img" .Image}}
+        <figcaption>{{.Title}}</figcaption>
+      </figure>
+    </li>
+    {{end}}
+  </ul>
+  <div class="wrap band-foot">
+    <a class="btn btn-light-outline" href="{{url (printf "%sdokumentasi/" $base)}}">Lihat semua dokumentasi{{icon "arrow-right"}}</a>
+  </div>
+</section>
+{{end}}

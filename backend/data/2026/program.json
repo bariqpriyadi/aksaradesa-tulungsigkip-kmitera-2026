@@ -1,0 +1,127 @@
+{
+  "hero": {
+    "alt": "Foto program di Desa Tulung Singkip",
+    "tone": "ink"
+  },
+  "programs": [
+    {
+      "slug": "kolam-lele-bioflok",
+      "title": "Kolam lele bioflok",
+      "summary": "Kolam lele dengan aerasi dan sirkulasi, dipantau sensor kualitas air dan diberi pakan dari sistem fermentasi bioflok otomatis.",
+      "points": [
+        "Pemantauan kualitas air dengan sensor dan ESP32.",
+        "Otomasi pakan: tabung pengadukan, dua tabung fermentasi, dan box control.",
+        "Pakan disalurkan ke kolam melalui pipa pakan."
+      ],
+      "image": {
+        "src": "img/program/alat-pakan.webp",
+        "alt": "Sistem otomasi pakan berbasis bioflok dengan tabung pengadukan, dua tabung fermentasi, dan box control",
+        "width": 615,
+        "height": 806,
+        "fit": "contain",
+        "caption": "Sistem otomasi pakan berbasis bioflok, 51 cm x 150 cm."
+      }
+    },
+    {
+      "slug": "hidroponik",
+      "title": "Hidroponik terintegrasi",
+      "summary": "Pipa hidroponik bertingkat yang memanfaatkan air dan nutrien sisa budidaya lele untuk tanaman.",
+      "points": [
+        "Sirkulasi air dari kolam ke tanaman.",
+        "Pemantauan sirkulasi nutrisi.",
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      ],
+      "image": {
+        "src": "img/program/rancang-kiri.webp",
+        "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
+        "width": 1022,
+        "height": 668,
+        "fit": "contain",
+        "caption": "Rancang bangun sistem integrasi, tampak kiri."
+      }
+    },
+    {
+      "slug": "ternak-maggot",
+      "title": "Ternak maggot",
+      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "points": [
+        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      ],
+      "image": {
+        "alt": "Foto ternak maggot",
+        "tone": "sand"
+      }
+    },
+    {
+      "slug": "iot-panel-surya",
+      "title": "IoT dan panel surya",
+      "summary": "Dashboard digital untuk memantau dan mengendalikan alat, dengan listrik dari panel surya untuk sensor, pompa, dan aerator.",
+      "points": [
+        "Aplikasi IoT Bina Desa untuk bioflok, kualitas air, hidroponik, dan panel surya.",
+        "Kontrol alat diamankan dengan PIN."
+      ],
+      "image": {
+        "src": "img/program/rancang-depan.webp",
+        "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan",
+        "width": 1599,
+        "height": 788,
+        "fit": "contain",
+        "caption": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan."
+      }
+    },
+    {
+      "slug": "program-kkn",
+      "title": "Program KKN lainnya",
+      "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "points": [
+        "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+        "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      ],
+      "image": {
+        "alt": "Foto kegiatan KKN",
+        "tone": "leaf"
+      }
+    }
+  ],
+  "shop": {
+    "title": "Belanja produk desa",
+    "url": "#",
+    "items": [
+      {
+        "name": "Abon lele",
+        "source": "Olahan lele",
+        "price": "Rp 35.000",
+        "url": "#",
+        "image": {
+          "alt": "Foto abon lele",
+          "tone": "sand"
+        }
+      },
+      {
+        "name": "Nugget lele",
+        "source": "Olahan lele",
+        "price": "Rp 28.000",
+        "url": "#",
+        "image": {
+          "alt": "Foto nugget lele",
+          "tone": "paper"
+        }
+      },
+      {
+        "name": "Sayur hidroponik",
+        "source": "Kelompok Wanita Tani",
+        "price": "Rp 10.000",
+        "url": "#",
+        "image": {
+          "alt": "Foto sayur hidroponik",
+          "tone": "leaf"
+        }
+      }
+    ]
+  },
+  "game": {
+    "title": "Jelajah Desa Tulung Singkip",
+    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+  }
+}

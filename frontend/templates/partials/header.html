@@ -1,0 +1,28 @@
+{{define "header"}}
+<header class="site-header{{if .Overlay}} is-overlay{{end}}" data-header>
+  <div class="header-inner">
+    <a class="brand" href="{{url (printf "/%d/" .Year)}}">
+      {{range .Site.NavLogos}}<span class="brand-logo{{if .WhiteSrc}} has-white{{end}}">
+        <picture class="logo-color">{{if .Compact}}<source media="(max-width: 40em)" srcset="{{src .Compact.Src}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}">{{end}}<img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}"></picture>
+        {{if .WhiteSrc}}<picture class="logo-white">{{if .Compact}}<source media="(max-width: 40em)" srcset="{{src .Compact.WhiteSrc}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}">{{end}}<img src="{{src .WhiteSrc}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}"></picture>{{end}}
+      </span>{{end}}
+    </a>
+    <nav class="primary-nav" aria-label="Navigasi utama">
+      <ul>
+        {{range .NavItems}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}</a></li>
+        {{end}}
+      </ul>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-toggle>
+      <span class="menu-toggle-open">{{icon "menu"}}</span><span class="menu-toggle-close">{{icon "close"}}</span>
+      <span class="menu-toggle-label">Menu</span>
+    </button>
+  </div>
+  <nav class="menu-panel" id="menu-panel" aria-label="Menu" data-menu-panel hidden>
+    <ul>
+      {{range .NavItems}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}{{icon "arrow-right"}}</a></li>
+      {{end}}
+    </ul>
+  </nav>
+</header>
+{{end}}

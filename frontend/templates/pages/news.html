@@ -1,0 +1,13 @@
+{{define "content"}}
+{{template "page-head" .}}
+<section class="band band-white" aria-label="Daftar berita">
+  <div class="wrap">
+    <div class="news-grid news-grid-all">
+      {{range .Data.Cards}}{{template "newscard" .}}{{end}}
+    </div>
+    <div class="band-foot">
+      <a class="btn btn-outline" href="{{.Data.SearchURL}}" target="_blank" rel="noopener">Cari di Google{{icon "arrow-up-right"}}</a>
+    </div>
+  </div>
+</section>
+{{end}}

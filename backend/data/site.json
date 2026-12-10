@@ -1,0 +1,168 @@
+{
+  "name": "Aksara Peduli Kemdiktisaintek ITERA",
+  "shortName": "Aksara Peduli ITERA",
+  "description": "Program Aksara Peduli Kemdiktisaintek Institut Teknologi Sumatera di Desa Tulung Singkip: budidaya lele bioflok, hidroponik, ternak maggot, pemantauan IoT, dan energi surya bersama masyarakat desa.",
+  "village": "Desa Tulung Singkip",
+  "address": [
+    "Jl. Terusan Ryacudu, Way Huwi",
+    "Kec. Jati Agung, Kabupaten Lampung Selatan",
+    "Lampung 35365"
+  ],
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Institut+Teknologi+Sumatera",
+  "copyright": "© All Rights Reserved. Divisi Web Development Aksara Peduli Kemdiktisaintek Institut Teknologi Sumatera",
+  "navLogos": [
+    {
+      "src": "img/logo/kemdiktisaintek.webp",
+      "alt": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+      "width": 721,
+      "height": 160,
+      "compact": {
+        "src": "img/logo/kemdiktisaintek-emblem.webp",
+        "alt": "",
+        "width": 158,
+        "height": 160,
+        "whiteSrc": "img/logo/kemdiktisaintek-emblem-white.webp"
+      },
+      "whiteSrc": "img/logo/kemdiktisaintek-white.webp"
+    },
+    {
+      "src": "img/logo/itera.webp",
+      "alt": "Institut Teknologi Sumatera",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "src": "img/logo/bina-desa.webp",
+      "alt": "Bina Desa",
+      "width": 144,
+      "height": 144
+    }
+  ],
+  "footerLogos": [
+    {
+      "src": "img/footer/01-kemendiktisaintek.webp",
+      "alt": "Kemendiktisaintek",
+      "width": 721,
+      "height": 160
+    },
+    {
+      "src": "img/footer/02-ditjen-risbang.webp",
+      "alt": "Ditjen Riset dan Pengembangan",
+      "width": 251,
+      "height": 160
+    },
+    {
+      "src": "img/footer/03-diktisaintek-berdampak.webp",
+      "alt": "Diktisaintek Berdampak",
+      "width": 542,
+      "height": 160
+    },
+    {
+      "src": "img/footer/04-mahasiswa-berdampak.webp",
+      "alt": "Mahasiswa Berdampak",
+      "width": 517,
+      "height": 160
+    },
+    {
+      "src": "img/footer/05-itera.webp",
+      "alt": "ITERA",
+      "width": 96,
+      "height": 96
+    },
+    {
+      "src": "img/footer/06-lppm-itera.webp",
+      "alt": "LPPM ITERA",
+      "width": 120,
+      "height": 47
+    },
+    {
+      "src": "img/footer/07-kkn-itera.webp",
+      "alt": "KKN ITERA",
+      "width": 223,
+      "height": 160
+    },
+    {
+      "src": "img/footer/99-km-itera.webp",
+      "alt": "KM ITERA",
+      "width": 97,
+      "height": 160
+    }
+  ],
+  "socials": [
+    {
+      "name": "Bina Desa",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "#",
+          "icon": "instagram"
+        },
+        {
+          "label": "TikTok",
+          "url": "#",
+          "icon": "tiktok"
+        },
+        {
+          "label": "YouTube",
+          "url": "#",
+          "icon": "youtube"
+        }
+      ]
+    },
+    {
+      "name": "ITERA",
+      "links": [
+        {
+          "label": "itera.ac.id",
+          "url": "https://www.itera.ac.id",
+          "icon": "globe"
+        },
+        {
+          "label": "Instagram",
+          "url": "#",
+          "icon": "instagram"
+        },
+        {
+          "label": "TikTok",
+          "url": "#",
+          "icon": "tiktok"
+        },
+        {
+          "label": "YouTube",
+          "url": "#",
+          "icon": "youtube"
+        }
+      ]
+    },
+    {
+      "name": "LPPM ITERA",
+      "links": [
+        {
+          "label": "lppm.itera.ac.id",
+          "url": "https://lppm.itera.ac.id",
+          "icon": "globe"
+        },
+        {
+          "label": "Instagram",
+          "url": "#",
+          "icon": "instagram"
+        }
+      ]
+    },
+    {
+      "name": "KKN ITERA",
+      "links": [
+        {
+          "label": "Laman KKN",
+          "url": "#",
+          "icon": "globe"
+        },
+        {
+          "label": "Instagram",
+          "url": "#",
+          "icon": "instagram"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{{define "content"}}{{$s := .Data}}
+<article>
+  {{if .Overlay}}{{template "image-hero" (dict "P" . "Img" $s.Image)}}{{else}}{{template "page-head" .}}{{end}}
+  <div class="band band-white">
+    <div class="wrap article-layout">
+      <p class="article-lead">{{$s.Summary}}</p>
+      <div class="prose">{{template "blocks" $s.Body}}</div>
+    </div>
+  </div>
+  {{if $s.People}}
+  <section class="band band-paper" aria-labelledby="daftar-personalia">
+    <div class="wrap">
+      <h2 id="daftar-personalia" class="display">Daftar personalia</h2>
+      <ul class="people" role="list">{{range $s.People}}{{template "person" .}}{{end}}</ul>
+    </div>
+  </section>
+  {{end}}
+  {{if $s.Partners}}
+  <section class="band band-paper" aria-labelledby="daftar-mitra">
+    <div class="wrap">
+      <h2 id="daftar-mitra" class="display">Mitra desa</h2>
+      <ul class="partners" role="list">
+        {{range $s.Partners}}
+        <li class="partner">
+          <div class="partner-media">{{template "img" .Image}}</div>
+          <div><p class="partner-kind">{{.Kind}}</p><h3>{{.Name}}</h3><p>{{.Summary}}</p></div>
+        </li>
+        {{end}}
+      </ul>
+    </div>
+  </section>
+  {{end}}
+</article>
+<nav class="band band-ink more-about" aria-labelledby="tentang-lain">
+  <div class="wrap">
+    <h2 id="tentang-lain" class="display">Tentang lainnya</h2>
+    <ul class="more-list" role="list">
+      {{range .Y.About.Sections}}{{if ne .Slug $s.Slug}}<li><a href="{{url (printf "/%d/tentang/%s/" $.Year .Slug)}}">{{.Title}}{{icon "arrow-right"}}</a></li>{{end}}
+      {{end}}
+    </ul>
+  </div>
+</nav>
+{{end}}

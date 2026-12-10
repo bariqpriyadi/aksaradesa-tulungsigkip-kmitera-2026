@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{if .Title}}{{.Title}} | {{end}}{{.Site.Name}} {{.Year}}</title>
+<meta name="description" content="{{.Description}}">
+<link rel="canonical" href="{{abs .Path}}">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:site_name" content="{{.Site.Name}}">
+<meta property="og:title" content="{{if .Title}}{{.Title}} | {{end}}{{.Site.Name}} {{.Year}}">
+<meta property="og:description" content="{{.Description}}">
+<meta property="og:url" content="{{abs .Path}}">
+<meta property="og:image" content="{{abs "/static/"}}{{.Image}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1e5b3a">
+<meta name="generator" content="Aksara Peduli v{{.Version}}">
+<link rel="icon" type="image/webp" href="{{src "img/logo/bina-desa.webp"}}">
+<link rel="preload" href="{{src "fonts/poppins-400.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{src "fonts/poppins-600.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "css/main.css"}}">
+<noscript><style>.site-header.is-overlay{position:absolute}</style></noscript>
+{{range .LD}}<script type="application/ld+json">{{.}}</script>
+{{end}}<script src="{{asset "js/main.js"}}" defer></script>
+</head>
+<body{{if .Overlay}} class="has-overlay"{{end}}>
+<a class="skip-link" href="#isi">Langsung ke isi</a>
+{{template "header" .}}
+<main id="isi" tabindex="-1">
+{{template "content" .}}
+</main>
+{{template "footer" .}}
+</body>
+</html>
