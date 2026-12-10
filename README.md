@@ -18,6 +18,7 @@ Butuh Go 1.22 atau lebih baru.
 make dev      # http://localhost:8080, template dan data dimuat ulang tiap request
 make test     # gofmt, go vet, go test
 make pages    # ekspor statis seperti di GitHub Pages ke dist/
+make watermark IN=foto-asli/pelatihan   # watermark foto dokumentasi, butuh Python 3 + Pillow
 ```
 
 ## Struktur
@@ -35,6 +36,7 @@ frontend/
   templates/            base.html, partials/, pages/ (html/template)
   icons/                ikon SVG garis, disisipkan langsung ke HTML
   static/               css/, js/, fonts/ (Poppins), img/, video/
+tools/watermark/        watermark foto dokumentasi (Python + Pillow) dan pengaturannya
 VERSION                 versi situs
 ```
 
@@ -64,6 +66,21 @@ Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
 - **Produk di beranda** (`beranda.json`): `summary` adalah penjelasan singkat yang muncul saat kartu disorot, `image` foto utama, dan `images` foto tambahan yang berganti otomatis.
 - **Dropdown navigasi** dibuat otomatis: Tentang dari `sections`, Program dari `programs` (plus Belanja dan Jelajah Desa), Dokumentasi dari kategori yang punya item.
 - **Media sosial** (`site.json`, `socials`): ikon yang tersedia `globe`, `instagram`, `tiktok`, `youtube`, `mail`. Untuk email, isi `url` dengan `mailto:alamat@contoh`.
+
+## Watermark dokumentasi
+
+Setiap foto dokumentasi diberi lencana putih berisi logo ITERA dan Bina Desa di kiri atas, serta ikon Instagram dan TikTok dengan nama akun Bina Desa di kiri bawah. Watermark menyatu dengan file, jadi ikut terbawa saat foto diunduh.
+
+1. Taruh foto asli di `foto-asli/` (diabaikan git), boleh dalam subfolder per kategori.
+2. Jalankan dari akar repo: `make watermark IN=foto-asli/pelatihan OUT=frontend/static/img/dokumentasi/pelatihan`.
+3. Hasilnya WebP dengan sisi terpanjang 1920 px, sudah diputar sesuai kamera, dan tanpa metadata (lokasi GPS ikut terhapus). Pakai path hasilnya di `dokumentasi.json`.
+
+Logo, nama akun, font, ukuran maksimum, dan kualitas diatur di `tools/watermark/watermark.json`. Untuk video, buat lapisan watermark seukuran video lalu tempelkan dengan ffmpeg sebelum diunggah:
+
+```bash
+python3 tools/watermark/watermark.py --overlay 1920x1080 -o overlay.png
+ffmpeg -i video.mp4 -i overlay.png -filter_complex overlay -c:a copy video-wm.mp4
+```
 
 ## Deploy ke server
 

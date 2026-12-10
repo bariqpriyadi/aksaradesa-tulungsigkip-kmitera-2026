@@ -6,6 +6,14 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.9.0] - 2026-12-10
+### Ditambahkan
+- Alat watermark foto dokumentasi (`tools/watermark/`, `make watermark`). Lencana putih berisi logo ITERA dan Bina Desa di kiri atas, ikon Instagram dan TikTok dengan nama akun Bina Desa di kiri bawah. Ukurannya mengikuti sisi terpendek foto, jadi sama di foto mendatar dan tegak. Foto diputar sesuai kamera, dikecilkan ke sisi terpanjang 1920 px, disimpan sebagai WebP, dan metadatanya (termasuk lokasi GPS) dihapus.
+- Mode `--overlay` untuk membuat lapisan watermark PNG transparan seukuran video, beserta perintah ffmpeg di README.
+- Folder `foto-asli/` diabaikan git, tempat foto asli sebelum diberi watermark.
+### Catatan
+- Nama akun `@binadesa.tulungsingkip` di `tools/watermark/watermark.json` masih sementara sampai akun resmi Bina Desa diketahui.
+
 ## [0.8.0] - 2026-12-10
 ### Ditambahkan
 - Header mengecil saat footer mulai terlihat: tinggi bar turun dari 72 px ke 52 px (64 px ke 48 px di ponsel) dan logo ikut mengecil, dengan transisi halus. Header kembali ke ukuran penuh saat halaman digulir ke atas atau menu ponsel dibuka. Tanpa animasi bila pengguna memilih gerak dikurangi.

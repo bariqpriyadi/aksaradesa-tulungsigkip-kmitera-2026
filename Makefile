@@ -1,5 +1,5 @@
 # Semua perintah dijalankan dari folder backend/.
-.PHONY: dev test export pages build
+.PHONY: dev test export pages build watermark
 
 dev:      ## server lokal http://localhost:8080, template dan data dimuat ulang tiap request
 	cd backend && go run ./cmd/server -dev
@@ -16,3 +16,8 @@ pages:    ## HTML statis seperti di GitHub Pages
 
 build:    ## binary server ke bin/server
 	cd backend && go build -o ../bin/server ./cmd/server
+
+IN ?= foto-asli
+OUT ?= frontend/static/img/dokumentasi
+watermark: ## watermark foto dokumentasi (dari akar repo): make watermark IN=foto-asli/pelatihan
+	python3 tools/watermark/watermark.py $(IN) -o $(OUT)

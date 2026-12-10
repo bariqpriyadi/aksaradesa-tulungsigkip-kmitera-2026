@@ -1,0 +1,12 @@
+{
+  "logos": [
+    "frontend/static/img/logo/itera-pulau.webp",
+    "frontend/static/img/logo/bina-desa.webp"
+  ],
+  "handles": [
+    { "icons": ["instagram", "tiktok"], "text": "@binadesa.tulungsingkip" }
+  ],
+  "font": "frontend/static/fonts/poppins-500.woff2",
+  "maxSide": 1920,
+  "quality": 82
+}

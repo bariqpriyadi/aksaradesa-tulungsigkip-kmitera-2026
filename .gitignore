@@ -2,3 +2,6 @@ dist/
 bin/
 *.log
 .DS_Store
+
+# Foto asli sebelum diberi watermark (bisa memuat lokasi GPS dari kamera)
+foto-asli/
