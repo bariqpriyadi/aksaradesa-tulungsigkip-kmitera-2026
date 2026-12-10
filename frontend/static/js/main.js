@@ -30,6 +30,19 @@
       if (e.key === "Escape" && menuOpen) { setMenu(false); toggle.focus(); }
     });
     matchMedia("(min-width: 64em)").addEventListener("change", (e) => { if (e.matches && menuOpen) setMenu(false); });
+    // A link to a section of the page already open must not leave the menu covering it.
+    panel.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+
+    // Sub-pages in the menu: one section unfolds at a time.
+    const groupToggles = [...panel.querySelectorAll("[data-menu-sub-toggle]")];
+    groupToggles.forEach((btn) => btn.addEventListener("click", () => {
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      groupToggles.forEach((other) => {
+        const on = other === btn && open;
+        other.setAttribute("aria-expanded", String(on));
+        document.getElementById(other.getAttribute("aria-controls")).hidden = !on;
+      });
+    }));
   }
 
   // Navigation dropdowns: open on mouse hover or with the arrow button (keyboard, touch).
@@ -60,6 +73,10 @@
     });
     li.addEventListener("focusout", (e) => {
       if (!li.contains(e.relatedTarget)) { setSub(li, false); updateHeader(); }
+    });
+    // Close once a page or section is chosen, also when it is on the page already open.
+    li.querySelector(".sub-menu").addEventListener("click", (e) => {
+      if (e.target.closest("a")) { setSub(li, false); updateHeader(); }
     });
   });
   if (subs.length) {
@@ -274,13 +291,20 @@
       select(t.dataset.tab, true);
     }));
 
-    // The address may name a category (#pelatihan) or one item (#pelatihan-12).
-    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
-    const startPane = target && target.closest("[data-pane]");
-    select(startPane ? startPane.dataset.pane : "", false);
-    if (startPane && target.classList.contains("gallery-item")) {
-      setPage(startPane, Math.floor(itemsOf(startPane).indexOf(target) / PER_PAGE), false);
-    }
+    // The address may name a category (#pelatihan) or one item (#pelatihan-12), on load
+    // and when a menu link changes it while this page is open.
+    const fromHash = (scroll) => {
+      const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+      const pane = target && target.closest("[data-pane]");
+      if (!pane && scroll) return;
+      select(pane ? pane.dataset.pane : "", false);
+      if (pane && target.classList.contains("gallery-item")) {
+        setPage(pane, Math.floor(itemsOf(pane).indexOf(target) / PER_PAGE), false);
+      }
+      if (scroll) gallery.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
+    };
+    fromHash(false);
+    addEventListener("hashchange", () => fromHash(true));
     gallery.dataset.ready = "";
 
     const lb = document.querySelector("[data-lightbox]");

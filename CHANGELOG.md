@@ -6,6 +6,17 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.7.0] - 2026-12-10
+### Ditambahkan
+- Sub-halaman di menu ponsel untuk Tentang, Program, dan Dokumentasi. Label membuka halamannya, tombol bulat di kanan membuka daftar sub-halaman. Hanya satu daftar terbuka sekaligus, dan daftar untuk halaman yang sedang dibuka langsung terbuka.
+### Diubah
+- Logo ITERA di deretan logo footer juga dipotong menjadi pulau Sumatera saja, sama dengan navbar. Logo LPPM, KKN, dan KM ITERA tidak diubah.
+### Diperbaiki
+- Memilih kategori dokumentasi dari dropdown atau menu ponsel saat sudah berada di halaman Dokumentasi kini mengganti tab galeri dan menggulir ke galeri. Sebelumnya hanya alamat yang berubah.
+- Dropdown dan menu ponsel tertutup setelah sebuah tautan dipilih, termasuk tautan ke bagian di halaman yang sama.
+### Dihapus
+- Berkas logo ITERA lengkap (`img/logo/itera.webp`, `img/footer/05-itera.webp`) yang tidak dipakai lagi.
+
 ## [0.6.0] - 2026-12-10
 ### Ditambahkan
 - Dropdown di navigasi utama untuk Tentang (sepuluh halaman rincian), Program (lima program, Belanja produk desa, Jelajah Desa) dan Dokumentasi (kategori, langsung membuka tab galeri). Terbuka saat kursor di atasnya; untuk keyboard dan layar sentuh ada tombol panah di samping label. Esc dan klik di luar menutupnya. Di atas hero, header berubah putih selama dropdown terbuka. Isinya dibuat otomatis dari data konten.
