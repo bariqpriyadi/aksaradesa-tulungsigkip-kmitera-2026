@@ -47,8 +47,8 @@
   }
 
   // Documentation showcase: the selected photo becomes the section backdrop.
-  // Advances every 5 s; stops on hover or focus, when the tab is hidden, when paused,
-  // and never starts for reduced motion.
+  // Advances every 5 s; stops while the pointer or focus is inside, when the tab is
+  // hidden, and never starts for reduced motion.
   const showcase = document.querySelector("[data-showcase]");
   if (showcase) {
     const bgs = showcase.querySelectorAll("[data-bg]");
@@ -56,9 +56,8 @@
     const roster = showcase.querySelector("[data-roster]");
     const items = showcase.querySelectorAll(".roster-item");
     const dots = showcase.querySelectorAll(".dot");
-    const toggleBtn = showcase.querySelector("[data-showcase-toggle]");
     const count = bgs.length;
-    let current = 0, timer = null, paused = reduceMotion, hovering = false;
+    let current = 0, timer = null, hovering = false;
 
     const select = (i) => {
       current = (i + count) % count;
@@ -84,20 +83,13 @@
     const stop = () => { clearInterval(timer); timer = null; };
     const start = () => {
       stop();
-      if (!paused && !hovering && !document.hidden && count > 1) timer = setInterval(() => select(current + 1), 5000);
-    };
-    const syncToggle = () => {
-      toggleBtn.setAttribute("aria-pressed", String(paused));
-      toggleBtn.setAttribute("aria-label", paused ? "Putar otomatis" : "Jeda putar otomatis");
+      if (!reduceMotion && !hovering && !document.hidden && count > 1) timer = setInterval(() => select(current + 1), 5000);
     };
 
     showcase.querySelectorAll("[data-select]").forEach((btn) =>
       btn.addEventListener("click", () => { select(Number(btn.dataset.select)); start(); }));
-    if (toggleBtn) {
-      toggleBtn.hidden = count < 2;
-      toggleBtn.addEventListener("click", () => { paused = !paused; syncToggle(); start(); });
-      syncToggle();
-    }
+    showcase.querySelectorAll("[data-step]").forEach((btn) =>
+      btn.addEventListener("click", () => { select(current + Number(btn.dataset.step)); start(); }));
     showcase.addEventListener("mouseenter", () => { hovering = true; stop(); });
     showcase.addEventListener("mouseleave", () => { hovering = false; start(); });
     showcase.addEventListener("focusin", () => { hovering = true; stop(); });

@@ -6,6 +6,15 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.2.1] - 2026-12-11
+### Ditambahkan
+- Panah sebelumnya dan berikutnya di showcase dokumentasi beranda; berputar dari foto terakhir ke pertama dan sebaliknya.
+### Diubah
+- Titik indikator showcase dokumentasi berada di tengah, diapit kedua panah.
+- "Lihat semua dokumentasi" menjadi tautan teks tanpa garis tepi.
+### Dihapus
+- Tombol jeda dan putar di showcase dokumentasi. Rotasi otomatis tetap berhenti saat kursor atau fokus ada di section.
+
 ## [0.2.0] - 2026-12-11
 ### Ditambahkan
 - Dokumentasi di beranda jadi seperti layar pemilihan karakter: foto terpilih menjadi latar section, daftar thumbnail untuk memilih, titik sebagai indikator, berganti otomatis tiap 5 detik dengan tombol jeda. Berhenti saat disentuh kursor atau fokus, dan tidak berputar jika pengguna memilih kurangi gerakan.

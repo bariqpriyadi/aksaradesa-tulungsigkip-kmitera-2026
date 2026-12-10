@@ -68,7 +68,7 @@
   <div class="wrap showcase-inner">
     <div class="showcase-head">
       <h2 id="dok-title" class="display">Dokumentasi</h2>
-      <a class="btn btn-light-outline" href="{{url (printf "%sdokumentasi/" $base)}}">Lihat semua dokumentasi{{icon "arrow-right"}}</a>
+      <a class="link-arrow" href="{{url (printf "%sdokumentasi/" $base)}}">Lihat semua dokumentasi{{icon "arrow-right"}}</a>
     </div>
     <div class="showcase-info" aria-live="polite">
       {{range $i, $d := .Data.Docs}}
@@ -85,12 +85,11 @@
       {{end}}
     </ul>
     <div class="showcase-controls">
+      <button type="button" class="showcase-arrow" data-step="-1" aria-label="Foto sebelumnya">{{icon "arrow-left"}}</button>
       <div class="dots" role="group" aria-label="Pilih foto">
         {{range $i, $d := .Data.Docs}}<button type="button" class="dot{{if eq $i 0}} is-active{{end}}" data-select="{{$i}}" aria-label="Foto {{add $i 1}} dari {{len $.Data.Docs}}"></button>{{end}}
       </div>
-      <button type="button" class="icon-btn showcase-toggle" data-showcase-toggle aria-pressed="false" aria-label="Jeda putar otomatis" hidden>
-        <span class="when-playing">{{icon "pause"}}</span><span class="when-paused">{{icon "play"}}</span>
-      </button>
+      <button type="button" class="showcase-arrow" data-step="1" aria-label="Foto berikutnya">{{icon "arrow-right"}}</button>
     </div>
   </div>
 </section>
