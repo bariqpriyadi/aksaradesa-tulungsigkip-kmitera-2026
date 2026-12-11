@@ -90,6 +90,7 @@ const SFX={
   tick(){tone(1760,A.ac.currentTime,.04,'square',.05)},
   blip(){tone(620+Math.random()*240,A.ac.currentTime,.035,A.pw[.5],.035)},
   step(){hiss(A.ac.currentTime,.05,.05,'lowpass',700)},
+  kecipak(){hiss(A.ac.currentTime,.1,.09,'bandpass',1800,600)},
   jump(){tone(300,A.ac.currentTime,.16,A.pw[.5],.08,null,760)},
   land(){hiss(A.ac.currentTime,.08,.09,'lowpass',520)},
   open(){const t=A.ac.currentTime;tone(784,t,.06,A.pw[.5],.1);tone(1175,t+.05,.1,A.pw[.5],.1)},
@@ -591,6 +592,8 @@ function buildWorld(){
   scene.add(sun);scene.add(sun.target);
   const solids=[];
   const C=(x,z,r)=>solids.push({c:1,x,z,r});
+  const DITCH=[[-100,-5.4],[-.6,28.6],[33.4,49.4],[54.6,75.6],[80.4,170]],CURB=[17.87,18.93];
+  const ditchX=x=>DITCH.some(([a,b])=>x>a&&x<b),ditchAt=(x,z)=>z>17.93&&z<18.87&&ditchX(x);
   const B=(x0,z0,x1,z1)=>solids.push({c:0,x0:Math.min(x0,x1),z0:Math.min(z0,z1),x1:Math.max(x0,x1),z1:Math.max(z0,z1)});
   const add=(m)=>{scene.add(m);return m};
   /* Denah untuk minimap: [x, z, lebar, dalam, warna] */
@@ -629,9 +632,15 @@ function buildWorld(){
   flat(270,.15,0xd8d4c8,35,20.2,.035);flat(270,.15,0xd8d4c8,35,25.8,.035);
   inst(box(1.6,.02,.15),0xe8e4da,Array.from({length:45},(_,i)=>[-99+i*6,.04,23]),false);
   flat(270,1.1,0xb59a74,35,19.5,.02);
-  for(const [x0,x1] of [[-100,-5.4],[-.6,28.6],[33.4,49.4],[54.6,75.6],[80.4,170]]){const len=x1-x0,cx=(x0+x1)/2;
+  /* Selokan berair di tepi jalan: bisa diseberangi, pemain melompati bibir selokan dan berjalan pelan di air */
+  for(const [x0,x1] of DITCH){const len=x1-x0,cx=(x0+x1)/2;
     add(mesh(box(len,.04,.9),0x2f362c,cx,.03,18.4)).castShadow=false;
-    add(mesh(box(len,.25,.16),0x9a9a90,cx,.12,17.87));add(mesh(box(len,.25,.16),0x9a9a90,cx,.12,18.93));B(x0,17.7,x1,19.1);mr(x0,17.95,x1,18.85,'#3b5f73')}
+    add(mesh(box(len,.02,.9),0x3f6d72,cx,.13,18.4,{transparent:true,opacity:.84,depthWrite:false})).castShadow=false;
+    add(mesh(box(len,.25,.16),0x9a9a90,cx,.12,17.87));add(mesh(box(len,.25,.16),0x9a9a90,cx,.12,18.93));mr(x0,17.95,x1,18.85,'#3b5f73')}
+  const ripples=[];let rip=0;
+  for(let i=0;i<8;i++){const m=new T3.Mesh(new T3.RingGeometry(.12,.17,18),new T3.MeshBasicMaterial({color:0xe4efe9,transparent:true,opacity:0,depthWrite:false}));
+    m.rotation.x=-Math.PI/2;m.visible=false;add(m);ripples.push({m,t:0})}
+  const ripple=(x,z)=>{const r=ripples[rip++%ripples.length];r.t=.8;r.m.position.set(x,.15,z);r.m.scale.setScalar(1);r.m.visible=true};
   for(const x of [-3,31,52,78]){add(mesh(box(4.8,.14,1.6),0xb8b4a8,x,.07,18.4));mr(x-2.4,17.7,x+2.4,19.1,'#b8b4a8')}
   for(const x of [-5.6,-.4,28.6,33.4,49.4,54.6,75.4,80.6]){add(mesh(box(.5,.62,1.3),0xe8e4da,x,.31,18.4));add(mesh(box(.52,.18,1.32),0xb3352a,x,.66,18.4));B(x-.25,17.75,x+.25,19.05)}
   /* Jalan rabat beton ke utara: masjid di barat, Kopdes di timur */
@@ -655,7 +664,6 @@ function buildWorld(){
 
   /* Rumah dan dapur KWT */
   oc(add(mesh(box(8,2.6,5),0xe6dccb,-17,1.3,10.5)));
-  const hroof=add(mesh(new T3.ConeGeometry(5.8,2.2,4),0x6e3a2c,-17,3.7,10.5));hroof.rotation.y=Math.PI/4;hroof.scale.set(1.15,1,.75);
   add(mesh(box(1,1.8,.06),0x5a3d27,-17,.9,13.02));add(mesh(box(1.2,.8,.06),0x37403c,-19.6,1.5,13.02));add(mesh(box(1.2,.8,.06),0x37403c,-14.4,1.5,13.02));
   add(mesh(box(.5,1.4,.5),0x8f8a80,-14.6,4,9.6));B(-21,8,-13,13.1);
 
@@ -780,6 +788,8 @@ function buildWorld(){
     g.setAttribute('position',new T3.Float32BufferAttribute([-x,0,z,x,0,z,r,h,0,-x,0,z,r,h,0,-r,h,0, x,0,-z,-x,0,-z,-r,h,0,x,0,-z,-r,h,0,r,h,0, -x,0,-z,-x,0,z,-r,h,0, x,0,z,x,0,-z,r,h,0, -x,0,z,x,0,-z,x,0,z, -x,0,z,-x,0,-z,x,0,-z],3));
     g.computeVertexNormals();return g};
   const roofAt=(w,d,h,c,x,y,z)=>{const m=add(mesh(hipRoof(w,d,h),c,x,y,z,{side:T3.DoubleSide}));if(w*d>=30)oc(m);return m};
+  /* atap limasan rumah KWT, cerobongnya tetap menembus atap */
+  roofAt(9.2,6.2,1.9,0x6e3a2c,-17,2.6,10.5);
   const signTex=(w,h,lines,bg)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const t=new T3.CanvasTexture(c);t.magFilter=T3.NearestFilter;
     const draw=()=>{const g=c.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,w,h);g.fillStyle='#F5F4EF';g.font='8px "Press Start 2P",monospace';g.textAlign='center';g.textBaseline='top';
       lines.forEach((s,i)=>g.fillText(s,w/2,Math.round((h-lines.length*10)/2)+1+i*10));t.needsUpdate=true};
@@ -915,7 +925,7 @@ function buildWorld(){
 
   /* Pemain */
   let PL=makePerson(mesh,box,LOOK[AVATARS[store.avatar].look]),me=PL.kid;add(me);me.position.set(-3,0,16);me.rotation.y=0;
-  let tx=null,tz=null,walkPh=0,stepT=0,nearT=null,orbit=0,hop=0,jy=0,jv=0,air=false,land=0;
+  let tx=null,tz=null,walkPh=0,stepT=0,nearT=null,orbit=0,hop=0,jy=0,jv=0,air=false,land=0,wet=false,wade=0;
   /* Lompat: kecepatan awal dan gravitasi, tinggi puncak sekitar 0,85 */
   const JV=5.4,GRAV=17;
   function jump(){if(rphase!=='jalan'||air)return false;air=true;jv=JV;land=0;sfx('jump');return true}
@@ -1008,16 +1018,22 @@ function buildWorld(){
       if(il>.2){tx=null;mag=Math.min(1,il);ix/=il;iz/=il;const cy=Math.cos(camS.yaw),sy=Math.sin(camS.yaw);vx=cy*ix-sy*iz;vz=-sy*ix-cy*iz}
       else if(tx!==null){const dx=tx-me.position.x,dz=tz-me.position.z,d=Math.hypot(dx,dz);if(d<.25)tx=null;else{vx=dx/d;vz=dz/d;mag=1}}
     }
-    const moving=mag>0,spd=4.6*mag;
+    const moving=mag>0,spd=4.6*mag*(wet?.6:1);
     if(moving){const ox=me.position.x,oz=me.position.z;me.position.x+=vx*spd*dt;me.position.z+=vz*spd*dt;resolve();
       if(tx!==null&&Math.hypot(me.position.x-ox,me.position.z-oz)<spd*dt*.2)tx=null;
+      /* melangkahi bibir selokan: lompatan kecil */
+      if(!air&&hop<=0&&ditchX(me.position.x)&&CURB.some(c=>(oz-c)*(me.position.z-c)<0))hop=.35;
       turn(me,Math.atan2(vx,vz),dt*14);
-      walkPh+=dt*11*Math.max(.55,mag)*(air?.35:1);stepT-=dt;if(stepT<=0&&!air){stepT=.3;sfx('step')}}
+      walkPh+=dt*11*Math.max(.55,mag)*(air?.35:1);stepT-=dt;if(stepT<=0&&!air){if(wet){stepT=.36;sfx('kecipak');ripple(me.position.x,me.position.z)}else{stepT=.3;sfx('step')}}}
     else walkPh+=(Math.round(walkPh/Math.PI)*Math.PI-walkPh)*Math.min(1,dt*10);
     const sw=Math.sin(walkPh)*.7;PL.legL.rotation.x=sw;PL.legR.rotation.x=-sw;PL.armL.rotation.x=-sw*.8;PL.armR.rotation.x=sw*.8;
     if(air){jv-=GRAV*dt;jy+=jv*dt;if(jy<=0){jy=0;jv=0;air=false;land=.18;sfx('land')}}
     if(air){const up=Math.max(0,Math.min(1,jv/JV));PL.legL.rotation.x=-.75;PL.legR.rotation.x=.45;PL.armL.rotation.x=-2.3-up*.4;PL.armR.rotation.x=-2.3-up*.4;me.position.y=jy}
     else if(hop>0){hop-=dt;me.position.y=Math.max(0,Math.sin(hop/.35*Math.PI))*.4}else me.position.y=moving?Math.abs(Math.sin(walkPh))*.06:0;
+    /* di dalam selokan kaki terendam air */
+    {const w=!air&&ditchAt(me.position.x,me.position.z);if(w&&!wet){sfx('splash');ripple(me.position.x,me.position.z)}wet=w;
+      wade+=((wet&&hop<=0?-.13:0)-wade)*Math.min(1,dt*12);me.position.y+=wade}
+    for(const r of ripples)if(r.t>0){r.t-=dt;const u=1-r.t/.8;r.m.scale.setScalar(1+u*1.8);r.m.material.opacity=.7*(1-u);if(r.t<=0)r.m.visible=false}
     if(petArm>0){petArm-=dt;PL.armR.rotation.x=-1.15+Math.sin(clock*11)*.28;if(!moving)turn(me,Math.atan2(cat.x-me.position.x,cat.z-me.position.z),dt*10)}
     if(land>0){land=Math.max(0,land-dt);const q=Math.sin(land/.18*Math.PI)*.16;me.scale.set(1+q*.5,1-q,1+q*.5)}else if(me.scale.y!==1)me.scale.set(1,1,1);
     nearT=null;let bd=9;for(const t of talkers){const d=Math.hypot(t.x-me.position.x,t.z-me.position.z);if(d<(t.post?2.6:1.8)&&d<bd){bd=d;nearT=t}}
@@ -1466,7 +1482,9 @@ function geoData(){
   if(GD)return GD;
   const dec=(s,q)=>s.split(' ').filter(Boolean).map(r=>{const o=[];let i=0,x=0,y=0;
     const nx=()=>{let v=0,sh=0,b;do{b=r.charCodeAt(i++)-63;v|=(b&31)<<sh;sh+=5}while(b>=32);return v&1?~(v>>1):v>>1};
-    while(i<r.length){x+=nx();y+=nx();o.push(x*q*D2R,y*q*D2R)}return o});
+    while(i<r.length){x+=nx();y+=nx();o.push(x*q*D2R,y*q*D2R)}
+    const a=new Float64Array(o);let x0=9,y0=9,x1=-9,y1=-9;for(let j=0;j<a.length;j+=2){x0=Math.min(x0,a[j]);x1=Math.max(x1,a[j]);y0=Math.min(y0,a[j+1]);y1=Math.max(y1,a[j+1])}
+    a.bb=[x0,y0,x1,y1];return a});
   GD={world:dec(GEO.world,.1),land50:dec(GEO.land50,.02),idn:dec(GEO.idn,.02),prov:dec(GEO.prov,.01),lampung:dec(GEO.lampung,.003),kab:dec(GEO.kab,.002),lutara:dec(GEO.lutara,.002)};
   return GD;
 }
@@ -1476,14 +1494,30 @@ const INTRO_END=13,TS=[105.046,-4.9];
 const TGT=['BUMI','INDONESIA','PULAU SUMATERA','PROVINSI LAMPUNG','PROVINSI LAMPUNG','KAB. LAMPUNG UTARA','KEC. BLAMBANGAN PAGAR','DESA TULUNG SINGKIP','DESA TULUNG SINGKIP'];
 const ease3=u=>u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
 function introView(t){let i=0;while(i<KF.length-2&&t>KF[i+1][0])i++;const a=KF[i],b=KF[i+1],u=ease3(clamp((t-a[0])/(b[0]-a[0]),0,1));
-  return {lon:a[1]+(b[1]-a[1])*u,lat:a[2]+(b[2]-a[2])*u,span:Math.exp(Math.log(a[3])+(Math.log(b[3])-Math.log(a[3]))*u),seg:i,moving:a[3]!==b[3]||a[1]!==b[1]}}
+  return {lon:a[1]+(b[1]-a[1])*u,lat:a[2]+(b[2]-a[2])*u,span:Math.exp(Math.log(a[3])+(Math.log(b[3])-Math.log(a[3]))*u),seg:i,p:clamp((t-a[0])/(b[0]-a[0]),0,1),moving:a[3]!==b[3]||a[1]!==b[1]}}
 const num=(v,d)=>v.toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d});
 function drawIntro(){
   const t=intro.t,v=introView(t),g=hx,cx=HW/2,cy=HH/2,k=HH/(v.span*D2R),l0=v.lon*D2R,p0=v.lat*D2R,sp=Math.sin(p0),cp=Math.cos(p0),D=geoData();
   if(v.seg!==intro.k){intro.k=v.seg;sfx(v.moving?'zoom':'lock')}
-  const P=(lon,lat)=>{const cl=Math.cos(lat),dl=lon-l0,cd=Math.cos(dl),x=cl*Math.sin(dl),y=cp*Math.sin(lat)-sp*cl*cd,c=sp*Math.sin(lat)+cp*cl*cd;
-    if(c<0){const m=Math.hypot(x,y)||1;return [cx+x/m*k,cy-y/m*k]}return [cx+x*k,cy-y*k]};
-  const path=rs=>{g.beginPath();for(const r of rs){for(let i=0;i<r.length;i+=2){const [x,y]=P(r[i],r[i+1]);if(i)g.lineTo(x,y);else g.moveTo(x,y)}g.closePath()}};
+  /* proyeksi ortografis ke qx,qy tanpa membuat larik baru, supaya tidak memicu jeda pembersihan memori; qc<0 artinya di balik bumi */
+  let qx=0,qy=0,qc=0,ux=0,uy=0;
+  const Q=(lon,lat)=>{const cl=Math.cos(lat),dl=lon-l0,cd=Math.cos(dl);ux=cl*Math.sin(dl);uy=cp*Math.sin(lat)-sp*cl*cd;qc=sp*Math.sin(lat)+cp*cl*cd;qx=cx+ux*k;qy=cy-uy*k};
+  const P=(lon,lat)=>{Q(lon,lat);if(qc<0){const m=Math.hypot(ux,uy)||1;return [cx+ux/m*k,cy-uy/m*k]}return [qx,qy]};
+  /* Pulau dipotong di garis cakrawala: bagian di balik bumi diganti busur tepi bola.
+     Dulu titik di belakang ditempel ke tepi, sehingga benua Amerika menutupi seluruh bola dan warna darat dan laut terbalik.
+     Saat diperbesar, pulau di luar layar dilewati dan titik yang jaraknya kurang dari satu piksel digabung. */
+  const hy=v.span*.65*D2R,hw=hy*HW/HH/Math.max(.2,cp),win=v.span<40?[l0-hw,p0-hy,l0+hw,p0+hy]:null,TAU=Math.PI*2;
+  const path=rs=>{g.beginPath();for(const r of rs){const b=r.bb;if(win&&(b[2]<win[0]||b[0]>win[2]||b[3]<win[1]||b[1]>win[3]))continue;
+    const n=r.length;let s0=-1;for(let i=0;i<n;i+=2){Q(r[i],r[i+1]);if(qc>=0){s0=i;break}}if(s0<0)continue;
+    let lx=qx,ly=qy,px=ux,py=uy,pc=qc,ea=0;g.moveTo(qx,qy);
+    for(let j=2;j<=n;j+=2){const i=(s0+j)%n;Q(r[i],r[i+1]);
+      if((pc>=0)!==(qc>=0)){const f=pc/(pc-qc),ex=px+(ux-px)*f,ey=py+(uy-py)*f,a=Math.atan2(-ey,ex);
+        if(qc<0){ea=a;g.lineTo(cx+Math.cos(a)*k,cy+Math.sin(a)*k)}
+        else{let d=a-ea;d-=Math.round(d/TAU)*TAU;const st=Math.max(1,Math.ceil(Math.abs(d)/.08));for(let q=1;q<=st;q++){const aa=ea+d*q/st;g.lineTo(cx+Math.cos(aa)*k,cy+Math.sin(aa)*k)}}
+        lx=1e9}
+      if(qc>=0&&(j===n||Math.abs(qx-lx)+Math.abs(qy-ly)>.9)){g.lineTo(qx,qy);lx=qx;ly=qy}
+      px=ux;py=uy;pc=qc}
+    g.closePath()}};
   const poly=(rs,fill,stroke,lw)=>{path(rs);
     if(fill){g.fillStyle=fill;g.fill('evenodd')}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||1;g.stroke()}};
   g.fillStyle='#0E1411';g.fillRect(0,0,HW,HH);
@@ -1496,7 +1530,8 @@ function drawIntro(){
     for(let lo=-180;lo<180;lo+=30){let on=false;for(let la=-90;la<=90;la+=6){const L=lo*D2R,A=la*D2R,c=sp*Math.sin(A)+cp*Math.cos(A)*Math.cos(L-l0);if(c<0){on=false;continue}const [x,y]=P(L,A);if(on)g.lineTo(x,y);else g.moveTo(x,y);on=true}}
     for(let la=-60;la<=60;la+=30){let on=false;for(let lo=-180;lo<=180;lo+=6){const L=lo*D2R,A=la*D2R,c=sp*Math.sin(A)+cp*Math.cos(A)*Math.cos(L-l0);if(c<0){on=false;continue}const [x,y]=P(L,A);if(on)g.lineTo(x,y);else g.moveTo(x,y);on=true}}
     g.stroke();g.globalAlpha=1}
-  const aW=clamp((v.span-24)/20,0,1),aOut=clamp((v.span-2.4)/1.6,0,1),a50=clamp((60-v.span)/20,0,1)*aOut,aI=clamp((t-1.1)/.8,0,1)*aOut,aP=clamp((6-v.span)/2.5,0,1),aK=clamp((2-v.span)/.8,0,1);
+  const vil=clamp((t-10.1)/.8,0,1),geo=vil<1;
+  const aW=geo?clamp((v.span-24)/20,0,1):0,aOut=clamp((v.span-2.4)/1.6,0,1),a50=clamp((60-v.span)/20,0,1)*aOut,aI=clamp((t-1.1)/.8,0,1)*aOut,aP=geo?clamp((6-v.span)/2.5,0,1):0,aK=geo?clamp((2-v.span)/.8,0,1):0;
   if(aW>0){g.globalAlpha=aW;poly(D.world,'#2b4a36')}
   if(a50>0){g.globalAlpha=a50;poly(D.land50,'#2b4a36')}
   if(aI>0){g.globalAlpha=aI;poly(D.idn,'#1E5B3A','#B9DB8F',1)}
@@ -1521,7 +1556,6 @@ function drawIntro(){
   pin(TS[0],TS[1],5.9,7.9,['PROVINSI LAMPUNG']);
   pin(TS[0],TS[1],8.2,10.3,['KEC. BLAMBANGAN PAGAR','KAB. LAMPUNG UTARA']);
   /* desa: peta game muncul dari titik pin */
-  const vil=clamp((t-10.1)/.8,0,1);
   if(vil>0){g.globalAlpha=vil;g.fillStyle='#0E1411';g.fillRect(0,0,HW,HH);const sc=.5+.5*ease3(vil),w=HW*.9*sc,h=(HH-70)*sc;
     const m=paintMap(g,-36,-20,100,36,cx-w/2,cy-h/2+8,w,h);mapMarks(g,m,3.5,false);mapMe(g,m,.8);
     const n=Math.floor(clamp((t-10.8)/.6,0,1)*26);if(n)txt('Area program Aksara Peduli'.slice(0,n),cx,HH-38,8,'#B9DB8F','center');g.globalAlpha=1}
@@ -1529,10 +1563,11 @@ function drawIntro(){
   g.fillStyle='#B9DB8F';g.globalAlpha=.07;for(let x=Math.round((t*6)%24);x<HW;x+=24)g.fillRect(x,0,1,HH);for(let y=0;y<HH;y+=24)g.fillRect(0,y,HW,1);
   g.globalAlpha=.16;g.fillRect(0,Math.round((t*80)%(HH+40))-20,HW,2);g.globalAlpha=1;
   for(const [x,y,sx,sy] of [[6,6,1,1],[HW-6,6,-1,1],[6,HH-6,1,-1],[HW-6,HH-6,-1,-1]]){g.fillRect(sx>0?x:x-18,sy>0?y:y-2,18,2);g.fillRect(sx>0?x:x-2,sy>0?y:y-18,2,18)}
-  if(vil<1){const a=t*2.4,r=v.moving?14:10;g.strokeStyle='#F5F4EF';g.lineWidth=1.5;g.globalAlpha=v.moving?.7:.95;
+  /* bidikan membesar halus saat bergerak, tidak meloncat dari 10 ke 14 piksel */
+  if(vil<1){const a=t*2.4,mv=v.moving?Math.sin(Math.PI*v.p):0,r=10+4*mv;g.strokeStyle='#F5F4EF';g.lineWidth=1.5;g.globalAlpha=(.95-.25*mv)*(1-vil);
     for(let i=0;i<4;i++){g.beginPath();g.arc(cx,cy,r,a+i*Math.PI/2,a+i*Math.PI/2+.9);g.stroke()}g.globalAlpha=1}
   txt('PELACAK LOKASI',14,14,8,'#B9DB8F');txt(TGT[v.seg],HW-14,14,8,'#F5F4EF','right');
-  txt(`${num(-v.lat,2)} LS  ${num(v.lon,2)} BT`,14,HH-24,8,'#F5F4EF');
+  txt(`${num(Math.abs(v.lat),2)} ${v.lat>0?'LU':'LS'}  ${num(v.lon,2)} BT`,14,HH-24,8,'#F5F4EF');
   if(v.span<60){const km=Math.exp(Math.log(v.span*HW/HH*111)*(1-vil)+Math.log(.136)*vil);txt('LEBAR '+(km<1?num(Math.round(km*1000),0)+' M':(km<10?num(km,1):num(Math.round(km),0))+' KM'),HW-14,26,8,'#B9DB8F','right')}
   if(v.moving&&Math.sin(t*12)>0)txt('MEMPERBESAR',cx,HH-40,8,'#B9DB8F','center');else if(!v.moving&&vil<1)txt('TERKUNCI',cx,HH-40,8,'#B9DB8F','center');
   if(t>12.4){g.globalAlpha=clamp((t-12.4)/.6,0,1);g.fillStyle='#0E1411';g.fillRect(0,0,HW,HH);g.globalAlpha=1}
@@ -1671,6 +1706,9 @@ async function start(data){
   if(typeof data.px==='number'&&typeof data.pz==='number')W.place(data.px,data.pz);
   setLoad(.95,'Memuat huruf piksel');
   if(document.fonts&&document.fonts.load)await Promise.race([document.fonts.load('8px "Press Start 2P"').catch(()=>{}),nap(1500)]);
+  /* data peta dibuka dan intro digambar sekali selagi layar muat tampil, supaya frame pertama intro tidak tersendat */
+  setLoad(.98,'Menyiapkan peta');await nap(0);
+  try{geoData();for(const t of [0,5,11]){intro={t,k:introView(t).seg};drawIntro()}}catch(e){}intro=null;hx.clearRect(0,0,HW,HH);
   setLoad(1,'Siap');await nap(120);
   ov('<b>Jelajah Tulung Singkip</b><div class="lbar" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div><p>Siap. Main membuka layar penuh, menyalakan suara, lalu melacak lokasi desa dari luar angkasa.</p><p class="note">Game ini karya ilustrasi. Bentuk desa, bangunan, dan tokohnya tidak sama dengan Desa Tulung Singkip yang asli.</p><div class="row"><button data-act="buka">Main</button>'+(ONSITE?'':siteLink('Situs Aksara Peduli'))+'</div>',true,'load');
 }

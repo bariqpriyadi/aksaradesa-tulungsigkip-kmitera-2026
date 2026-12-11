@@ -6,6 +6,19 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.18.0] - 2026-12-11
+### Ditambahkan
+- Section game kecil di Beranda, di antara foto kolam dan Produk hasil desa: pita gelap berisi gambar game, judul "Main Jelajah Desa", satu kalimat ajakan, dan tombol Main sekarang ke halaman game. Isinya diatur dari `game` di `beranda.json`; judul kosong menyembunyikannya.
+- Di dalam game: selokan di tepi jalan kini berisi air. Tokoh melangkahi bibir selokan dengan lompatan kecil, kakinya terendam, jalannya melambat, dan tiap langkah di air membuat riak dan bunyi kecipak.
+
+### Diubah
+- Di dalam game: atap rumah dan dapur KWT diganti atap limasan yang sejajar dengan dindingnya, cerobong tetap menembus atap. Atap lama tampak miring dan terpelintir dari atas.
+- Di dalam game: koordinat pelacak lokasi di belahan utara ditulis LU, bukan LS dengan tanda minus.
+
+### Diperbaiki
+- Di dalam game: dinding tak terlihat di sepanjang selokan dihapus, jadi selokan bisa diseberangi di mana saja, bukan hanya di jembatan.
+- Intro pelacak lokasi tidak lagi patah. Warna darat dan laut pada bola bumi sempat terbalik lalu berbalik mendadak saat diperbesar, karena benua di sisi belakang bumi ditempel ke tepi bola dan menutupinya; kini pulau dipotong rapi di garis cakrawala. Data peta juga dibuka selagi layar muat, dan pulau di luar layar tidak digambar, sehingga frame pertama dan saat memperbesar ke Lampung tidak tersendat. Bidikan di tengah layar membesar dan mengecil halus.
+
 ## [0.17.1] - 2026-12-11
 ### Diperbaiki
 - Di dalam game: balon teks warga yang memulai obrolan kini bertahan sampai lawan bicaranya menjawab, jadi kedua kalimat terbaca bersamaan.

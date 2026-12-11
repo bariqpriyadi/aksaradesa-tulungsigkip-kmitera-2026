@@ -186,6 +186,30 @@ func TestOrderWhatsApp(t *testing.T) {
 	}
 }
 
+// The home page has a short game band between the pond photo and the products, linking to the game.
+func TestHomeGameBand(t *testing.T) {
+	h := newApp(t, "/repo")
+	body := get(h, "/repo/2026/").Body.String()
+	band := strings.Index(body, `class="band band-ink game-mini"`)
+	photo := strings.Index(body, `img/foto/kolam-bioflok.webp`)
+	products := strings.Index(body, `id="produk-title"`)
+	if band < 0 {
+		t.Fatal("home page has no game band")
+	}
+	if !(photo < band && band < products) {
+		t.Errorf("game band should sit between the pond photo and the products (photo %d, band %d, products %d)", photo, band, products)
+	}
+	section := body[band:products]
+	for _, want := range []string{`href="/repo/2026/program/jelajah-desa/"`, "Main sekarang", "Main Jelajah Desa", "/repo/static/img/program/jelajah-desa.webp"} {
+		if !strings.Contains(section, want) {
+			t.Errorf("game band missing %q", want)
+		}
+	}
+	if strings.Count(body, "<h1") != 1 {
+		t.Error("home page should keep a single h1")
+	}
+}
+
 // The game page carries only the game: the 3D screen, its own scripts and links that stay on the
 // site (base path included), and none of the design notes from the minigame prototype.
 func TestGamePage(t *testing.T) {

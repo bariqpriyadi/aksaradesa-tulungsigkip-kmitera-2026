@@ -24,6 +24,16 @@
       "height": 1080
     }
   },
+  "game": {
+    "title": "Main Jelajah Desa",
+    "text": "Keliling area program di browser, ngobrol dengan warga, lalu tangkap lele dan pilah sampah. Tanpa instal, bisa di HP.",
+    "image": {
+      "src": "img/program/jelajah-desa.webp",
+      "alt": "",
+      "width": 1200,
+      "height": 900
+    }
+  },
   "products": {
     "title": "Produk hasil desa",
     "items": [

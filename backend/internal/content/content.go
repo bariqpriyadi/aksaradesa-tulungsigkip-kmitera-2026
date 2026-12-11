@@ -177,6 +177,12 @@ type Home struct {
 		Short string `json:"short,omitempty"`
 		Image Image  `json:"image"`
 	} `json:"background"`
+	// Game is the short band that invites visitors to the browser game. Empty title hides it.
+	Game struct {
+		Title string `json:"title"`
+		Text  string `json:"text"`
+		Image Image  `json:"image"`
+	} `json:"game"`
 	Products struct {
 		Title string    `json:"title"`
 		Text  string    `json:"text"`

@@ -27,6 +27,19 @@
 </section>
 <figure class="bleed">{{template "img" $h.Background.Image}}</figure>
 
+{{with $h.Game}}{{if .Title}}{{$play := printf "%sprogram/jelajah-desa/" $base}}
+<section class="band band-ink game-mini" aria-labelledby="main-title">
+  <div class="wrap game-mini-in">
+    <a class="game-mini-art" href="{{url $play}}" tabindex="-1" aria-hidden="true">{{template "img" .Image}}</a>
+    <div class="game-mini-text">
+      <h2 id="main-title">{{.Title}}</h2>
+      <p>{{.Text}}</p>
+    </div>
+    <a class="btn btn-light" href="{{url $play}}">Main sekarang{{icon "arrow-right"}}</a>
+  </div>
+</section>
+{{end}}{{end}}
+
 <section class="band band-green" aria-labelledby="produk-title">
   <div class="wrap">
     <div class="band-head">
