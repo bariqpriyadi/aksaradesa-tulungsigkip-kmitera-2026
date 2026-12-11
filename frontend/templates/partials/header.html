@@ -3,8 +3,8 @@
   <div class="header-inner">
     <a class="brand" href="{{url (printf "/%d/" .Year)}}">
       {{range .Site.NavLogos}}<span class="brand-logo{{if .WhiteSrc}} has-white{{end}}">
-        <picture class="logo-color">{{if .Compact}}<source media="(max-width: 40em)" srcset="{{src .Compact.Src}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}">{{end}}<img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}"></picture>
-        {{if .WhiteSrc}}<picture class="logo-white">{{if .Compact}}<source media="(max-width: 40em)" srcset="{{src .Compact.WhiteSrc}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}">{{end}}<img src="{{src .WhiteSrc}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}"></picture>{{end}}
+        <picture class="logo-color">{{if .Compact}}<source media="(max-width: 79.99em)" srcset="{{src .Compact.Src}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}">{{end}}<img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}"></picture>
+        {{if .WhiteSrc}}<picture class="logo-white">{{if .Compact}}<source media="(max-width: 79.99em)" srcset="{{src .Compact.WhiteSrc}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}">{{end}}<img src="{{src .WhiteSrc}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}"></picture>{{end}}
       </span>{{end}}
     </a>
     <nav class="primary-nav" aria-label="Navigasi utama">

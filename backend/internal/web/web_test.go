@@ -63,6 +63,9 @@ func TestRouting(t *testing.T) {
 		{"/1999/", http.StatusNotFound, ""},
 		{"/2026/tentang/tidak-ada/", http.StatusNotFound, ""},
 		{"/2026/berita/tidak-ada/", http.StatusNotFound, ""},
+		{"/2026/belanja/", http.StatusOK, ""},
+		{"/2026/belanja/abon-lele/", http.StatusOK, ""},
+		{"/2026/belanja/tidak-ada/", http.StatusNotFound, ""},
 		{"/sitemap.xml", http.StatusOK, ""},
 		{"/api/2026", http.StatusOK, ""},
 		{"/static/css/main.css", http.StatusOK, ""},
@@ -112,5 +115,19 @@ func TestShowcaseDocs(t *testing.T) {
 	only := showcaseDocs(groups[1:2], 10)
 	if len(only) != 2 {
 		t.Errorf("without photos showcaseDocs gave %d items, want the 2 placeholders", len(only))
+	}
+}
+
+func TestRupiah(t *testing.T) {
+	cases := map[string]int{"Rp 35.000": 35000, "Rp10.000": 10000}
+	for in, want := range cases {
+		if got, ok := rupiah(in); !ok || got != want {
+			t.Errorf("rupiah(%q) = %d, %v; want %d", in, got, ok, want)
+		}
+	}
+	for _, in := range []string{"", "35.000", "Rp"} {
+		if _, ok := rupiah(in); ok {
+			t.Errorf("rupiah(%q) should fail", in)
+		}
 	}
 }

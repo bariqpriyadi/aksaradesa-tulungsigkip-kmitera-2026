@@ -31,7 +31,7 @@ backend/                Go (tanpa dependensi luar)
   internal/news/        pencarian Google News lewat RSS, dengan cache
   internal/web/         router, render template, SEO (sitemap, JSON-LD)
   data/site.json        identitas, logo navbar dan footer, alamat, media sosial
-  data/2026/*.json      konten per tahun: beranda, tentang, program, panduan, berita, dokumentasi
+  data/2026/*.json      konten per tahun: beranda, tentang, program, belanja, panduan, berita, dokumentasi
 frontend/
   templates/            base.html, partials/, pages/ (html/template)
   icons/                ikon SVG garis, disisipkan langsung ke HTML
@@ -48,12 +48,13 @@ VERSION                 versi situs
 | Tentang | `/2026/tentang/` |
 | Rincian tentang | `/2026/tentang/{latar-belakang, itera, aksara-peduli, lokasi, masyarakat, program-2026, km-itera, lppm-itera, personalia, mitra}/` |
 | Program | `/2026/program/` |
+| Belanja | `/2026/belanja/`, produk `/2026/belanja/{slug}/` |
 | Panduan & FAQ | `/2026/panduan/` |
 | Berita | `/2026/berita/`, artikel `/2026/berita/{slug}/` |
 | Dokumentasi | `/2026/dokumentasi/` |
 | API | `/api/site`, `/api/2026`, `/api/2026/berita` (hanya di server Go) |
 
-Tahun baru cukup dengan folder baru, misalnya `backend/data/2027/`, berisi enam file JSON yang sama.
+Tahun baru cukup dengan folder baru, misalnya `backend/data/2027/`, berisi enam file JSON yang sama. `belanja.json` boleh tidak ada; tanpa file itu tahun tersebut tidak punya halaman Belanja.
 
 ## Mengubah konten
 
@@ -63,7 +64,8 @@ Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
 - **Isi halaman rincian** (`body`) berupa blok: `p`, `h2`, `h3`, `ul`, `ol`, `table`, `figure`, `quote`.
 - **Berita:** halaman berita menggabungkan artikel di `berita.json` dengan hasil Google News untuk `keyword`, diurutkan dari yang terbaru. Artikel dummy bisa dihapus setelah pemberitaan nyata muncul.
 - **Logo footer:** tambahkan entri di `footerLogos` pada `site.json`. Bina Desa selalu tampil paling kanan. Isi `compact` untuk versi ringkas di layar kecil, misalnya lambang Kemendiktisaintek tanpa tulisan. `tier` mengelompokkan logo menjadi baris di layar kecil (1 kementerian, 2 ITERA, 3 organisasi mahasiswa); Bina Desa ikut tingkat terakhir.
-- **Produk** (`beranda.json`, bagian `products`): tampil di beranda dan di section Belanja halaman Program dengan kartu yang sama. `summary` adalah penjelasan singkat yang muncul saat kartu disorot, `price` harga yang tampil di bawah nama produk, `image` foto utama, dan `images` foto tambahan yang berganti otomatis. Tautan toko desa diisi di `program.json`, bagian `shop.url`.
+- **Produk** (`beranda.json`, bagian `products`): satu daftar untuk beranda, section Belanja halaman Program, dan halaman Belanja. `slug` memberi produk halamannya sendiri di `/2026/belanja/{slug}/` (tombol Belanja di kartu mengarah ke sana), `category` mengacu ke kategori di `belanja.json`, `summary` penjelasan singkat saat kartu disorot, `description` teks panjang di halaman produk (satu paragraf per entri; tanpa ini yang tampil `summary`), `price` dan `unit` harga beserta satuannya, `status` misalnya "Tersedia", `facts` pasangan `label` dan `value` di halaman produk, `image` foto utama, dan `images` foto tambahan.
+- **Halaman Belanja** (`belanja.json`): judul, `lead`, foto `hero`, `categories` untuk tombol saring, langkah `order.steps`, dan section `origin`. Tombol Pesan memakai `order.whatsapp` (nomor 628..., pesan awal dari `order.message`, `{produk}` diganti nama produk); kalau kosong, `order.instagram` (nama akun, membuka DM); kalau kosong juga, `url` produk. Tanpa ketiganya tombol Pesan tidak tampil. Kalau `shop.url` di `program.json` berisi tautan luar, tombol di halaman Program mengarah ke sana; selain itu ke halaman Belanja.
 - **Latar belakang di beranda** (`beranda.json`, bagian `background`): `short` adalah versi singkat yang menggantikan `text` di layar kecil.
 - **Personalia** (`tentang.json`, bagian `personalia`): `group` menentukan kelompok, misalnya `Dosen` atau `Mahasiswa`. Tiap kelompok tampil sebagai section sendiri, berurutan sesuai kemunculan pertamanya di daftar. Beri `"lead": true` pada ketua atau koordinator: ia tampil di tengah barisan tiga orang, atau di baris sendiri di atas anggota lain.
 - **Dropdown navigasi** dibuat otomatis: Tentang dari `sections`, Program dari `programs` (plus Belanja dan Jelajah Desa), Dokumentasi dari kategori yang punya item.

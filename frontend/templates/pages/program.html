@@ -25,9 +25,10 @@
     <div class="band-head">
       <h2 id="belanja-title" class="display">{{$pg.Shop.Title}}</h2>
     </div>
-    {{template "product-cards" .Y.Home.Products.Items}}
+    {{template "product-cards" (dict "Items" .Y.Home.Products.Items "Base" (printf "/%d/" .Year))}}
     <div class="band-foot product-foot">
-      <a class="btn btn-light-outline" href="{{$pg.Shop.URL}}"{{if external $pg.Shop.URL}} target="_blank" rel="noopener"{{end}}>Kunjungi toko desa{{icon "arrow-up-right"}}</a>
+      {{if external $pg.Shop.URL}}<a class="btn btn-light-outline" href="{{$pg.Shop.URL}}" target="_blank" rel="noopener">Kunjungi toko desa{{icon "arrow-up-right"}}</a>
+      {{else}}<a class="btn btn-light-outline" href="{{url (printf "/%d/belanja/" .Year)}}">Lihat semua produk{{icon "arrow-right"}}</a>{{end}}
     </div>
   </div>
   <div class="product-dim" data-product-dim hidden></div>

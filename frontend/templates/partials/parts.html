@@ -60,9 +60,9 @@
 
 {{/* Product cards shared by the landing page and the Program shop: hover, focus or a tap
      opens a card with its description and rotating photos (see main.js). */}}
-{{define "product-cards"}}
+{{define "product-cards"}}{{$base := .Base}}
 <ul class="product-row" role="list" data-products>
-  {{range .}}{{$photos := .Photos}}
+  {{range .Items}}{{$photos := .Photos}}
   <li class="product" data-product>
     <div class="product-media" data-product-media>
       <div class="product-slides" data-slides>
@@ -76,8 +76,21 @@
     <h3>{{.Name}}</h3>
     <p class="product-source">{{.Source}}</p>
     {{if .Price}}<p class="product-price">{{.Price}}</p>{{end}}
-    <a class="btn btn-light btn-small" href="{{or .URL "#"}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon "bag"}}Belanja<span class="visually-hidden"> {{.Name}}</span></a>
+    {{if .Slug}}<a class="btn btn-light btn-small" href="{{url (printf "%sbelanja/%s/" $base .Slug)}}">{{icon "bag"}}Belanja<span class="visually-hidden"> {{.Name}}</span></a>
+    {{else}}<a class="btn btn-light btn-small" href="{{or .URL "#"}}"{{if external .URL}} target="_blank" rel="noopener"{{end}}>{{icon "bag"}}Belanja<span class="visually-hidden"> {{.Name}}</span></a>{{end}}
   </li>
   {{end}}
 </ul>
+{{end}}
+
+{{define "shop-item"}}{{$p := .P}}{{$o := .Shop.OrderLink $p}}
+<li class="shop-item" data-category="{{$p.Category}}">
+  <a class="shop-link" href="{{url (printf "%s%s/" .Base $p.Slug)}}">
+    <div class="shop-media">{{template "img" $p.Image}}</div>
+    <h3>{{$p.Name}}</h3>
+  </a>
+  <p class="shop-source">{{$p.Source}}</p>
+  <p class="shop-price">{{if $p.Price}}{{$p.Price}}{{if $p.Unit}} <span>{{$p.Unit}}</span>{{end}}{{else}}Tanya harga{{end}}</p>
+  {{if $o.URL}}<a class="btn btn-outline btn-small" href="{{$o.URL}}" target="_blank" rel="noopener">{{icon $o.Icon}}Pesan<span class="visually-hidden"> {{$p.Name}}</span></a>{{end}}
+</li>
 {{end}}

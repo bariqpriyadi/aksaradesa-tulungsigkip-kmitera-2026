@@ -28,7 +28,9 @@
     "title": "Produk hasil desa",
     "items": [
       {
+        "slug": "lele-segar",
         "name": "Lele segar",
+        "category": "ikan-segar",
         "source": "Kolam lele bioflok",
         "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "url": "#",
@@ -48,7 +50,9 @@
         ]
       },
       {
+        "slug": "abon-lele",
         "name": "Abon lele",
+        "category": "olahan-lele",
         "source": "Olahan lele",
         "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "price": "Rp 35.000",
@@ -69,7 +73,9 @@
         ]
       },
       {
+        "slug": "nugget-lele",
         "name": "Nugget lele",
+        "category": "olahan-lele",
         "source": "Olahan lele",
         "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "price": "Rp 28.000",
@@ -90,7 +96,9 @@
         ]
       },
       {
+        "slug": "sayur-hidroponik",
         "name": "Sayur hidroponik",
+        "category": "sayur",
         "source": "Kelompok Wanita Tani",
         "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
         "price": "Rp 10.000",

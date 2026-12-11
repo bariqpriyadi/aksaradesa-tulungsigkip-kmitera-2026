@@ -9,15 +9,20 @@
 //	data/<year>/panduan.json  guide documents, tutorial videos, FAQ
 //	data/<year>/berita.json   news keyword and in-house articles
 //	data/<year>/dokumentasi.json  photo and video documentation
+//	data/<year>/belanja.json  village store page (optional; products live in beranda.json)
 package content
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io/fs"
+	"net/url"
 	"os"
 	"path/filepath"
 	"sort"
 	"strconv"
+	"strings"
 )
 
 // Image is a picture. An empty Src renders a coloured placeholder labelled with Alt.
@@ -134,13 +139,26 @@ type Hero struct {
 }
 
 type Product struct {
-	Name    string  `json:"name"`
-	Source  string  `json:"source"`
-	Summary string  `json:"summary,omitempty"` // short description shown when the card opens
-	Price   string  `json:"price,omitempty"`
-	URL     string  `json:"url,omitempty"`
-	Image   Image   `json:"image"`
-	Images  []Image `json:"images,omitempty"` // more photos, rotated after Image when the card opens
+	// Slug gives the product its own page at /{year}/belanja/{slug}/.
+	Slug     string `json:"slug,omitempty"`
+	Name     string `json:"name"`
+	Source   string `json:"source"`
+	Category string `json:"category,omitempty"` // slug of a category in belanja.json
+	Summary  string `json:"summary,omitempty"`  // short description shown when the card opens
+	// Description is the longer text on the product page, one paragraph per entry.
+	Description []string `json:"description,omitempty"`
+	Price       string   `json:"price,omitempty"`
+	Unit        string   `json:"unit,omitempty"`   // what the price buys, e.g. "per kg"
+	Status      string   `json:"status,omitempty"` // e.g. "Tersedia", "Pesan dulu", "Habis"
+	Facts       []Fact   `json:"facts,omitempty"`  // label and value pairs on the product page
+	URL         string   `json:"url,omitempty"`    // external store page, used when no order channel is set
+	Image       Image    `json:"image"`
+	Images      []Image  `json:"images,omitempty"` // more photos, rotated after Image when the card opens
+}
+
+type Fact struct {
+	Label string `json:"label"`
+	Value string `json:"value"`
 }
 
 // Photos is the main image followed by the extra ones.
@@ -162,6 +180,88 @@ type Home struct {
 		Text  string    `json:"text"`
 		Items []Product `json:"items"`
 	} `json:"products"`
+}
+
+// ---- Belanja ----
+
+// Shop is the village store page (belanja.json). Its products are the landing page's
+// (beranda.json), so the two never drift apart.
+type Shop struct {
+	Title      string     `json:"title"`
+	Lead       string     `json:"lead"`
+	Hero       Image      `json:"hero"`
+	Categories []Category `json:"categories"`
+	Order      struct {
+		Title string `json:"title"`
+		Steps []Step `json:"steps"`
+		// WhatsApp is the order number in international form (628...). When empty,
+		// Instagram (a username) is used, then the product's own URL.
+		WhatsApp  string `json:"whatsapp,omitempty"`
+		Instagram string `json:"instagram,omitempty"`
+		// Message prefills the WhatsApp chat; {produk} becomes the product name.
+		Message string `json:"message,omitempty"`
+	} `json:"order"`
+	Origin struct {
+		Title string   `json:"title"`
+		Text  []string `json:"text"`
+		Image Image    `json:"image"`
+	} `json:"origin"`
+	Notes []string `json:"notes,omitempty"`
+}
+
+type Category struct {
+	Slug string `json:"slug"`
+	Name string `json:"name"`
+}
+
+type Step struct {
+	Title string `json:"title"`
+	Text  string `json:"text"`
+}
+
+// CategoryName returns the display name of a category slug, or "" when unknown.
+func (s Shop) CategoryName(slug string) string {
+	for _, c := range s.Categories {
+		if c.Slug == slug {
+			return c.Name
+		}
+	}
+	return ""
+}
+
+// OrderLink is where the order button of a product goes: a WhatsApp chat with a
+// prefilled message, the Instagram inbox, or the product's own store page. It is empty
+// when none of these is set.
+func (s Shop) OrderLink(p Product) Link {
+	switch {
+	case s.Order.WhatsApp != "":
+		msg := s.Order.Message
+		if msg == "" {
+			msg = "Halo, saya ingin memesan {produk}."
+		}
+		msg = strings.ReplaceAll(msg, "{produk}", p.Name)
+		return Link{Label: "Pesan lewat WhatsApp", URL: "https://wa.me/" + s.Order.WhatsApp + "?text=" + url.QueryEscape(msg), Icon: "whatsapp"}
+	case s.Order.Instagram != "":
+		return Link{Label: "Pesan lewat Instagram", URL: "https://ig.me/m/" + s.Order.Instagram, Icon: "instagram"}
+	case p.URL != "" && p.URL != "#":
+		return Link{Label: "Beli di toko desa", URL: p.URL, Icon: "bag"}
+	}
+	return Link{}
+}
+
+// ContactLink is the general order button of the store page.
+func (s Shop) ContactLink() Link {
+	return s.OrderLink(Product{Name: "produk desa"})
+}
+
+// Product finds a product of the year by slug.
+func (y *Year) Product(slug string) (Product, bool) {
+	for _, p := range y.Home.Products.Items {
+		if p.Slug != "" && p.Slug == slug {
+			return p, true
+		}
+	}
+	return Product{}, false
 }
 
 // ---- Tentang ----
@@ -424,6 +524,7 @@ type Year struct {
 	Guide   Guide       `json:"panduan"`
 	News    News        `json:"berita"`
 	Docs    Docs        `json:"dokumentasi"`
+	Shop    Shop        `json:"belanja"`
 }
 
 // Store is all loaded content.
@@ -470,6 +571,10 @@ func Load(dir string) (*Store, error) {
 			if err := readJSON(filepath.Join(dir, e.Name(), f.name), f.v); err != nil {
 				return nil, err
 			}
+		}
+		// The store page is optional: a year without belanja.json has no /belanja/.
+		if err := readJSON(filepath.Join(dir, e.Name(), "belanja.json"), &yr.Shop); err != nil && !errors.Is(err, fs.ErrNotExist) {
+			return nil, err
 		}
 		sort.SliceStable(yr.News.Articles, func(i, j int) bool {
 			return yr.News.Articles[i].Date > yr.News.Articles[j].Date

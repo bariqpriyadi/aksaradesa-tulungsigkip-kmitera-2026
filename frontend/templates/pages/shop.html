@@ -1,0 +1,59 @@
+{{define "content"}}{{$s := .Y.Shop}}{{$base := printf "/%d/belanja/" .Year}}
+<header class="page-hero">
+  <div class="page-hero-media">{{template "img-eager" $s.Hero}}</div>
+  <div class="scrim"></div>
+  <div class="wrap page-hero-content">
+    {{template "crumbs" .}}
+    <h1>{{.Title}}</h1>
+    {{if $s.Lead}}<p class="page-hero-lead">{{$s.Lead}}</p>{{end}}
+  </div>
+</header>
+
+<section class="band band-paper" id="etalase" aria-labelledby="etalase-title" data-shop>
+  <div class="wrap">
+    <div class="shop-head">
+      <h2 id="etalase-title" class="display">Etalase</h2>
+      {{if $s.Categories}}<div class="shop-filter" role="group" aria-label="Saring menurut kategori" data-shop-filter hidden>
+        <button type="button" aria-pressed="true" data-filter="">Semua</button>
+        {{range $s.Categories}}<button type="button" aria-pressed="false" data-filter="{{.Slug}}">{{.Name}}</button>
+        {{end}}
+      </div>{{end}}
+    </div>
+    <ul class="shop-grid" role="list">
+      {{range .Y.Home.Products.Items}}{{if .Slug}}{{template "shop-item" (dict "P" . "Shop" $s "Base" $base)}}{{end}}{{end}}
+    </ul>
+    {{range $s.Notes}}<p class="shop-note">{{.}}</p>{{end}}
+  </div>
+</section>
+
+{{if $s.Order.Steps}}
+<section class="band band-green" id="cara-memesan" aria-labelledby="pesan-title">
+  <div class="wrap">
+    <h2 id="pesan-title" class="display">{{$s.Order.Title}}</h2>
+    <ol class="steps" role="list">
+      {{range $i, $st := $s.Order.Steps}}<li class="step">
+        <p class="step-num" aria-hidden="true">{{pad2 (add $i 1)}}</p>
+        <h3>{{$st.Title}}</h3>
+        <p>{{$st.Text}}</p>
+      </li>{{end}}
+    </ol>
+    {{with $s.ContactLink}}{{if .URL}}<div class="band-foot">
+      <a class="btn btn-light" href="{{.URL}}" target="_blank" rel="noopener">{{icon .Icon}}{{.Label}}</a>
+    </div>{{end}}{{end}}
+  </div>
+</section>
+{{end}}
+
+{{if $s.Origin.Title}}
+<section class="band band-white" aria-labelledby="asal-title">
+  <div class="wrap split-media">
+    <div class="split-media-img">{{template "img" $s.Origin.Image}}</div>
+    <div class="split-media-text">
+      <h2 id="asal-title" class="display">{{$s.Origin.Title}}</h2>
+      {{range $s.Origin.Text}}<p>{{.}}</p>{{end}}
+      <a class="btn btn-outline" href="{{url (printf "/%d/program/" .Year)}}">Lihat programnya{{icon "arrow-right"}}</a>
+    </div>
+  </div>
+</section>
+{{end}}
+{{end}}

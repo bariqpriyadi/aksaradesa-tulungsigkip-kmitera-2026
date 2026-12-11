@@ -6,6 +6,18 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.12.0] - 2026-12-11
+### Ditambahkan
+- Halaman Belanja (`/2026/belanja/`): etalase lengkap produk desa dengan tombol saring kategori, langkah cara memesan, dan section asal produk. Pengaturannya di file baru `belanja.json`.
+- Halaman tiap produk (`/2026/belanja/{slug}/`): galeri foto dengan thumbnail, harga dan satuan, keterangan, data produk, tombol pesan, dan daftar produk lainnya, lengkap dengan data terstruktur Product untuk mesin pencari.
+- Field produk baru di `beranda.json`: `slug`, `category`, `description`, `unit`, `status`, dan `facts`.
+- Tombol pesan lewat WhatsApp (pesan awal berisi nama produk) atau Instagram, diatur di `belanja.json`. Sementara memakai DM Instagram Bina Desa karena nomor WhatsApp belum ada.
+- Menu Belanja di navbar dan footer, serta ikon WhatsApp.
+- Dua foto kolam tanpa metadata untuk halaman Belanja.
+### Diubah
+- Tombol Belanja di kartu produk beranda dan halaman Program kini membuka halaman produknya, bukan tautan kosong. Tombol "Belanja produk desa" di beranda dan "Lihat semua produk" di halaman Program membuka halaman Belanja.
+- Navbar memakai lambang Kemendiktisaintek tanpa tulisan sampai lebar 80em, supaya tujuh menu muat di layar 1024 px.
+
 ## [0.11.6] - 2026-12-11
 ### Diubah
 - Section Program Aksara Peduli di halaman Tentang kini berisi penjelasan program yang sebenarnya, menggantikan teks lorem ipsum: kepanjangan AKSARA, dua skemanya, fokus Aksara Peduli, cara program berjalan, dan penerapannya di Tulung Singkip. Sumbernya publikasi Kemdiktisaintek dan panduan Program Aksara Mahasiswa 2026.

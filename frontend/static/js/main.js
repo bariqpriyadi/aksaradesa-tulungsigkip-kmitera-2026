@@ -373,4 +373,30 @@
       });
     }
   }
+
+  // Store: category filter. Without script every product stays listed.
+  const filter = document.querySelector("[data-shop-filter]");
+  if (filter) {
+    const items = document.querySelectorAll("[data-shop] .shop-item");
+    filter.hidden = false;
+    filter.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-filter]");
+      if (!btn) return;
+      const cat = btn.dataset.filter;
+      filter.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+      items.forEach((it) => { it.hidden = cat !== "" && it.dataset.category !== cat; });
+    });
+  }
+
+  // Product page: thumbnails switch the large photo.
+  const pd = document.querySelector("[data-pd-gallery]");
+  if (pd) {
+    const slides = pd.querySelectorAll("[data-pd-slide]");
+    const thumbs = pd.querySelectorAll("[data-pd-thumb]");
+    thumbs.forEach((t) => t.addEventListener("click", () => {
+      const n = Number(t.dataset.pdThumb);
+      slides.forEach((s, i) => { s.hidden = i !== n; });
+      thumbs.forEach((b, i) => b.setAttribute("aria-pressed", String(i === n)));
+    }));
+  }
 })();

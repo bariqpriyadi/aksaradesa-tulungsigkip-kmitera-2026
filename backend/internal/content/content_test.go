@@ -79,3 +79,24 @@ func TestPeopleGroupArranged(t *testing.T) {
 		t.Errorf("no lead: layout %q order %s", none.Layout(), names(none.Arranged()))
 	}
 }
+
+func TestShopOrderLink(t *testing.T) {
+	p := Product{Name: "Abon lele", URL: "#"}
+	var s Shop
+	if l := s.OrderLink(p); l.URL != "" {
+		t.Errorf("no channel: got %q, want empty", l.URL)
+	}
+	p.URL = "https://toko.example/abon"
+	if l := s.OrderLink(p); l.URL != p.URL {
+		t.Errorf("product URL: got %q", l.URL)
+	}
+	s.Order.Instagram = "desa"
+	if l := s.OrderLink(p); l.URL != "https://ig.me/m/desa" {
+		t.Errorf("instagram: got %q", l.URL)
+	}
+	s.Order.WhatsApp = "6281234"
+	s.Order.Message = "Pesan {produk}"
+	if l := s.OrderLink(p); l.URL != "https://wa.me/6281234?text=Pesan+Abon+lele" {
+		t.Errorf("whatsapp: got %q", l.URL)
+	}
+}

@@ -92,6 +92,7 @@ var navItems = []struct{ Key, Label, Path string }{
 	{"beranda", "Beranda", ""},
 	{"tentang", "Tentang", "tentang/"},
 	{"program", "Program", "program/"},
+	{"belanja", "Belanja", "belanja/"},
 	{"panduan", "Panduan", "panduan/"},
 	{"berita", "Berita", "berita/"},
 	{"dokumentasi", "Dokumentasi", "dokumentasi/"},
@@ -205,6 +206,8 @@ func (a *App) Handler() http.Handler {
 	pages.HandleFunc("GET /{year}/tentang/{$}", a.year(a.about))
 	pages.HandleFunc("GET /{year}/tentang/{slug}/{$}", a.year(a.aboutDetail))
 	pages.HandleFunc("GET /{year}/program/{$}", a.year(a.program))
+	pages.HandleFunc("GET /{year}/belanja/{$}", a.year(a.shop))
+	pages.HandleFunc("GET /{year}/belanja/{slug}/{$}", a.year(a.product))
 	pages.HandleFunc("GET /{year}/panduan/{$}", a.year(a.guide))
 	pages.HandleFunc("GET /{year}/berita/{$}", a.year(a.newsList))
 	pages.HandleFunc("GET /{year}/berita/{slug}/{$}", a.year(a.article))
@@ -353,6 +356,79 @@ func (a *App) program(w http.ResponseWriter, r *http.Request, y *content.Year) (
 	return "program", p, nil
 }
 
+func (a *App) shop(w http.ResponseWriter, r *http.Request, y *content.Year) (string, *Page, error) {
+	if y.Shop.Title == "" {
+		return "", nil, nil
+	}
+	p := a.page(y, fmt.Sprintf("/%d/belanja/", y.Year), "belanja", y.Shop.Title, y.Shop.Lead)
+	p.Overlay = true
+	if y.Shop.Hero.Src != "" {
+		p.Image = y.Shop.Hero.Src
+	}
+	p.addCrumbs(a.opt.SiteURL, Crumb{"Belanja", p.Path})
+	return "shop", p, nil
+}
+
+// ProductView is the data of a product page.
+type ProductView struct {
+	Product  content.Product
+	Category string
+	Order    content.Link
+	Others   []content.Product
+}
+
+func (a *App) product(w http.ResponseWriter, r *http.Request, y *content.Year) (string, *Page, error) {
+	pr, ok := y.Product(r.PathValue("slug"))
+	if !ok || y.Shop.Title == "" {
+		return "", nil, nil
+	}
+	shop := fmt.Sprintf("/%d/belanja/", y.Year)
+	p := a.page(y, shop+pr.Slug+"/", "belanja", pr.Name, pr.Summary)
+	if pr.Image.Src != "" {
+		p.Image = pr.Image.Src
+	}
+	p.addCrumbs(a.opt.SiteURL, Crumb{"Belanja", shop}, Crumb{pr.Name, p.Path})
+	ld := map[string]any{
+		"@context": "https://schema.org",
+		"@type":    "Product",
+		"name":     pr.Name,
+		"url":      a.opt.SiteURL + p.Path,
+	}
+	if pr.Summary != "" {
+		ld["description"] = pr.Summary
+	}
+	if pr.Image.Src != "" {
+		ld["image"] = a.opt.SiteURL + "/static/" + pr.Image.Src
+	}
+	if price, ok := rupiah(pr.Price); ok {
+		ld["offers"] = map[string]any{"@type": "Offer", "priceCurrency": "IDR", "price": price, "url": a.opt.SiteURL + p.Path}
+	}
+	p.LD = append(p.LD, ld)
+	v := ProductView{Product: pr, Category: y.Shop.CategoryName(pr.Category), Order: y.Shop.OrderLink(pr)}
+	for _, o := range y.Home.Products.Items {
+		if o.Slug != "" && o.Slug != pr.Slug {
+			v.Others = append(v.Others, o)
+		}
+	}
+	p.Data = v
+	return "product", p, nil
+}
+
+// rupiah reads a price such as "Rp 35.000" as 35000.
+func rupiah(s string) (int, bool) {
+	if !strings.HasPrefix(strings.TrimSpace(s), "Rp") {
+		return 0, false
+	}
+	n, digits := 0, 0
+	for _, c := range s {
+		if c >= '0' && c <= '9' {
+			n = n*10 + int(c-'0')
+			digits++
+		}
+	}
+	return n, digits > 0
+}
+
 func (a *App) guide(w http.ResponseWriter, r *http.Request, y *content.Year) (string, *Page, error) {
 	p := a.page(y, fmt.Sprintf("/%d/panduan/", y.Year), "panduan", "Panduan & FAQ", "")
 	p.addCrumbs(a.opt.SiteURL, Crumb{"Panduan & FAQ", p.Path})
@@ -470,7 +546,16 @@ func (a *App) Paths() []string {
 		for _, s := range y.About.Sections {
 			out = append(out, base+"tentang/"+s.Slug+"/")
 		}
-		out = append(out, base+"program/", base+"panduan/", base+"berita/")
+		out = append(out, base+"program/")
+		if y.Shop.Title != "" {
+			out = append(out, base+"belanja/")
+			for _, pr := range y.Home.Products.Items {
+				if pr.Slug != "" {
+					out = append(out, base+"belanja/"+pr.Slug+"/")
+				}
+			}
+		}
+		out = append(out, base+"panduan/", base+"berita/")
 		for _, art := range y.News.Articles {
 			out = append(out, base+"berita/"+art.Slug+"/")
 		}
