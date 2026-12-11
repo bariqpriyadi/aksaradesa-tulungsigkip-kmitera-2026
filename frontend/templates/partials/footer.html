@@ -2,9 +2,10 @@
 <footer class="site-footer">
   <div class="footer-logos">
     <div class="wrap footer-logos-row">
-      {{range .Site.FooterLogos}}{{if .Compact}}<picture><source media="(max-width: 55.99em)" srcset="{{src .Compact.Src}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}"><img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async"></picture>{{else}}<img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
-      {{end}}
-      <span class="lockup"><img src="{{src "img/logo/bina-desa.webp"}}" alt="" width="144" height="144" loading="lazy">Bina Desa</span>
+      {{range .Site.FooterTiers}}<div class="footer-tier">
+        {{range .Logos}}{{if .Compact}}<picture><source media="(max-width: 55.99em)" srcset="{{src .Compact.Src}}" width="{{.Compact.Width}}" height="{{.Compact.Height}}"><img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async"></picture>{{else}}<img src="{{src .Src}}" alt="{{.Alt}}" width="{{.Width}}" height="{{.Height}}" loading="lazy" decoding="async">{{end}}
+        {{end}}{{if .Last}}<span class="lockup"><img src="{{src "img/logo/bina-desa.webp"}}" alt="" width="144" height="144" loading="lazy">Bina Desa</span>{{end}}
+      </div>{{end}}
     </div>
   </div>
   <div class="footer-main">

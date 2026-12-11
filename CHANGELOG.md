@@ -6,6 +6,15 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.11.5] - 2026-12-11
+### Diubah
+- Personalia: ketua kelompok (field baru `lead` di `tentang.json`) berdiri di tengah barisan tiga orang, atau sendirian di baris pertama untuk kelompok yang lebih besar. Di layar kecil ketua selalu di baris sendiri paling atas.
+- Logo footer di layar kecil tersusun bertingkat (field baru `tier` pada `footerLogos`): kementerian, lalu ITERA, lalu KM-ITERA dan Bina Desa. Di layar lebar tetap satu baris.
+- Diktisaintek Berdampak kembali memakai logo lebar di layar lebar; lencana bulat hanya di layar kecil (lewat `compact`).
+- Menu ponsel memakai teks lebih kecil, dan tombol tutupnya tinggal tanda silang tanpa tulisan "Tutup".
+### Diperbaiki
+- Kartu produk yang terbuka dan lapisan gelapnya tidak lagi menutupi navbar; kartu kini lewat di bawah navbar seperti isi halaman lain.
+
 ## [0.11.4] - 2026-12-11
 ### Diubah
 - Logo Diktisaintek Berdampak di footer memakai versi lencana bulat (logo tersier) dari Pedoman Identitas Visual Diktisaintek Berdampak, menggantikan versi lebar. Deretan logo di layar kecil jadi lebih ringkas.

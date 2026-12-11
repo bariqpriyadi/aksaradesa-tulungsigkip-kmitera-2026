@@ -586,6 +586,7 @@
           "name": "Lorem Ipsum Dolor",
           "title": "S.T., M.T.",
           "role": "Ketua Pelaksana",
+          "lead": true,
           "unit": "Teknik Elektro",
           "group": "Dosen",
           "photo": {
@@ -616,6 +617,7 @@
           "name": "Tempor Incididunt",
           "title": "",
           "role": "Koordinator Mahasiswa",
+          "lead": true,
           "unit": "Teknik Elektro",
           "group": "Mahasiswa",
           "photo": {

@@ -50,7 +50,7 @@
 {{end}}{{end}}{{end}}
 
 {{define "person"}}
-<li class="person">
+<li class="person{{if .Lead}} person-lead{{end}}">
   <div class="person-photo">{{if .Photo.Src}}<img src="{{src .Photo.Src}}" alt="{{.Photo.Alt}}" loading="lazy">{{else}}<div class="ph ph-sand portrait" role="img" aria-label="Foto formal {{.Name}}"><span>{{initials .Name}}</span></div>{{end}}</div>
   <h3>{{.Name}}{{if .Title}}, {{.Title}}{{end}}</h3>
   <p class="person-role">{{.Role}}</p>

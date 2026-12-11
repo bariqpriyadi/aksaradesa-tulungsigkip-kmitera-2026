@@ -1,6 +1,9 @@
 package content
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestPeopleGroups(t *testing.T) {
 	s := AboutSection{People: []Person{
@@ -46,5 +49,33 @@ func TestSocialGroupLive(t *testing.T) {
 	}
 	if got := (SocialGroup{Links: []Link{{URL: "#"}}}).Live(); len(got) != 0 {
 		t.Errorf("Live() with only placeholders = %+v, want none", got)
+	}
+}
+
+func TestPeopleGroupArranged(t *testing.T) {
+	names := func(ps []Person) string {
+		var s []string
+		for _, p := range ps {
+			s = append(s, p.Name)
+		}
+		return strings.Join(s, ",")
+	}
+	three := PeopleGroup{People: []Person{{Name: "K", Lead: true}, {Name: "A"}, {Name: "B"}}}
+	if got := three.Layout(); got != "lead-mid" {
+		t.Errorf("three: layout %q, want lead-mid", got)
+	}
+	if got := names(three.Arranged()); got != "A,K,B" {
+		t.Errorf("three: order %s, want A,K,B", got)
+	}
+	five := PeopleGroup{People: []Person{{Name: "A"}, {Name: "K", Lead: true}, {Name: "B"}, {Name: "C"}, {Name: "D"}}}
+	if got := five.Layout(); got != "lead-top" {
+		t.Errorf("five: layout %q, want lead-top", got)
+	}
+	if got := names(five.Arranged()); got != "K,A,B,C,D" {
+		t.Errorf("five: order %s, want K,A,B,C,D", got)
+	}
+	none := PeopleGroup{People: []Person{{Name: "A"}, {Name: "B"}, {Name: "C"}}}
+	if none.Layout() != "" || names(none.Arranged()) != "A,B,C" {
+		t.Errorf("no lead: layout %q order %s", none.Layout(), names(none.Arranged()))
 	}
 }

@@ -40,6 +40,7 @@
   ],
   "footerLogos": [
     {
+      "tier": 1,
       "src": "img/logo/kemdiktisaintek.webp",
       "alt": "Kemendiktisaintek",
       "width": 721,
@@ -52,42 +53,55 @@
       }
     },
     {
+      "tier": 1,
       "src": "img/footer/02-ditjen-risbang.webp",
       "alt": "Ditjen Riset dan Pengembangan",
       "width": 251,
       "height": 160
     },
     {
-      "src": "img/footer/03-diktisaintek-berdampak-bulat.webp",
+      "tier": 1,
+      "src": "img/footer/03-diktisaintek-berdampak.webp",
       "alt": "Diktisaintek Berdampak",
-      "width": 160,
-      "height": 160
+      "width": 542,
+      "height": 160,
+      "compact": {
+        "src": "img/footer/03-diktisaintek-berdampak-bulat.webp",
+        "alt": "Diktisaintek Berdampak",
+        "width": 160,
+        "height": 160
+      }
     },
     {
+      "tier": 1,
       "src": "img/footer/04-mahasiswa-berdampak.webp",
       "alt": "Mahasiswa Berdampak",
       "width": 517,
       "height": 160
     },
     {
+      "tier": 2,
       "src": "img/logo/itera-pulau.webp",
       "alt": "Institut Teknologi Sumatera",
       "width": 79,
       "height": 79
     },
     {
+      "tier": 2,
       "src": "img/footer/06-lppm-itera.webp",
       "alt": "LPPM ITERA",
       "width": 120,
       "height": 47
     },
     {
+      "tier": 2,
       "src": "img/footer/07-kkn-itera.webp",
       "alt": "KKN ITERA",
       "width": 223,
       "height": 160
     },
     {
+      "tier": 3,
       "src": "img/footer/99-km-itera.webp",
       "alt": "KM-ITERA",
       "width": 97,

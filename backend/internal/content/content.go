@@ -96,6 +96,30 @@ type Site struct {
 type NavLogo struct {
 	Logo
 	Compact *Logo `json:"compact,omitempty"`
+	// Tier groups footer logos into rows on small screens, e.g. 1 ministry, 2 ITERA,
+	// 3 student organisations. Wide screens show every tier on one row.
+	Tier int `json:"tier,omitempty"`
+}
+
+// FooterTier is one row of footer logos on small screens.
+type FooterTier struct {
+	Logos []NavLogo
+	Last  bool // the Bina Desa lockup closes the last tier
+}
+
+// FooterTiers splits FooterLogos where the tier number changes, keeping their order.
+func (s Site) FooterTiers() []FooterTier {
+	var out []FooterTier
+	for i, l := range s.FooterLogos {
+		if i == 0 || l.Tier != s.FooterLogos[i-1].Tier {
+			out = append(out, FooterTier{})
+		}
+		out[len(out)-1].Logos = append(out[len(out)-1].Logos, l)
+	}
+	if len(out) > 0 {
+		out[len(out)-1].Last = true
+	}
+	return out
 }
 
 // ---- Beranda ----
@@ -148,7 +172,10 @@ type Person struct {
 	Role  string `json:"role"`
 	Unit  string `json:"unit,omitempty"`
 	Group string `json:"group,omitempty"` // kelompok di halaman personalia, e.g. "Dosen", "Mahasiswa"
-	Photo Image  `json:"photo"`
+	// Lead marks the head of a group (ketua, koordinator): placed in the middle of a row of
+	// three, otherwise on a row of its own above the others.
+	Lead  bool  `json:"lead,omitempty"`
+	Photo Image `json:"photo"`
 }
 
 // PeopleGroup is one block of the personalia page.
@@ -197,6 +224,49 @@ func (s AboutSection) PeopleGroups() []PeopleGroup {
 		out[i].People = append(out[i].People, p)
 	}
 	return out
+}
+
+// Layout says where the group's lead goes: "lead-mid" (middle of a row of three),
+// "lead-top" (a row of its own above the others) or "" when there is no lead to place.
+func (g PeopleGroup) Layout() string {
+	lead := -1
+	for i, p := range g.People {
+		if p.Lead {
+			lead = i
+			break
+		}
+	}
+	switch {
+	case lead < 0 || len(g.People) < 2:
+		return ""
+	case len(g.People) == 3:
+		return "lead-mid"
+	default:
+		return "lead-top"
+	}
+}
+
+// Arranged returns the people in display order: with "lead-mid" the lead stands between
+// the other two, with "lead-top" it comes first. Everyone else keeps their order.
+func (g PeopleGroup) Arranged() []Person {
+	layout := g.Layout()
+	if layout == "" {
+		return g.People
+	}
+	var lead Person
+	rest := make([]Person, 0, len(g.People)-1)
+	found := false
+	for _, p := range g.People {
+		if p.Lead && !found {
+			lead, found = p, true
+			continue
+		}
+		rest = append(rest, p)
+	}
+	if layout == "lead-mid" {
+		return []Person{rest[0], lead, rest[1]}
+	}
+	return append([]Person{lead}, rest...)
 }
 
 func (a About) Section(slug string) (AboutSection, bool) {
