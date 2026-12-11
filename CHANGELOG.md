@@ -6,6 +6,11 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.13.2] - 2026-12-11
+### Diubah
+- Section KM-ITERA kini berjudul "KM-ITERA melalui UKM IKM": program di Desa Tulung Singkip dijalankan Keluarga Mahasiswa ITERA melalui UKM Ikatan Keluarga Minangkabau, tempat 21 mahasiswa pelaksana terdaftar. Isinya menjelaskan peran mahasiswa (persiapan dan sosialisasi, pemasangan sarana, pendampingan mitra, dokumentasi dan laporan) menggantikan teks lorem ipsum.
+- Program Aksara Peduli dan Personalia menyebut KM-ITERA dan UKM IKM sebagai organisasi pelaksana.
+
 ## [0.13.1] - 2026-12-11
 ### Diubah
 - Isi website mengikuti proposal Aksara Mahasiswa 2026 dan Laporan Kemajuan per 20 November 2026. Latar belakang, Lokasi, Masyarakat desa, Program 2026, Personalia, Mitra desa, kartu program, teks minigame, produk, dan panduan kini memakai data program: KWT 25 anggota dengan FCR sekitar 1,8 menuju 1,2; empat kolam bioflok berdiameter 3 m; auto-feeder bertenaga surya (paten sederhana IDS000007345); hidroponik NFT; PLTS 550 Wp; biopond maggot BSF Karang Taruna dengan target 120 sampai 140 kg per bulan.

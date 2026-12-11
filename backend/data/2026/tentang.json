@@ -193,7 +193,7 @@
         },
         {
           "type": "p",
-          "text": "Di Desa Tulung Singkip, tim mahasiswa dan dosen ITERA menjalankan Aksara Peduli dengan bidang fokus swasembada pangan, lewat program Implementasi Integrated Zero Waste Farming System Berbasis PLTS untuk Meningkatkan Efisiensi Peternakan Lele Bioflok dan Hidroponik Kelompok Wanita Tani Tulung Singkip. Sistemnya menggabungkan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan berbasis IoT, dan panel surya, dan dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
+          "text": "Di Desa Tulung Singkip, KM-ITERA melalui UKM Ikatan Keluarga Minangkabau (IKM) bersama dosen ITERA menjalankan Aksara Peduli dengan bidang fokus swasembada pangan, lewat program Implementasi Integrated Zero Waste Farming System Berbasis PLTS untuk Meningkatkan Efisiensi Peternakan Lele Bioflok dan Hidroponik Kelompok Wanita Tani Tulung Singkip. Sistemnya menggabungkan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan berbasis IoT, dan panel surya, dan dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
         },
         {
           "type": "figure",
@@ -592,37 +592,34 @@
     },
     {
       "slug": "km-itera",
-      "title": "Kementerian Sosial Masyarakat KM-ITERA",
+      "title": "KM-ITERA melalui UKM IKM",
       "style": "ink",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "summary": "Program Aksara Peduli di Desa Tulung Singkip dijalankan oleh Keluarga Mahasiswa ITERA (KM-ITERA) melalui Unit Kegiatan Mahasiswa Ikatan Keluarga Minangkabau (UKM IKM).",
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
-        },
-        {
-          "type": "p",
-          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Skema Aksara Peduli digerakkan oleh organisasi kemahasiswaan. Di ITERA, program untuk Desa Tulung Singkip tahun 2026 dijalankan oleh KM-ITERA melalui UKM IKM, dan seluruh 21 mahasiswa pelaksana terdaftar lewat UKM IKM."
         },
         {
           "type": "h2",
-          "text": "Lorem ipsum dolor"
+          "text": "Peran mahasiswa"
         },
         {
           "type": "p",
-          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          "text": "Mahasiswa dari berbagai program studi menginap di desa selama pelaksanaan dan bekerja di bawah bimbingan tiga dosen pelaksana. Tugas mereka meliputi:"
         },
         {
           "type": "ul",
           "items": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            "menyiapkan kegiatan dan bahan sosialisasi bersama mitra;",
+            "membantu memasang kolam bioflok, kandang maggot, hidroponik, sensor IoT, dan panel surya;",
+            "mendampingi Kelompok Wanita Tani dan Karang Taruna dalam pemeliharaan harian dan pencatatan;",
+            "mendokumentasikan kegiatan serta menyusun laporan kemajuan dan laporan akhir."
           ]
         },
         {
           "type": "p",
-          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Setiap mahasiswa memenuhi minimal 160 Jam Kerja Efektif Mahasiswa (JKEM), sehingga pendampingan harian dan alih pengetahuan kepada kader lokal bisa berjalan cepat."
         }
       ],
       "image": {
@@ -680,7 +677,7 @@
       "body": [
         {
           "type": "p",
-          "text": "Tim terdiri atas tiga dosen pelaksana dari Teknik Kimia, Teknik Elektro, serta Perencanaan Wilayah dan Kota, bersama 21 mahasiswa ITERA. Mahasiswa menginap di desa selama pelaksanaan untuk memenuhi minimal 160 jam kerja efektif mahasiswa (JKEM)."
+          "text": "Tim terdiri atas tiga dosen pelaksana dari Teknik Kimia, Teknik Elektro, serta Perencanaan Wilayah dan Kota, bersama 21 mahasiswa ITERA dari UKM Ikatan Keluarga Minangkabau (IKM) di bawah KM-ITERA. Mahasiswa menginap di desa selama pelaksanaan untuk memenuhi minimal 160 jam kerja efektif mahasiswa (JKEM)."
         }
       ],
       "image": {
