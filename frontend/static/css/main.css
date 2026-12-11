@@ -533,6 +533,29 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .prose-figure img { width: 100%; max-height: 34rem; object-fit: contain; border: 1px solid var(--line); }
 .prose-figure figcaption { margin-top: .75rem; font-size: .875rem; color: var(--ink-soft); }
 
+/* Detail pages: each band of the body gets its own background, a photo can stand beside the text. */
+.detail-band .prose > :first-child { margin-top: 0; }
+.detail-split { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 6rem); }
+@media (min-width: 60em) {
+  .detail-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .detail-split.is-flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .detail-split.is-flip .detail-photo { order: -1; }
+  .detail-photo { position: sticky; top: 6.5rem; }
+}
+.detail-text { max-width: 44rem; }
+.detail-photo img { width: 100%; max-height: 40rem; object-fit: cover; }
+.detail-photo figcaption { margin-top: .75rem; font-size: .875rem; }
+.band-paper .prose th, .band-paper .prose td { border-bottom-color: #cbc9bf; }
+.band-green .prose li::marker { color: var(--leaf); }
+.band-green .prose blockquote { border-left-color: var(--leaf); }
+.band-green .prose a:not(.btn) { color: var(--leaf); }
+.band-green .prose th, .band-green .prose td { border-bottom-color: rgba(255, 255, 255, .25); }
+.band-green .prose thead th { border-bottom-color: var(--white); }
+.band-green .prose-figure img { border-color: rgba(255, 255, 255, .25); }
+.band-green .prose-figure figcaption, .band-green .detail-photo figcaption { color: var(--white); }
+.band-green .prose .btn-outline { color: var(--white); border-color: var(--white); }
+.band-green .prose .btn-outline:hover { background: var(--white); color: var(--green); }
+
 .more-list { display: grid; margin-top: 2.5rem; column-gap: 2.5rem; }
 @media (min-width: 48em) { .more-list { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 64em) { .more-list { grid-template-columns: repeat(3, 1fr); } }

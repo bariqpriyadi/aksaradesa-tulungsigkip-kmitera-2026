@@ -33,6 +33,16 @@
           "text": "Program ini mengisi kekosongan pembinaan tersebut lewat tiga hal: penguatan sarana produksi, peningkatan kapasitas melalui edukasi teknis, dan pendampingan sampai kelompok mampu mandiri."
         },
         {
+          "type": "figure",
+          "image": {
+            "src": "img/dokumentasi/pemasangan-alat/persiapan-lahan.webp",
+            "alt": "Lahan lokasi kolam dengan bahan bangunan yang mulai disiapkan",
+            "width": 1440,
+            "height": 1080,
+            "caption": "Lahan program sebelum kolam dibangun."
+          }
+        },
+        {
           "type": "h2",
           "text": "Permasalahan mitra"
         },
@@ -87,7 +97,7 @@
       "slug": "itera",
       "title": "Institut Teknologi Sumatera",
       "style": "image",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "summary": "Institut Teknologi Sumatera (ITERA) adalah perguruan tinggi negeri di Lampung Selatan yang didirikan untuk memperkuat pendidikan sains dan teknologi di Pulau Sumatera.",
       "image": {
         "src": "img/foto/itera-gerbang-udara.webp",
         "alt": "Gerbang Institut Teknologi Sumatera dilihat dari udara, dengan jalan masuk dan gedung kampus di belakangnya",
@@ -97,61 +107,64 @@
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+          "text": "ITERA resmi berdiri melalui Peraturan Presiden Nomor 124 Tahun 2014 yang ditetapkan pada 6 Oktober 2014. Gagasannya sudah disusun sejak 2011, lokasinya ditetapkan pada 2012, dan mahasiswa pertama diterima pada tahun akademik 2012/2013. Pada masa rintisan, ITERA dibina oleh Institut Teknologi Bandung (ITB)."
         },
         {
           "type": "p",
-          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Pendirian ITERA menjadi bagian dari upaya pemerintah memeratakan pendidikan tinggi teknik di luar Pulau Jawa dan menyiapkan tenaga ahli untuk pembangunan Sumatera."
         },
         {
           "type": "figure",
           "image": {
             "src": "img/foto/itera-kampus-udara.webp",
-            "alt": "Kawasan kampus ITERA dari udara: gerbang, gedung-gedung putih, hutan kampus, dan embung",
-            "caption": "Kawasan kampus ITERA dari udara.",
+            "alt": "Kawasan kampus ITERA dilihat dari udara",
             "width": 1600,
-            "height": 1066
+            "height": 1066,
+            "caption": "Kawasan kampus ITERA dari udara."
           }
         },
         {
           "type": "h2",
-          "text": "Lorem ipsum dolor"
+          "text": "Kampus dan fakultas"
         },
         {
           "type": "p",
-          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          "text": "Kampus ITERA berada di Jalan Terusan Ryacudu, Way Hui, Kecamatan Jati Agung, Kabupaten Lampung Selatan, di atas lahan sekitar 285 hektare. Pendidikan diselenggarakan oleh tiga fakultas:"
         },
         {
           "type": "ul",
           "items": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            "Fakultas Sains;",
+            "Fakultas Teknologi Industri;",
+            "Fakultas Teknologi Infrastruktur dan Kewilayahan."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Ketiganya menaungi lebih dari 40 program studi sarjana serta program magister, mulai dari sains dasar, teknik, sampai perencanaan wilayah."
         },
         {
           "type": "figure",
           "image": {
             "src": "img/foto/itera-gedung-kuliah.webp",
-            "alt": "Gedung Kuliah Umum dan Gedung Laboratorium Teknik ITERA dari udara, dikelilingi pepohonan",
-            "caption": "Gedung Kuliah Umum dan Gedung Laboratorium Teknik.",
+            "alt": "Gedung Kuliah Umum dan Gedung Laboratorium Teknik ITERA",
             "width": 1241,
-            "height": 650
+            "height": 650,
+            "caption": "Gedung Kuliah Umum dan Gedung Laboratorium Teknik."
           }
+        },
+        {
+          "type": "h2",
+          "text": "ITERA di Tulung Singkip"
         },
         {
           "type": "p",
-          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Tiga dosen pelaksana program ini berasal dari Teknik Kimia dan Teknik Elektro di Fakultas Teknologi Industri, serta Perencanaan Wilayah dan Kota di Fakultas Teknologi Infrastruktur dan Kewilayahan. Bersama mahasiswa dari berbagai program studi, mereka membawa ilmu kampus ke kolam lele, kandang maggot, kebun hidroponik, dan panel surya di desa."
         },
         {
-          "type": "figure",
-          "image": {
-            "src": "img/foto/itera-gerbang.webp",
-            "alt": "Gerbang bertuliskan Institut Teknologi Sumatera di bawah langit biru",
-            "caption": "Gerbang Institut Teknologi Sumatera.",
-            "width": 1280,
-            "height": 853
-          }
+          "type": "link",
+          "text": "Kunjungi situs ITERA",
+          "url": "https://www.itera.ac.id/"
         }
       ]
     },
@@ -193,7 +206,7 @@
         },
         {
           "type": "p",
-          "text": "Di Desa Tulung Singkip, KM-ITERA melalui UKM Ikatan Keluarga Minangkabau (IKM) bersama dosen ITERA menjalankan Aksara Peduli dengan bidang fokus swasembada pangan, lewat program Implementasi Integrated Zero Waste Farming System Berbasis PLTS untuk Meningkatkan Efisiensi Peternakan Lele Bioflok dan Hidroponik Kelompok Wanita Tani Tulung Singkip. Sistemnya menggabungkan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan berbasis IoT, dan panel surya, dan dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
+          "text": "Di Desa Tulung Singkip, KM-ITERA melalui Kementerian Sosial Masyarakat bersama dosen ITERA menjalankan Aksara Peduli dengan bidang fokus swasembada pangan, lewat program Implementasi Integrated Zero Waste Farming System Berbasis PLTS untuk Meningkatkan Efisiensi Peternakan Lele Bioflok dan Hidroponik Kelompok Wanita Tani Tulung Singkip. Sistemnya menggabungkan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan berbasis IoT, dan panel surya, dan dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
         },
         {
           "type": "figure",
@@ -230,6 +243,16 @@
         {
           "type": "p",
           "text": "Kolam program memakai terpal bundar karena tidak memerlukan kolam tanah dan airnya jarang diganti, cocok untuk lahan pekarangan yang terbatas dan akses air yang terbatas. Sumur bor disiapkan sebagai sumber air kolam."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/foto/suasana-desa.webp",
+            "alt": "Rumah warga dan lahan di Desa Tulung Singkip",
+            "width": 1920,
+            "height": 1440,
+            "caption": "Rumah warga dan lahan di Tulung Singkip."
+          }
         },
         {
           "type": "h2",
@@ -281,6 +304,16 @@
         {
           "type": "p",
           "text": "Sosialisasi program pada 31 Oktober 2026 dihadiri lebih dari 30 orang: dosen, mahasiswa, perangkat desa, KWT, dan Karang Taruna. Warga terlibat sejak perencanaan, bukan hanya sebagai penerima manfaat. Capaian sampai laporan kemajuan 20 November 2026:"
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/dokumentasi/sosialisasi/peserta-menyimak.webp",
+            "alt": "Ibu-ibu peserta sosialisasi menyimak pemaparan di balai desa",
+            "width": 900,
+            "height": 1600,
+            "caption": "Ibu-ibu peserta sosialisasi, 31 Oktober 2026."
+          }
         },
         {
           "type": "ul",
@@ -559,6 +592,16 @@
           "text": "Capaian per 20 November 2026"
         },
         {
+          "type": "figure",
+          "image": {
+            "src": "img/foto/deretan-kolam.webp",
+            "alt": "Deretan kolam bioflok terpal biru di bawah paranet",
+            "width": 1920,
+            "height": 1080,
+            "caption": "Kolam bioflok yang sudah berdiri di bawah paranet."
+          }
+        },
+        {
           "type": "ul",
           "items": [
             "Sosialisasi terlaksana pada 31 Oktober 2026 dengan lebih dari 30 peserta.",
@@ -592,13 +635,27 @@
     },
     {
       "slug": "km-itera",
-      "title": "KM-ITERA melalui UKM IKM",
+      "title": "Kementerian Sosial Masyarakat KM-ITERA",
       "style": "ink",
-      "summary": "Program Aksara Peduli di Desa Tulung Singkip dijalankan oleh Keluarga Mahasiswa ITERA (KM-ITERA) melalui Unit Kegiatan Mahasiswa Ikatan Keluarga Minangkabau (UKM IKM).",
+      "summary": "Program Aksara Peduli di Desa Tulung Singkip dijalankan oleh Keluarga Mahasiswa ITERA (KM-ITERA) melalui Kementerian Sosial Masyarakat (Sosmas).",
       "body": [
         {
           "type": "p",
-          "text": "Skema Aksara Peduli digerakkan oleh organisasi kemahasiswaan. Di ITERA, program untuk Desa Tulung Singkip tahun 2026 dijalankan oleh KM-ITERA melalui UKM IKM, dan seluruh 21 mahasiswa pelaksana terdaftar lewat UKM IKM."
+          "text": "Keluarga Mahasiswa ITERA (KM-ITERA) adalah organisasi kemahasiswaan tingkat institut. Kabinetnya terbagi dalam beberapa kementerian, dan Kementerian Sosial Masyarakat menangani kegiatan sosial serta pengabdian mahasiswa kepada masyarakat."
+        },
+        {
+          "type": "p",
+          "text": "Sosmas sudah lama turun ke masyarakat, misalnya lewat ITERA Mengajar yang membawa mahasiswa mengajar dan mengenali potensi desa di Bandar Lampung dan Lampung Selatan, bakti sosial, berbagi takjil saat Ramadan, dan sosialisasi pilah sampah. Aksara Peduli di Tulung Singkip tahun 2026 melanjutkan kerja itu: seluruh 21 mahasiswa pelaksana dihimpun melalui Sosmas KM-ITERA."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/dokumentasi/sosialisasi/pemaparan-mahasiswa.webp",
+            "alt": "Mahasiswa memaparkan rencana program di depan peserta sosialisasi",
+            "width": 900,
+            "height": 1600,
+            "caption": "Mahasiswa memaparkan rencana program saat sosialisasi."
+          }
         },
         {
           "type": "h2",
@@ -620,6 +677,21 @@
         {
           "type": "p",
           "text": "Setiap mahasiswa memenuhi minimal 160 Jam Kerja Efektif Mahasiswa (JKEM), sehingga pendampingan harian dan alih pengetahuan kepada kader lokal bisa berjalan cepat."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/dokumentasi/sosialisasi/rombongan-truk.webp",
+            "alt": "Rombongan mahasiswa berfoto bersama di samping truk",
+            "width": 1600,
+            "height": 1200,
+            "caption": "Rombongan mahasiswa tiba di Tulung Singkip."
+          }
+        },
+        {
+          "type": "link",
+          "text": "Ikuti Sosmas KM-ITERA di Instagram",
+          "url": "https://www.instagram.com/sosmaskm.itera/"
         }
       ],
       "image": {
@@ -631,7 +703,7 @@
       "slug": "lppm-itera",
       "title": "LPPM ITERA",
       "style": "split",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "summary": "Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) ITERA mengelola penelitian dan pengabdian di kampus, termasuk Kuliah Kerja Nyata, dan memantau jalannya program di Desa Tulung Singkip.",
       "image": {
         "src": "img/foto/kunjungan-lppm.webp",
         "alt": "Kunjungan laporan kemajuan bersama LPPM ITERA di kolam bioflok Desa Tulung Singkip",
@@ -641,31 +713,62 @@
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+          "text": "LPPM ITERA mengoordinasikan kegiatan penelitian dan pengabdian kepada masyarakat yang dijalankan dosen dan mahasiswa. Dulu urusan penelitian, pengabdian, dan penjaminan mutu berada dalam satu lembaga bernama LP3, lalu dipisah agar masing-masing bisa bekerja lebih fokus."
         },
         {
           "type": "p",
-          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Tugas LPPM antara lain menyusun rencana program penelitian dan pengabdian, menerbitkan panduan pendanaan setiap tahun, memantau dan mengevaluasi pelaksanaan, serta menyebarluaskan hasilnya. LPPM juga menyusun Rencana Induk Riset ITERA 2025 sampai 2029 sebagai arah penelitian kampus."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/dokumentasi/kunjungan-lppm/penjelasan-sistem.webp",
+            "alt": "Peninjau mendengarkan penjelasan tentang sistem kolam bioflok",
+            "width": 1600,
+            "height": 900,
+            "caption": "Penjelasan sistem kolam saat kunjungan LPPM."
+          }
         },
         {
           "type": "h2",
-          "text": "Lorem ipsum dolor"
+          "text": "Hibah penelitian dan pengabdian"
         },
         {
           "type": "p",
-          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          "text": "Setiap tahun LPPM membuka hibah internal bagi dosen ITERA. Pada 2025 didanai 78 judul penelitian dan 60 program pengabdian kepada masyarakat, di antaranya 20 program desa binaan. Persaingannya cukup ketat: sekitar 25 persen usulan penelitian dan 45 persen usulan pengabdian yang lolos."
         },
         {
           "type": "ul",
+          "text": "Bidang yang dikelola LPPM:",
           "items": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            "penelitian dosen dan kelompok riset;",
+            "pengabdian kepada masyarakat berbasis kepakaran dan pemberdayaan;",
+            "desa binaan;",
+            "Kuliah Kerja Nyata (KKN) Tematik dan KKN Pembelajaran dan Pemberdayaan Masyarakat (PPM)."
           ]
         },
         {
+          "type": "h2",
+          "text": "Pendampingan di Tulung Singkip"
+        },
+        {
           "type": "p",
-          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "LPPM ITERA ikut memantau Program Aksara Peduli di Desa Tulung Singkip. Pada kunjungan laporan kemajuan 25 November 2026, tim LPPM mendengarkan pemaparan mahasiswa di balai desa, lalu meninjau kolam bioflok dan instalasi yang sudah berdiri."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/dokumentasi/kunjungan-lppm/laporan-kemajuan.webp",
+            "alt": "Mahasiswa memaparkan laporan kemajuan program di balai desa",
+            "width": 1200,
+            "height": 1600,
+            "caption": "Pemaparan laporan kemajuan di balai desa."
+          }
+        },
+        {
+          "type": "link",
+          "text": "Kunjungi situs LPPM ITERA",
+          "url": "https://lppm.itera.ac.id/"
         }
       ]
     },
@@ -677,7 +780,7 @@
       "body": [
         {
           "type": "p",
-          "text": "Tim terdiri atas tiga dosen pelaksana dari Teknik Kimia, Teknik Elektro, serta Perencanaan Wilayah dan Kota, bersama 21 mahasiswa ITERA dari UKM Ikatan Keluarga Minangkabau (IKM) di bawah KM-ITERA. Mahasiswa menginap di desa selama pelaksanaan untuk memenuhi minimal 160 jam kerja efektif mahasiswa (JKEM)."
+          "text": "Tim terdiri atas tiga dosen pelaksana dari Teknik Kimia, Teknik Elektro, serta Perencanaan Wilayah dan Kota, bersama 21 mahasiswa ITERA yang dihimpun Kementerian Sosial Masyarakat KM-ITERA. Mahasiswa menginap di desa selama pelaksanaan untuk memenuhi minimal 160 jam kerja efektif mahasiswa (JKEM)."
         }
       ],
       "image": {

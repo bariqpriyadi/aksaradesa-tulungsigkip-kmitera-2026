@@ -6,6 +6,19 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.14.0] - 2026-12-11
+### Ditambahkan
+- Halaman detail Tentang kini terbagi menjadi beberapa band berwarna (putih, hijau, kertas) mengikuti judul bagian, paling banyak empat band per halaman, supaya tidak terasa seperti membaca dokumen. Foto pertama di band tanpa tabel tampil di samping teks dan tetap terlihat saat menggulir.
+- Foto baru di Latar belakang, Desa Tulung Singkip, Masyarakat desa, Program 2026, LPPM ITERA, dan Kementerian Sosial Masyarakat KM-ITERA.
+
+### Diubah
+- Organisasi pelaksana kini Kementerian Sosial Masyarakat (Sosmas) KM-ITERA. Section KM-ITERA berganti judul menjadi "Kementerian Sosial Masyarakat KM-ITERA" dan menjelaskan kerja Sosmas, peran mahasiswa, serta tautan Instagram Sosmas.
+- Institut Teknologi Sumatera dan LPPM ITERA berisi informasi nyata (dasar pendirian, kampus dan fakultas, tugas LPPM, hibah 2025, pendampingan di Tulung Singkip) menggantikan teks lorem ipsum.
+- Kartu program "Program KKN lainnya" menjadi "KKN ITERA" dengan skema KKN Tematik dan PPM serta data KKN periode 16.
+
+### Dihapus
+- Semua sebutan UKM Ikatan Keluarga Minangkabau (UKM IKM) dari isi website.
+
 ## [0.13.2] - 2026-12-11
 ### Diubah
 - Section KM-ITERA kini berjudul "KM-ITERA melalui UKM IKM": program di Desa Tulung Singkip dijalankan Keluarga Mahasiswa ITERA melalui UKM Ikatan Keluarga Minangkabau, tempat 21 mahasiswa pelaksana terdaftar. Isinya menjelaskan peran mahasiswa (persiapan dan sosialisasi, pemasangan sarana, pendampingan mitra, dokumentasi dan laporan) menggantikan teks lorem ipsum.

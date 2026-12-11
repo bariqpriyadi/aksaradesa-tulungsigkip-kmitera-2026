@@ -100,3 +100,46 @@ func TestShopOrderLink(t *testing.T) {
 		t.Errorf("whatsapp: got %q", l.URL)
 	}
 }
+
+func TestAboutBands(t *testing.T) {
+	fig := func(src string) Block { return Block{Type: "figure", Image: &Image{Src: src}} }
+	h := func(s string) Block { return Block{Type: "h2", Text: s} }
+	p := Block{Type: "p", Text: "x"}
+
+	s := AboutSection{Body: []Block{p, fig("a"), h("1"), p, h("2"), p, fig("b"), h("3"), p}}
+	got := s.Bands()
+	if len(got) != 3 {
+		t.Fatalf("bands = %d, want 3 (intro + 3 parts in 2 bands)", len(got))
+	}
+	if got[0].Tone == got[1].Tone || got[1].Tone == got[2].Tone {
+		t.Errorf("neighbouring bands share a tone: %s %s %s", got[0].Tone, got[1].Tone, got[2].Tone)
+	}
+	if got[0].Photo == nil || got[0].Photo.Src != "a" || len(got[0].Blocks) != 1 || got[0].Flip {
+		t.Errorf("intro band = %+v", got[0])
+	}
+	if got[1].Photo == nil || got[1].Photo.Src != "b" || !got[1].Flip || len(got[1].Blocks) != 4 {
+		t.Errorf("second band = %+v", got[1])
+	}
+	if got[2].Photo != nil || got[2].Blocks[0].Text != "3" {
+		t.Errorf("third band = %+v", got[2])
+	}
+	if len(s.Body) != 9 || s.Body[1].Type != "figure" {
+		t.Errorf("Bands changed Body: %+v", s.Body)
+	}
+
+	var many []Block
+	for i := range 9 {
+		many = append(many, h(string(rune('a'+i))), p)
+	}
+	many = append(many, Block{Type: "table"}, fig("t"))
+	bands := AboutSection{Body: many}.Bands()
+	if len(bands) != 3 {
+		t.Fatalf("nine headings gave %d bands, want 3", len(bands))
+	}
+	if bands[2].Photo != nil {
+		t.Errorf("a band with a table kept its figure inline, got photo %+v", bands[2].Photo)
+	}
+	if one := (AboutSection{Body: []Block{p}}).Bands(); len(one) != 1 || one[0].Tone != "white" {
+		t.Errorf("single band = %+v", one)
+	}
+}

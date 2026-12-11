@@ -1,12 +1,17 @@
 {{define "content"}}{{$s := .Data}}
 <article>
   {{if .Overlay}}{{template "image-hero" (dict "P" . "Img" $s.Image)}}{{else}}{{template "page-head" .}}{{end}}
-  <div class="band band-white">
-    <div class="wrap article-layout">
-      <p class="article-lead">{{$s.Summary}}</p>
-      <div class="prose">{{template "blocks" $s.Body}}</div>
+  {{range $i, $b := $s.Bands}}
+  <div class="band band-{{$b.Tone}} detail-band">
+    <div class="wrap {{if $b.Photo}}detail-split{{if $b.Flip}} is-flip{{end}}{{else}}article-layout{{end}}">
+      <div class="detail-text">
+        {{if eq $i 0}}<p class="article-lead">{{$s.Summary}}</p>{{end}}
+        <div class="prose">{{template "blocks" $b.Blocks}}</div>
+      </div>
+      {{with $b.Photo}}<figure class="detail-photo">{{template "img" .}}{{with .Caption}}<figcaption>{{.}}</figcaption>{{end}}</figure>{{end}}
     </div>
   </div>
+  {{end}}
   {{range $gi, $g := $s.PeopleGroups}}
   <section class="band people-group {{if odd $gi}}band-white{{else}}band-paper{{end}}" id="personalia-{{$gi}}" aria-labelledby="personalia-{{$gi}}-title">
     <div class="wrap">

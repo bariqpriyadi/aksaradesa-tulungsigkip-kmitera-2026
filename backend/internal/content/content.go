@@ -311,6 +311,80 @@ type About struct {
 	Sections []AboutSection `json:"sections"`
 }
 
+// Band is one coloured stretch of a detail page. Tone is a band class suffix
+// (white, green, paper). Photo is a figure lifted out of Blocks to stand beside
+// the text; Flip puts it on the left.
+type Band struct {
+	Tone   string
+	Photo  *Image
+	Flip   bool
+	Blocks []Block
+}
+
+// bandTones colours bands in order, so neighbours never share a background.
+var bandTones = []string{"white", "green", "paper"}
+
+// Bands splits Body into a few coloured bands so a long page does not read as one
+// document. The text before the first h2 is the opening band; the h2 parts after it
+// are shared evenly over at most three more bands (two parts per band at most when
+// that is enough), so a page gets two to four bands and never one per heading.
+// The first figure of a band without a table becomes its side photo.
+func (s AboutSection) Bands() []Band {
+	var intro []Block
+	var parts [][]Block
+	for _, b := range s.Body {
+		if b.Type == "h2" {
+			parts = append(parts, []Block{b})
+			continue
+		}
+		if len(parts) == 0 {
+			intro = append(intro, b)
+		} else {
+			parts[len(parts)-1] = append(parts[len(parts)-1], b)
+		}
+	}
+	var groups [][]Block
+	if len(intro) > 0 {
+		groups = append(groups, intro)
+	}
+	if n := len(parts); n > 0 {
+		k := min((n+1)/2, 3)
+		at := 0
+		for g := range k {
+			size := n / k
+			if g < n%k {
+				size++
+			}
+			var blocks []Block
+			for _, p := range parts[at : at+size] {
+				blocks = append(blocks, p...)
+			}
+			groups = append(groups, blocks)
+			at += size
+		}
+	}
+	bands := make([]Band, 0, len(groups))
+	for i, blocks := range groups {
+		b := Band{Tone: bandTones[i%len(bandTones)], Blocks: blocks}
+		photo, table := -1, false
+		for j, bl := range blocks {
+			switch {
+			case bl.Type == "table":
+				table = true
+			case bl.Type == "figure" && bl.Image != nil && photo < 0:
+				photo = j
+			}
+		}
+		if photo >= 0 && !table {
+			b.Photo = blocks[photo].Image
+			b.Flip = len(bands)%2 == 1
+			b.Blocks = append(append([]Block{}, blocks[:photo]...), blocks[photo+1:]...)
+		}
+		bands = append(bands, b)
+	}
+	return bands
+}
+
 // PeopleGroups splits People by Group, in the order each group first appears.
 // People without a group form one untitled block.
 func (s AboutSection) PeopleGroups() []PeopleGroup {
