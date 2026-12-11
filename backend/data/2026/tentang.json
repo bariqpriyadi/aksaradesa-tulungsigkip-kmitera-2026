@@ -127,35 +127,36 @@
       "slug": "aksara-peduli",
       "title": "Program Aksara Peduli",
       "style": "color",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "summary": "Aksara Peduli adalah salah satu skema Program Aksara Mahasiswa dari Kemdiktisaintek, bagian dari gerakan Mahasiswa Berdampak. Mahasiswa bersama dosen mendampingi masyarakat menyelesaikan persoalan nyata di daerahnya dengan ilmu dan teknologi.",
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+          "text": "AKSARA adalah singkatan dari Aksi Pembelajaran dan Pemberdayaan Masyarakat oleh Mahasiswa. Program ini dibuka Kementerian Pendidikan Tinggi, Sains, dan Teknologi pada 2026 sebagai bagian dari Mahasiswa Berdampak, dengan dua skema: Aksara Peduli dan Aksara Sirkular."
         },
         {
           "type": "p",
-          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Aksara Peduli diarahkan untuk membantu menyelesaikan persoalan masyarakat, terutama di bidang pangan, energi, dan kesehatan. Prioritasnya daerah tertinggal dan terdepan, wilayah dengan kemiskinan ekstrem, serta daerah rawan bencana."
         },
         {
           "type": "h2",
-          "text": "Lorem ipsum dolor"
-        },
-        {
-          "type": "p",
-          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          "text": "Cara program berjalan"
         },
         {
           "type": "ul",
           "items": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            "Tim pelaksana terdiri atas mahasiswa dan dosen pendamping, digerakkan oleh organisasi kemahasiswaan.",
+            "Kegiatan berlangsung sekitar enam bulan, dan setiap mahasiswa wajib memenuhi minimal 160 Jam Kerja Efektif Mahasiswa (JKEM).",
+            "Pemerintah desa dan kelompok masyarakat ikut terlibat sebagai mitra.",
+            "Proposal, laporan kemajuan, pemantauan dan evaluasi, hingga laporan akhir dikelola lewat sistem BIMA Kemdiktisaintek, lalu ditutup dengan seminar dampak program."
           ]
         },
         {
+          "type": "h2",
+          "text": "Aksara Peduli di Tulung Singkip"
+        },
+        {
           "type": "p",
-          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Di Desa Tulung Singkip, tim mahasiswa dan dosen ITERA menjalankan Aksara Peduli lewat program Smart Aquaponic: budidaya lele bioflok, hidroponik, ternak maggot, pemantauan kualitas air berbasis IoT, dan panel surya. Programnya dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
         }
       ],
       "image": {

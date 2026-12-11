@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.11.6] - 2026-12-11
+### Diubah
+- Section Program Aksara Peduli di halaman Tentang kini berisi penjelasan program yang sebenarnya, menggantikan teks lorem ipsum: kepanjangan AKSARA, dua skemanya, fokus Aksara Peduli, cara program berjalan, dan penerapannya di Tulung Singkip. Sumbernya publikasi Kemdiktisaintek dan panduan Program Aksara Mahasiswa 2026.
+
 ## [0.11.5] - 2026-12-11
 ### Diubah
 - Personalia: ketua kelompok (field baru `lead` di `tentang.json`) berdiri di tengah barisan tiga orang, atau sendirian di baris pertama untuk kelompok yang lebih besar. Di layar kecil ketua selalu di baris sendiri paling atas.
