@@ -3,7 +3,7 @@
     {
       "title": "Panduan Smart Bioflok",
       "device": "Bioflok",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "summary": "Menyiapkan kolam bioflok, probiotik, dan media pakan, mengisi auto-feeder, serta mencatat FCR.",
       "format": "PDF",
       "size": "0 MB",
       "url": "#"
@@ -11,7 +11,7 @@
     {
       "title": "Panduan pemantauan air dan pH",
       "device": "Air & pH",
-      "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+      "summary": "Membaca pH, suhu, dan kualitas air di dashboard, dan tindakan saat angka keluar batas.",
       "format": "PDF",
       "size": "0 MB",
       "url": "#"
@@ -19,7 +19,7 @@
     {
       "title": "Panduan hidroponik terintegrasi",
       "device": "Hidroponik",
-      "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "summary": "Merakit dan merawat hidroponik NFT yang memakai air buangan kolam, dari semai sampai panen.",
       "format": "PDF",
       "size": "0 MB",
       "url": "#"
@@ -27,7 +27,7 @@
     {
       "title": "Panduan panel surya",
       "device": "Panel surya",
-      "summary": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.",
+      "summary": "Merawat panel surya 550 Wp agar aerator, auto-feeder, dan pompa sirkulasi tetap menyala.",
       "format": "PDF",
       "size": "0 MB",
       "url": "#"
@@ -35,7 +35,15 @@
     {
       "title": "Panduan aplikasi IoT Bina Desa",
       "device": "Aplikasi",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "summary": "Membuka aplikasi lewat hotspot alat, membaca dashboard, mengatur jadwal pakan, dan memakai PIN kontrol.",
+      "format": "PDF",
+      "size": "0 MB",
+      "url": "#"
+    },
+    {
+      "title": "Panduan budidaya maggot BSF",
+      "device": "Maggot",
+      "summary": "Siklus BSF dari peneluran sampai panen, mengolah sampah organik, piket harian, dan pencatatan produksi.",
       "format": "PDF",
       "size": "0 MB",
       "url": "#"
@@ -92,19 +100,19 @@
     },
     {
       "q": "Apa yang harus dilakukan jika alat tidak terjangkau?",
-      "a": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+      "a": "Pastikan alat menyala dan ponsel tersambung ke hotspot alat atau ke WiFi yang sama dengan alat. Jika aplikasi tetap menulis alat tidak terjangkau, periksa daya alat dan koneksi router, lalu muat ulang halaman."
     },
     {
       "q": "Bagaimana cara mengganti PIN?",
-      "a": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+      "a": "Buka Pengaturan, buka kunci dengan PIN yang sekarang, lalu ganti PIN kontrol. Masukkan PIN baru 4 angka dua kali. PIN yang mudah ditebak seperti 1234 ditolak, dan setelah PIN berganti semua sesi lain otomatis keluar."
     },
     {
       "q": "Berapa kali pakan bioflok perlu disiapkan?",
-      "a": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+      "a": "Jadwal dan takaran pakan dikalibrasi bersama anggota KWT sesuai waktu makan lele, lalu dijalankan auto-feeder. Anggota cukup menyiapkan media pakan, mengisi tabung, dan memeriksa log pakan harian."
     },
     {
       "q": "Siapa yang dapat dihubungi jika alat rusak?",
-      "a": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+      "a": "Hubungi kader lokal KWT yang sudah dilatih mengoperasikan alat. Jika masalah belum selesai, kader menghubungi tim Aksara Peduli ITERA."
     }
   ]
 }

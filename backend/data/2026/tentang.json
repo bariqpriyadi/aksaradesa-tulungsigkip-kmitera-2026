@@ -10,7 +10,7 @@
       "slug": "latar-belakang",
       "title": "Latar belakang",
       "style": "split",
-      "summary": "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna.",
+      "summary": "Desa Tulung Singkip punya dua kelembagaan warga yang aktif, Kelompok Wanita Tani dan Karang Taruna, tetapi belum ada pembinaan yang sistematis dan berkelanjutan.",
       "image": {
         "src": "img/program/rancang-kiri.webp",
         "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
@@ -22,15 +22,15 @@
       "body": [
         {
           "type": "p",
-          "text": "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna."
+          "text": "Desa Tulung Singkip di Kecamatan Blambangan Pagar, Kabupaten Lampung Utara, memiliki dua kelembagaan sosial yang aktif: Kelompok Wanita Tani (KWT) dan Karang Taruna. Keduanya punya modal sosial dan semangat produktif yang kuat, tetapi desa belum memiliki mekanisme pembinaan masyarakat yang berjalan sistematis dan berkelanjutan."
         },
         {
           "type": "p",
-          "text": "Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
+          "text": "Kedua kelompok menghadapi persoalan yang serupa: sarana produksi terbatas, edukasi teknis tentang produksi berbasis data dan teknologi tepat guna masih minim, dan belum ada pendampingan untuk beralih dari pengelolaan tradisional ke pengelolaan yang terukur. Salah satu dampaknya terlihat pada kolam lele yang terbengkalai di desa. Pasokan listrik PLN yang kurang stabil juga membebani biaya budidaya."
         },
         {
           "type": "p",
-          "text": "Lokasi sasaran dapat dikembangkan sebagai kawasan percontohan budidaya ikan dan tanaman secara terintegrasi, untuk meningkatkan efisiensi penggunaan sumber daya sekaligus memberi alternatif kegiatan produktif bagi masyarakat."
+          "text": "Program ini mengisi kekosongan pembinaan tersebut lewat tiga hal: penguatan sarana produksi, peningkatan kapasitas melalui edukasi teknis, dan pendampingan sampai kelompok mampu mandiri."
         },
         {
           "type": "h2",
@@ -39,11 +39,11 @@
         {
           "type": "ul",
           "items": [
-            "Budidaya: pengelolaan budidaya ikan masih konvensional dan belum didukung pemantauan kualitas air secara real-time.",
-            "Teknologi: belum tersedia instrumentasi yang mengukur dan mencatat parameter kualitas air secara berkala.",
-            "Lingkungan: air hasil budidaya yang mengandung sisa metabolisme dan nutrien belum dimanfaatkan untuk produksi tanaman.",
-            "Energi: pompa, aerator, dan perangkat pendukung masih bergantung pada listrik konvensional.",
-            "Sumber daya manusia: pengetahuan dan keterampilan masyarakat tentang IoT, instrumentasi, hidroponik, bioflok, dan energi surya perlu ditingkatkan."
+            "Produksi: pakan lele diberikan manual tanpa jadwal dan takaran, sehingga FCR sekitar 1,8, artinya perlu 1,8 kg pakan untuk 1 kg daging lele. Belum ada bioflok, auto-feeder, maupun pemantauan.",
+            "Lingkungan: air bekas budidaya yang mengandung sisa metabolisme dan nutrien belum dimanfaatkan untuk tanaman, dan sampah organik rumah tangga belum diolah.",
+            "Energi: pompa, aerator, dan perangkat pendukung bergantung pada listrik PLN yang pasokannya kurang stabil.",
+            "Kelembagaan: Karang Taruna belum memiliki pembagian tugas, jadwal, pencatatan, dan SOP untuk kegiatan produktif.",
+            "Sumber daya manusia: pengetahuan dan keterampilan warga tentang bioflok, hidroponik, IoT, maggot, dan energi surya masih perlu ditingkatkan."
           ]
         },
         {
@@ -61,15 +61,15 @@
           "rows": [
             [
               "Kelompok Wanita Tani (mitra produktif)",
-              "Berpengalaman bertani, metode masih konvensional.",
-              "Hidroponik dan integrasi dengan budidaya lele belum optimal dan belum dipantau dengan teknologi.",
-              "Hasil budidaya berpotensi menjadi pangan dan pendapatan, nilai tambah masih terbatas."
+              "Sarana produksi terbatas; belum ada pembinaan sistematis, auto-feeder, dan pemantauan.",
+              "25 anggota membudidayakan lele di kolam terpal secara konvensional, dengan pakan manual dan FCR sekitar 1,8.",
+              "Hasil terbatas pada lele segar, air bekas kolam terbengkalai, nilai tambah dan laba bersih rendah."
             ],
             [
               "Karang Taruna (mitra nonproduktif)",
-              "Berpotensi menjadi penggerak pemberdayaan masyarakat.",
-              "Keterampilan IoT, sensor, mikrokontroler, dan PLTS perlu ditingkatkan.",
-              "Diarahkan menjadi kader teknologi desa untuk pengoperasian dan pemeliharaan sistem."
+              "Kelembagaan masih lemah; pengurus belum terampil mengelola kegiatan produktif.",
+              "Diarahkan mengelola budidaya maggot BSF, mulai dari pemeliharaan, produksi, sampai pemasaran.",
+              "Maggot mengolah sisa organik rumah tangga lalu menjadi pakan alternatif lele; kelebihannya dijual untuk pendapatan kelompok."
             ]
           ]
         },
@@ -79,7 +79,7 @@
         },
         {
           "type": "p",
-          "text": "Program mendukung SDGs 2 (tanpa kelaparan), 7 (energi bersih dan terjangkau), dan 12 (konsumsi dan produksi yang bertanggung jawab) melalui peningkatan produksi pangan, pemanfaatan energi surya, serta sirkulasi air dan nutrien dalam konsep ekonomi sirkular."
+          "text": "Program mendukung SDG 2 (tanpa kelaparan) lewat peningkatan produktivitas pangan, SDG 8 (pekerjaan layak dan pertumbuhan ekonomi) lewat usaha berbasis teknologi, dan SDG 12 (konsumsi dan produksi yang bertanggung jawab) lewat prinsip zero waste. Dari sisi Asta Cita, program sejalan dengan penguatan SDM, sains, dan teknologi; pembangunan dari desa dan pemerataan ekonomi; serta swasembada pangan."
         }
       ]
     },
@@ -193,7 +193,7 @@
         },
         {
           "type": "p",
-          "text": "Di Desa Tulung Singkip, tim mahasiswa dan dosen ITERA menjalankan Aksara Peduli lewat program Smart Aquaponic: budidaya lele bioflok, hidroponik, ternak maggot, pemantauan kualitas air berbasis IoT, dan panel surya. Programnya dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
+          "text": "Di Desa Tulung Singkip, tim mahasiswa dan dosen ITERA menjalankan Aksara Peduli dengan bidang fokus swasembada pangan, lewat program Implementasi Integrated Zero Waste Farming System Berbasis PLTS untuk Meningkatkan Efisiensi Peternakan Lele Bioflok dan Hidroponik Kelompok Wanita Tani Tulung Singkip. Sistemnya menggabungkan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan berbasis IoT, dan panel surya, dan dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
         },
         {
           "type": "figure",
@@ -215,7 +215,7 @@
       "slug": "lokasi",
       "title": "Desa Tulung Singkip",
       "style": "split",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "summary": "Desa di Kecamatan Blambangan Pagar, Kabupaten Lampung Utara, Provinsi Lampung, tempat program berjalan.",
       "image": {
         "src": "img/foto/kantor-desa.webp",
         "alt": "Papan nama Kantor Desa Tulung Singkip",
@@ -225,31 +225,32 @@
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+          "text": "Desa Tulung Singkip berada di Kecamatan Blambangan Pagar, Kabupaten Lampung Utara, Provinsi Lampung. Pemerintah Desa Tulung Singkip menjadi mitra pemerintah program ini: memberi izin pelaksanaan, memfasilitasi akses lahan dan sarana, serta menjembatani komunikasi dengan kelompok warga."
         },
         {
           "type": "p",
-          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Kolam program memakai terpal bundar karena tidak memerlukan kolam tanah dan airnya jarang diganti, cocok untuk lahan pekarangan yang terbatas dan akses air yang terbatas. Sumur bor disiapkan sebagai sumber air kolam."
         },
         {
           "type": "h2",
-          "text": "Lorem ipsum dolor"
+          "text": "Kondisi yang menjadi dasar program"
         },
         {
           "type": "p",
-          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          "text": "Data lapangan dikumpulkan tim saat kunjungan lahan dan sosialisasi pada 31 Oktober 2026, lalu dalam FGD bersama mitra pada 5 November 2026."
         },
         {
           "type": "ul",
           "items": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            "Ada kolam lele yang terbengkalai di desa karena belum ada pendampingan teknis.",
+            "Pasokan listrik PLN kurang stabil, sehingga sistem memakai panel surya.",
+            "Sampah organik rumah tangga belum dikelola dan berpotensi menumpuk.",
+            "Dua kelembagaan yang aktif, KWT dan Karang Taruna, siap menjadi pengelola."
           ]
         },
         {
           "type": "p",
-          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Program ini selaras dengan program Kelompok Desa/Kelurahan Kemandirian Masyarakat Produktif (KDKMP) Kabupaten Lampung Utara, yang mendorong usaha mikro, pertanian, dan perikanan, serta dengan arah Pemerintah Provinsi Lampung yang menjadikan Karang Taruna penggerak ekonomi desa."
         }
       ]
     },
@@ -257,7 +258,7 @@
       "slug": "masyarakat",
       "title": "Masyarakat desa",
       "style": "split",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "summary": "Dua kelompok warga menjadi mitra program: Kelompok Wanita Tani dan Karang Taruna Desa Tulung Singkip.",
       "image": {
         "src": "img/foto/masyarakat-sosialisasi.webp",
         "alt": "Warga Desa Tulung Singkip dan mahasiswa berfoto bersama di balai desa",
@@ -267,31 +268,32 @@
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+          "text": "Kelompok Wanita Tani (KWT) beranggotakan 25 orang dan menjadi mitra produktif. Ibu-ibu tani membudidayakan lele di kolam terpal dengan pola yang diwariskan turun-temurun dan memantau ikan dengan pengamatan langsung."
         },
         {
           "type": "p",
-          "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Karang Taruna adalah organisasi kepemudaan di bawah Pemerintah Desa dan menjadi mitra nonproduktif. Selama ini Karang Taruna aktif di kegiatan sosial; lewat program ini, pemuda desa diarahkan mengelola budidaya maggot dari sisa organik rumah tangga."
         },
         {
           "type": "h2",
-          "text": "Lorem ipsum dolor"
+          "text": "Keterlibatan warga"
         },
         {
           "type": "p",
-          "text": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+          "text": "Sosialisasi program pada 31 Oktober 2026 dihadiri lebih dari 30 orang: dosen, mahasiswa, perangkat desa, KWT, dan Karang Taruna. Warga terlibat sejak perencanaan, bukan hanya sebagai penerima manfaat. Capaian sampai laporan kemajuan 20 November 2026:"
         },
         {
           "type": "ul",
           "items": [
-            "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-            "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            "20 anggota Karang Taruna dan 20 anggota KWT sudah mengikuti sosialisasi dan pelatihan budidaya maggot.",
+            "Rata-rata skor pemahaman budidaya maggot naik dari 40 pada pre-test menjadi 100 pada post-test.",
+            "2 kader teknisi Karang Taruna sudah dilatih sebagai rujukan teknis kandang maggot.",
+            "10 rumah tangga siap menyetor sampah organik, dan tempat pengumpulannya sudah tersedia."
           ]
         },
         {
           "type": "p",
-          "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+          "text": "Setelah pendampingan selesai, pengelolaan diserahkan kepada kader lokal KWT dan kelompok kerja (Pokja) Karang Taruna, dengan SOP tertulis dan jadwal piket harian."
         }
       ]
     },
@@ -299,7 +301,7 @@
       "slug": "program-2026",
       "title": "Program 2026",
       "style": "image",
-      "summary": "Smart Aquaponic yang mengintegrasikan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan IoT, dan panel surya bersama Kelompok Wanita Tani dan Karang Taruna.",
+      "summary": "Integrated Zero Waste Farming System berbasis PLTS: lele bioflok, hidroponik NFT, maggot BSF, website monitoring, dan panel surya dalam satu siklus.",
       "image": {
         "src": "img/foto/kolam-paranet.webp",
         "alt": "Kolam bioflok di bawah paranet dengan pagar bambu",
@@ -313,7 +315,7 @@
         },
         {
           "type": "p",
-          "text": "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna. Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
+          "text": "Desa Tulung Singkip belum memiliki pembinaan masyarakat yang sistematis dan berkelanjutan. Kelompok Wanita Tani membudidayakan lele secara konvensional dengan FCR sekitar 1,8, air bekas kolam terbengkalai, dan listrik PLN kurang stabil. Karang Taruna berpotensi mengolah sampah organik menjadi maggot, tetapi belum memiliki sarana, keterampilan, dan struktur pengelola. Judul lengkap program: Implementasi Integrated Zero Waste Farming System Berbasis PLTS untuk Meningkatkan Efisiensi Peternakan Lele Bioflok dan Hidroponik Kelompok Wanita Tani Tulung Singkip."
         },
         {
           "type": "h2",
@@ -322,8 +324,8 @@
         {
           "type": "ul",
           "items": [
-            "Kelompok Wanita Tani Desa Tulung Singkip sebagai mitra produktif, penggerak ekonomi desa pada aspek produksi, manajemen usaha, dan pemasaran.",
-            "Karang Taruna Desa Tulung Singkip sebagai mitra nonproduktif, disiapkan menjadi kader teknologi desa."
+            "Kelompok Wanita Tani Desa Tulung Singkip (25 anggota) sebagai mitra produktif, pada aspek produksi, manajemen usaha, dan pemasaran.",
+            "Karang Taruna Desa Tulung Singkip sebagai mitra nonproduktif, pada aspek produksi, manajemen, dan sosial kemasyarakatan, lewat budidaya maggot BSF."
           ]
         },
         {
@@ -332,31 +334,49 @@
         },
         {
           "type": "table",
-          "text": "Pemetaan permasalahan Kelompok Wanita Tani",
+          "text": "Pemetaan permasalahan mitra",
           "head": [
-            "Aspek",
+            "Mitra dan aspek",
             "Permasalahan",
-            "Sub-permasalahan",
+            "Penyebab",
             "Solusi"
           ],
           "rows": [
             [
-              "Produksi",
-              "Metode pertanian masih konvensional sehingga hasil panen belum optimal.",
-              "Belum ada teknologi pemantauan tanaman; pengelolaan mengandalkan pengamatan langsung.",
-              "Pelatihan dan pendampingan teknologi pertanian."
+              "KWT: produksi",
+              "Budidaya lele masih konvensional, FCR sekitar 1,8.",
+              "Pakan manual tanpa jadwal dan takaran; belum ada bioflok, auto-feeder, dan pemantauan.",
+              "Smart Bioflok Lele pada 4 kolam, auto-feeder IoT, pelatihan membaca data kolam."
             ],
             [
-              "Manajemen usaha",
-              "Integrasi hidroponik dengan budidaya lele belum dimanfaatkan.",
-              "Nutrien dari budidaya lele belum diolah untuk produksi tanaman.",
-              "Pendampingan sistem budidaya terintegrasi hidroponik dan akuakultur."
+              "KWT: manajemen usaha",
+              "Integrasi lele dan hidroponik belum dimanfaatkan.",
+              "Air bekas kolam terbengkalai; energi bergantung PLN; data produksi tidak dicatat.",
+              "Hidroponik NFT dari air kolam, PLTS 550 Wp, website monitoring, SOP, dan dua kader lokal."
             ],
             [
-              "Pemasaran",
-              "Diversifikasi produk hasil pertanian masih terbatas.",
-              "Nilai tambah panen belum optimal karena minim pengolahan dan variasi produk.",
-              "Strategi diversifikasi dan pengolahan produk, dengan pelibatan anggota KWT dalam pembuatan komponen teknologi."
+              "KWT: pemasaran",
+              "Nilai tambah produk rendah.",
+              "Produk terbatas pada lele segar; keterampilan pascapanen minim.",
+              "Pelatihan produk turunan lele dan sayur, pengemasan, penentuan harga, dan pemasaran."
+            ],
+            [
+              "Karang Taruna: manajemen",
+              "Pengelolaan kegiatan produktif belum terstruktur.",
+              "Belum ada pembagian tugas, jadwal, pencatatan, dan SOP.",
+              "Pembentukan Pokja, jadwal piket, pencatatan produksi, dan SOP."
+            ],
+            [
+              "Karang Taruna: sosial",
+              "Partisipasi warga belum terikat.",
+              "Setoran sampah organik bersifat sukarela dan tidak terjadwal.",
+              "Sosialisasi, pengumpulan sampah terjadwal, dan forum warga."
+            ],
+            [
+              "Karang Taruna: produksi",
+              "Belum ada sarana dan keterampilan budidaya maggot.",
+              "Belum tersedia kandang lalat BSF dan rak biopond.",
+              "Biopond maggot bertingkat dan kandang BSF, disertai pelatihan."
             ]
           ]
         },
@@ -366,7 +386,7 @@
         },
         {
           "type": "p",
-          "text": "Solusi utama adalah Smart Aquaponic yang mengintegrasikan budidaya lele bioflok, hidroponik, IoT, dan PLTS dengan pendekatan teknologi tepat guna dan partisipatif."
+          "text": "Solusinya adalah Integrated Zero Waste Farming System berbasis PLTS: sampah organik menjadi maggot, maggot menjadi pakan lele, air kolam menjadi nutrisi sayuran, dan panel surya memasok listriknya. Pendekatannya partisipatif, dengan teknologi tepat guna yang dikendalikan mitra sendiri."
         },
         {
           "type": "h3",
@@ -375,9 +395,9 @@
         {
           "type": "ul",
           "items": [
-            "Kolam dengan aerasi dan sirkulasi; rancangan berisi tiga kolam ikan berjajar.",
-            "Pemantauan kualitas air dengan sensor dan ESP32.",
-            "Pakan disalurkan ke kolam melalui pipa pakan dari tabung pakan bioflok."
+            "Empat kolam terpal bundar berdiameter 3 m, sekitar 3 m³ per kolam, dengan rangka besi ringan dan aerator.",
+            "Bakteri probiotik mengurai sisa pakan dan kotoran ikan menjadi flok yang dimakan kembali oleh lele, sehingga air jarang diganti.",
+            "Target FCR turun dari sekitar 1,8 menjadi sekitar 1,2 lewat pakan terjadwal dan pemanfaatan flok."
           ]
         },
         {
@@ -393,11 +413,11 @@
         },
         {
           "type": "h3",
-          "text": "Sistem otomasi pakan berbasis bioflok"
+          "text": "Auto-feeder bioflok bertenaga surya"
         },
         {
           "type": "p",
-          "text": "Rak vertikal berukuran 51 cm x 150 cm berisi, dari atas ke bawah: tabung pengadukan, dua tabung fermentasi, dan box control. Sistem ini mengolah dan memfermentasi pakan bioflok, lalu menyalurkannya ke kolam secara otomatis."
+          "text": "Rak vertikal berukuran 51 cm x 150 cm berisi, dari atas ke bawah: tabung pengadukan, dua tabung fermentasi, dan box control. Alat menyalurkan pakan ke kolam sesuai jadwal dan takaran yang dikalibrasi bersama ibu tani, dengan motor bertenaga baterai yang diisi panel surya. Alat ini terdaftar sebagai paten sederhana IDS000007345 (2024) dan sudah diterapkan pada budidaya lele bioflok di Desa Way Hui, Jati Agung."
         },
         {
           "type": "figure",
@@ -417,8 +437,9 @@
         {
           "type": "ul",
           "items": [
-            "Kolam lele terhubung dengan pipa hidroponik bertingkat pada rangka kayu.",
-            "Air dan nutrien sisa budidaya lele dimanfaatkan kembali untuk tanaman."
+            "Hidroponik NFT (Nutrient Film Technique) bertingkat, berdampingan dengan kolam bioflok.",
+            "Air buangan kolam yang kaya nutrien dialirkan ke pipa tanam, sehingga limbah budidaya menjadi pupuk alami.",
+            "Rancangan memakai 8 pipa tanam, masing-masing sepanjang 8 m."
           ]
         },
         {
@@ -434,13 +455,26 @@
         },
         {
           "type": "h3",
+          "text": "Biopond maggot BSF"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Kandang lalat BSF dan rak biopond bertingkat dengan box budidaya, dikelola Karang Taruna.",
+            "Kapasitas olah sampah organik 15 sampai 20 kg per hari, dengan target 120 sampai 140 kg maggot segar per bulan.",
+            "Maggot dipanen pada hari ke-14 sampai ke-18 untuk pakan lele; sisa media (kasgot) menjadi kompos.",
+            "Riset menunjukkan larva BSF mereduksi sampah organik 58 sampai 70 persen dan mengandung protein kasar 40 sampai 44 persen."
+          ]
+        },
+        {
+          "type": "h3",
           "text": "IoT dan PLTS"
         },
         {
           "type": "ul",
           "items": [
-            "Kualitas air dipantau melalui dashboard digital, yaitu aplikasi IoT Bina Desa.",
-            "Panel surya dipasang sebagai atap rangka hidroponik dan memasok listrik untuk sensor, pompa, dan aerator."
+            "Website monitoring yang ramah ponsel menyatukan data pakan otomatis, kualitas air, bioflok, hidroponik, dan PLTS, serta bisa mengatur jadwal dan parameter. Aplikasinya adalah aplikasi IoT Bina Desa.",
+            "Panel surya 550 Wp di atap rangka memasok listrik untuk aerator, auto-feeder, dan pompa sirkulasi hidroponik."
           ]
         },
         {
@@ -450,26 +484,26 @@
         {
           "type": "ol",
           "items": [
-            "Sosialisasi dan identifikasi: sosialisasi tujuan, manfaat, dan mekanisme program; identifikasi lahan, sumber daya, pola budidaya, dan kebutuhan teknologi; penyusunan desain dan kapasitas Smart Aquaponic.",
-            "Pelatihan: teori dan praktik budidaya serta pengoperasian sistem.",
-            "Penerapan teknologi: Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
-            "Pendampingan dan evaluasi: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-            "Keberlanjutan program: Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+            "Sosialisasi: forum bersama mitra untuk memetakan kondisi kolam dan pola pakan, menyepakati jadwal, dan menunjuk dua kader lokal. Terlaksana pada 31 Oktober 2026 dan dilanjutkan FGD pada 5 November 2026.",
+            "Pelatihan: pembuatan media pakan bioflok, pengoperasian dan kalibrasi auto-feeder, hidroponik dari air kolam, serta budidaya maggot BSF.",
+            "Penerapan teknologi: pemasangan empat kolam bioflok, auto-feeder, panel surya 550 Wp, hidroponik NFT, dan biopond maggot, lalu uji coba satu siklus tebar.",
+            "Pendampingan dan evaluasi: mahasiswa menginap di desa untuk memenuhi minimal 160 JKEM, dosen berkunjung minimal tiga kali. Yang dievaluasi: FCR, kelangsungan hidup lele, hasil hidroponik, dan produksi maggot.",
+            "Keberlanjutan program: serah terima kepada dua kader lokal KWT dan Pokja Karang Taruna, SOP tertulis, serta skema bagi hasil atau tabungan kelompok dari hasil panen."
           ]
         },
         {
           "type": "ul",
+          "text": "Materi pelatihan:",
           "items": [
-            "Budidaya lele sistem bioflok.",
-            "Budidaya tanaman hidroponik.",
-            "Konsep dan pengoperasian Smart Aquaponic.",
-            "Pemantauan kualitas air menggunakan sensor.",
-            "Pengoperasian ESP32 dan sistem IoT.",
-            "Pengoperasian dan pemeliharaan PLTS.",
-            "Pencatatan produksi dan pemeliharaan sistem.",
-            "Pengelolaan serta pemasaran hasil produksi."
-          ],
-          "text": "Materi pelatihan:"
+            "Budidaya lele sistem bioflok dan pembuatan media pakan.",
+            "Pengoperasian dan kalibrasi auto-feeder.",
+            "Hidroponik NFT dengan air buangan kolam.",
+            "Budidaya maggot BSF dan pengelolaan sampah organik.",
+            "Membaca kualitas air dan data pertumbuhan di website monitoring.",
+            "Pengoperasian dan perawatan panel surya.",
+            "Pencatatan produksi, SOP, dan pembagian tugas.",
+            "Pengemasan, penentuan harga jual, dan pemasaran."
+          ]
         },
         {
           "type": "h2",
@@ -484,30 +518,54 @@
           ],
           "rows": [
             [
-              "Sistem Smart Aquaponic terpasang dan beroperasi",
-              "Akan ditetapkan",
+              "FCR budidaya lele",
+              "Turun dari sekitar 1,8 menjadi sekitar 1,2",
               "Kelompok Wanita Tani"
             ],
             [
-              "Kualitas air terpantau real-time melalui dashboard",
-              "Akan ditetapkan",
+              "Kolam bioflok dengan auto-feeder",
+              "4 unit beroperasi",
               "Kelompok Wanita Tani"
             ],
             [
-              "Anggota mitra terlatih budidaya bioflok dan hidroponik",
-              "Akan ditetapkan",
+              "Hidroponik NFT, PLTS 550 Wp, dan website monitoring",
+              "Masing-masing 1 sistem beroperasi",
               "Kelompok Wanita Tani"
             ],
             [
-              "Produk olahan baru hasil diversifikasi",
-              "Akan ditetapkan",
-              "Kelompok Wanita Tani"
+              "Anggota mampu mempraktikkan teknologi",
+              "Minimal 80 persen anggota",
+              "KWT dan Karang Taruna"
             ],
             [
-              "Kader teknologi desa terlatih IoT dan PLTS",
-              "Akan ditetapkan",
+              "Produk bernilai tambah",
+              "Minimal 2 jenis per mitra",
+              "KWT dan Karang Taruna"
+            ],
+            [
+              "Produksi maggot segar",
+              "120 sampai 140 kg per bulan",
+              "Karang Taruna"
+            ],
+            [
+              "Pengelola, pencatatan, dan SOP",
+              "1 Pokja, 1 sistem pencatatan, 1 SOP",
               "Karang Taruna"
             ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Capaian per 20 November 2026"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Sosialisasi terlaksana pada 31 Oktober 2026 dengan lebih dari 30 peserta.",
+            "Kolam bioflok sudah dipasang dan masuk tahap finishing; instalasi air dan sumur bor masih dikerjakan.",
+            "Kandang maggot bertingkat 2 m x 2 m x 2 m dengan 10 box budidaya sudah berdiri sekitar 50 persen.",
+            "Struktur pengelola maggot disepakati 20 anggota Karang Taruna, 2 kader teknisi terlatih, dan 10 rumah tangga siap menyetor sampah organik.",
+            "Hidroponik, PLTS, auto-feeder, dan website monitoring dipasang setelah kolam selesai."
           ]
         },
         {
@@ -516,7 +574,7 @@
         },
         {
           "type": "p",
-          "text": "Kepakaran Teknik Elektro berperan dalam pengembangan komponen sistem monitoring hidroponik terintegrasi, dan melibatkan anggota KWT dalam pemasangan serta pengoperasian alat monitoring. Kolaborasi ini memberi kesempatan mitra menguasai keterampilan teknis baru, meningkatkan nilai produk, dan memperluas sumber pendapatan."
+          "text": "Program dijalankan tiga dosen lintas rumpun ilmu. Teknik Kimia menangani bioproses dan kimia air bioflok, probiotik, pemanfaatan air kolam untuk hidroponik, dan bioproses maggot. Teknik Elektro menangani auto-feeder, otomasi, PLTS, serta pompa dan sirkulasi air. Perencanaan Wilayah dan Kota menangani kelembagaan Karang Taruna, tata ruang kandang, alur pengumpulan sampah organik, dan rantai nilai produk KWT. Mahasiswa dari Teknik Elektro, Telekomunikasi dan Informatika, Lingkungan, Industri, dan Pertambangan ikut di tiap aspek."
         },
         {
           "type": "h2",
@@ -525,9 +583,9 @@
         {
           "type": "ul",
           "items": [
-            "SDGs 2: peningkatan produksi pangan.",
-            "SDGs 7: pemanfaatan energi surya.",
-            "SDGs 12: sirkulasi air dan pemanfaatan nutrien dalam konsep ekonomi sirkular."
+            "SDG 2: produktivitas pangan dan efisiensi pakan lele.",
+            "SDG 8: usaha kelompok berbasis teknologi.",
+            "SDG 12: zero waste, sampah organik menjadi maggot, maggot menjadi pakan lele, air kolam menjadi nutrisi tanaman."
           ]
         }
       ]
@@ -622,7 +680,7 @@
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+          "text": "Tim terdiri atas tiga dosen pelaksana dari Teknik Kimia, Teknik Elektro, serta Perencanaan Wilayah dan Kota, bersama 21 mahasiswa ITERA. Mahasiswa menginap di desa selama pelaksanaan untuk memenuhi minimal 160 jam kerja efektif mahasiswa (JKEM)."
         }
       ],
       "image": {
@@ -631,85 +689,244 @@
       },
       "people": [
         {
-          "name": "Lorem Ipsum Dolor",
+          "name": "Dr. Eng. Feerzet Achmad",
           "title": "S.T., M.T.",
           "role": "Ketua Pelaksana",
           "lead": true,
-          "unit": "Teknik Elektro",
+          "unit": "Teknik Kimia",
           "group": "Dosen",
           "photo": {
-            "alt": "Foto formal Lorem Ipsum Dolor"
+            "alt": "Foto formal Dr. Eng. Feerzet Achmad"
           }
         },
         {
-          "name": "Consectetur Adipiscing",
-          "title": "S.Si., M.Si.",
+          "name": "Dean Corio",
+          "title": "S.T., M.T.",
           "role": "Anggota Pelaksana",
-          "unit": "Biologi",
+          "unit": "Teknik Elektro",
           "group": "Dosen",
           "photo": {
-            "alt": "Foto formal Consectetur Adipiscing"
+            "alt": "Foto formal Dean Corio"
           }
         },
         {
-          "name": "Sed Do Eiusmod",
-          "title": "S.P., M.P.",
+          "name": "Ir. M. Bobby Rahman",
+          "title": "S.T., M.Si.(Han), Ph.D.",
           "role": "Anggota Pelaksana",
-          "unit": "Akuakultur",
+          "unit": "Perencanaan Wilayah dan Kota",
           "group": "Dosen",
           "photo": {
-            "alt": "Foto formal Sed Do Eiusmod"
+            "alt": "Foto formal Ir. M. Bobby Rahman"
           }
         },
         {
-          "name": "Tempor Incididunt",
+          "name": "Faries Fadlika Islami",
           "title": "",
-          "role": "Koordinator Mahasiswa",
-          "lead": true,
-          "unit": "Teknik Elektro",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
           "group": "Mahasiswa",
           "photo": {
-            "alt": "Foto formal Tempor Incididunt"
+            "alt": "Foto formal Faries Fadlika Islami"
           }
         },
         {
-          "name": "Labore Et Dolore",
+          "name": "Algian Dika Reza",
           "title": "",
-          "role": "Divisi IoT",
-          "unit": "Teknik Elektro",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
           "group": "Mahasiswa",
           "photo": {
-            "alt": "Foto formal Labore Et Dolore"
+            "alt": "Foto formal Algian Dika Reza"
           }
         },
         {
-          "name": "Magna Aliqua Ut",
+          "name": "Irenne Marbun",
           "title": "",
-          "role": "Divisi Web Development",
-          "unit": "Teknik Informatika",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
           "group": "Mahasiswa",
           "photo": {
-            "alt": "Foto formal Magna Aliqua Ut"
+            "alt": "Foto formal Irenne Marbun"
           }
         },
         {
-          "name": "Enim Ad Minim",
+          "name": "Nova Mei Rahayu",
           "title": "",
-          "role": "Divisi Budidaya",
-          "unit": "Akuakultur",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
           "group": "Mahasiswa",
           "photo": {
-            "alt": "Foto formal Enim Ad Minim"
+            "alt": "Foto formal Nova Mei Rahayu"
           }
         },
         {
-          "name": "Veniam Quis Nostrud",
+          "name": "Dina Olivia",
           "title": "",
-          "role": "Divisi Dokumentasi",
-          "unit": "Desain Komunikasi Visual",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
           "group": "Mahasiswa",
           "photo": {
-            "alt": "Foto formal Veniam Quis Nostrud"
+            "alt": "Foto formal Dina Olivia"
+          }
+        },
+        {
+          "name": "Deola Stefani",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Deola Stefani"
+          }
+        },
+        {
+          "name": "Ria Aliska Mawardani",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Ria Aliska Mawardani"
+          }
+        },
+        {
+          "name": "Danisha Dwi Kartika",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Danisha Dwi Kartika"
+          }
+        },
+        {
+          "name": "Justianaa Insyirah",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Justianaa Insyirah"
+          }
+        },
+        {
+          "name": "John Heartman Simangunsong",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Infrastruktur dan Kewilayahan",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal John Heartman Simangunsong"
+          }
+        },
+        {
+          "name": "Kio Almuzaka",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Kio Almuzaka"
+          }
+        },
+        {
+          "name": "Timotius Jeruly Barus",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Timotius Jeruly Barus"
+          }
+        },
+        {
+          "name": "Dhanra Akhdan Ziyad Fakhroully",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Dhanra Akhdan Ziyad Fakhroully"
+          }
+        },
+        {
+          "name": "M Faiz Al Farid",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal M Faiz Al Farid"
+          }
+        },
+        {
+          "name": "Eksa Gendis Ramadhan",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Eksa Gendis Ramadhan"
+          }
+        },
+        {
+          "name": "Muhammad Agung",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Muhammad Agung"
+          }
+        },
+        {
+          "name": "Aan Setiawan",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Aan Setiawan"
+          }
+        },
+        {
+          "name": "Nur Aini",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Nur Aini"
+          }
+        },
+        {
+          "name": "Al Bariq Auliya Priyadi",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Al Bariq Auliya Priyadi"
+          }
+        },
+        {
+          "name": "Naysilla Fakhirah Ananta Nachrum",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Naysilla Fakhirah Ananta Nachrum"
+          }
+        },
+        {
+          "name": "Rafi Iskandar",
+          "title": "",
+          "role": "Mahasiswa pelaksana",
+          "unit": "Fakultas Teknologi Industri",
+          "group": "Mahasiswa",
+          "photo": {
+            "alt": "Foto formal Rafi Iskandar"
           }
         }
       ]
@@ -718,7 +935,7 @@
       "slug": "mitra",
       "title": "Mitra desa",
       "style": "color",
-      "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      "summary": "Tiga mitra terlibat sejak perencanaan sampai keberlanjutan program.",
       "image": {
         "alt": "",
         "tone": "green"
@@ -726,14 +943,14 @@
       "body": [
         {
           "type": "p",
-          "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+          "text": "Kedua mitra sasaran dirancang saling terhubung dalam satu sistem produksi sirkular. Karang Taruna memasok maggot sebagai pakan lele untuk KWT, sehingga Karang Taruna punya pasar yang terjamin dan biaya pakan KWT turun. Pemerintah desa menjaga koordinasi keduanya."
         }
       ],
       "partners": [
         {
           "name": "Kelompok Wanita Tani",
           "kind": "Mitra produktif",
-          "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+          "summary": "Mitra produktif beranggotakan 25 orang. Mengelola kolam bioflok, auto-feeder, hidroponik, dan panel surya, lalu mengolah dan memasarkan hasilnya.",
           "image": {
             "src": "img/foto/ibu-ibu-warga.webp",
             "alt": "Ibu-ibu warga Desa Tulung Singkip mengikuti sosialisasi program",
@@ -744,7 +961,7 @@
         {
           "name": "Karang Taruna Desa Tulung Singkip",
           "kind": "Mitra nonproduktif",
-          "summary": "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
+          "summary": "Mitra nonproduktif. Mengelola biopond maggot BSF dari sampah organik warga lewat Pokja, jadwal piket, dan SOP, lalu memasok maggot ke KWT.",
           "image": {
             "alt": "Foto Karang Taruna",
             "tone": "sand"
@@ -753,7 +970,7 @@
         {
           "name": "Pemerintah Desa Tulung Singkip",
           "kind": "Fasilitator",
-          "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+          "summary": "Memberi izin pelaksanaan dan lokasi kandang, memfasilitasi lahan dan sarana, menjembatani KWT dan Karang Taruna, serta menyelaraskan program dengan KDKMP Kabupaten Lampung Utara.",
           "image": {
             "src": "img/foto/foto-bersama-kantor-desa.webp",
             "alt": "Foto bersama di depan Kantor Desa Tulung Singkip",

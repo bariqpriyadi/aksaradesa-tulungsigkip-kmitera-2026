@@ -6,6 +6,19 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.13.1] - 2026-12-11
+### Diubah
+- Isi website mengikuti proposal Aksara Mahasiswa 2026 dan Laporan Kemajuan per 20 November 2026. Latar belakang, Lokasi, Masyarakat desa, Program 2026, Personalia, Mitra desa, kartu program, teks minigame, produk, dan panduan kini memakai data program: KWT 25 anggota dengan FCR sekitar 1,8 menuju 1,2; empat kolam bioflok berdiameter 3 m; auto-feeder bertenaga surya (paten sederhana IDS000007345); hidroponik NFT; PLTS 550 Wp; biopond maggot BSF Karang Taruna dengan target 120 sampai 140 kg per bulan.
+- SDGs program menjadi SDG 2, 8, dan 12 sesuai proposal, ditambah keterkaitan dengan Asta Cita.
+- Karang Taruna digambarkan sebagai pengelola budidaya maggot, sesuai proposal, bukan lagi kader IoT.
+- Program 2026 punya bagian baru: Biopond maggot BSF dan Capaian per 20 November 2026. Tabel indikator memakai target terukur.
+- Personalia berisi tiga dosen pelaksana dan 21 mahasiswa (nama dan fakultas saja, tanpa NIM atau kontak).
+- Empat berita contoh diganti kegiatan nyata: sosialisasi 31 Oktober 2026, FGD bersama mitra 5 November 2026, progres kolam bioflok, dan progres kandang maggot.
+- Panduan: ringkasan tiap dokumen, jawaban FAQ, dan dokumen baru Panduan budidaya maggot BSF.
+
+### Diperbaiki
+- Inisial pada foto pengganti tidak lagi memakai gelar depan: "Dr. Eng. Feerzet Achmad" menjadi FA, bukan DE.
+
 ## [0.13.0] - 2026-12-11
 ### Ditambahkan
 - Etalase Belanja punya kotak cari (nama, asal, kategori, dan keterangan produk) dan chip Urutkan (unggulan, harga terendah, harga tertinggi, nama A sampai Z) di samping chip kategori, plus jumlah produk yang tampil dan pesan bila tidak ada yang cocok. Pilihan tersimpan di alamat halaman, jadi etalase yang sudah disaring bisa dibagikan. Produk tanpa harga ditaruh paling akhir saat diurutkan menurut harga.

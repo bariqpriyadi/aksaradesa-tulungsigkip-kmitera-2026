@@ -32,7 +32,7 @@
         "name": "Lele segar",
         "category": "ikan-segar",
         "source": "Kolam lele bioflok",
-        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+        "summary": "Lele dari kolam bioflok KWT. Pakan terjadwal dan flok dari probiotik membuat budidaya lebih efisien, dengan air yang jarang diganti.",
         "url": "#",
         "image": {
           "alt": "Foto lele segar",
@@ -54,7 +54,7 @@
         "name": "Abon lele",
         "category": "olahan-lele",
         "source": "Olahan lele",
-        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+        "summary": "Produk turunan lele yang dikembangkan KWT lewat pelatihan pengolahan pascapanen, untuk menambah nilai jual hasil panen.",
         "price": "Rp 35.000",
         "url": "#",
         "image": {
@@ -77,7 +77,7 @@
         "name": "Nugget lele",
         "category": "olahan-lele",
         "source": "Olahan lele",
-        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+        "summary": "Olahan lele dari pelatihan diversifikasi produk KWT, dikemas dan diberi harga jual bersama kelompok.",
         "price": "Rp 28.000",
         "url": "#",
         "image": {
@@ -100,7 +100,7 @@
         "name": "Sayur hidroponik",
         "category": "sayur",
         "source": "Kelompok Wanita Tani",
-        "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore.",
+        "summary": "Sayuran NFT yang tumbuh dengan air buangan kolam lele sebagai sumber nutrisi, tanpa tanah.",
         "price": "Rp 10.000",
         "url": "#",
         "image": {

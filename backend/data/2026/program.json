@@ -9,11 +9,11 @@
     {
       "slug": "kolam-lele-bioflok",
       "title": "Kolam lele bioflok",
-      "summary": "Kolam lele dengan aerasi dan sirkulasi, dipantau sensor kualitas air dan diberi pakan dari sistem fermentasi bioflok otomatis.",
+      "summary": "Empat kolam terpal bundar berdiameter 3 m dengan aerator dan probiotik bioflok, diberi pakan oleh auto-feeder bertenaga surya.",
       "points": [
-        "Pemantauan kualitas air dengan sensor dan ESP32.",
+        "Target FCR turun dari sekitar 1,8 menjadi sekitar 1,2.",
         "Otomasi pakan: tabung pengadukan, dua tabung fermentasi, dan box control.",
-        "Pakan disalurkan ke kolam melalui pipa pakan."
+        "Kualitas air dipantau dengan sensor dan ESP32."
       ],
       "image": {
         "src": "img/program/alat-pakan.webp",
@@ -27,11 +27,11 @@
     {
       "slug": "hidroponik",
       "title": "Hidroponik terintegrasi",
-      "summary": "Pipa hidroponik bertingkat yang memanfaatkan air dan nutrien sisa budidaya lele untuk tanaman.",
+      "summary": "Hidroponik NFT bertingkat yang memakai air buangan kolam lele sebagai sumber nutrisi tanaman.",
       "points": [
-        "Sirkulasi air dari kolam ke tanaman.",
-        "Pemantauan sirkulasi nutrisi.",
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat."
+        "Air kolam yang kaya nutrien dialirkan ke pipa tanam.",
+        "Pompa sirkulasi memakai listrik panel surya.",
+        "Sayuran untuk konsumsi rumah tangga dan dijual kelompok."
       ],
       "image": {
         "src": "img/program/rancang-kiri.webp",
@@ -45,10 +45,11 @@
     {
       "slug": "ternak-maggot",
       "title": "Ternak maggot",
-      "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+      "summary": "Biopond maggot BSF bertingkat yang dikelola Karang Taruna untuk mengolah sampah organik rumah tangga menjadi pakan lele.",
       "points": [
-        "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.",
-        "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
+        "Kapasitas olah 15 sampai 20 kg sampah organik per hari.",
+        "Target 120 sampai 140 kg maggot segar per bulan, dipanen pada hari ke-14 sampai ke-18.",
+        "Sisa media (kasgot) menjadi kompos."
       ],
       "image": {
         "alt": "Foto ternak maggot",
@@ -58,7 +59,7 @@
     {
       "slug": "iot-panel-surya",
       "title": "IoT dan panel surya",
-      "summary": "Dashboard digital untuk memantau dan mengendalikan alat, dengan listrik dari panel surya untuk sensor, pompa, dan aerator.",
+      "summary": "Website monitoring ramah ponsel untuk memantau dan mengatur alat, dengan panel surya 550 Wp untuk aerator, auto-feeder, dan pompa.",
       "points": [
         "Aplikasi IoT Bina Desa untuk bioflok, kualitas air, hidroponik, dan panel surya.",
         "Kontrol alat diamankan dengan PIN."
@@ -94,6 +95,6 @@
   },
   "game": {
     "title": "Jelajah Desa Tulung Singkip",
-    "text": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."
+    "text": "Jelajahi area program dari kolam bioflok sampai kandang maggot, ngobrol dengan warga, lalu main Tangkap Lele dan Pilah Sampah untuk belajar alur zero waste."
   }
 }

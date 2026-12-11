@@ -147,3 +147,15 @@ func TestShopToolsAndLinkBlock(t *testing.T) {
 		t.Error("Aksara Peduli page lacks the BIMA link")
 	}
 }
+
+func TestInitialsSkipHonorifics(t *testing.T) {
+	body := get(newApp(t, ""), "/2026/tentang/personalia/").Body.String()
+	for _, want := range []string{"<span>FA</span>", "<span>BR</span>", "<span>DC</span>"} {
+		if !strings.Contains(body, want) {
+			t.Errorf("personalia tidak memuat inisial %s", want)
+		}
+	}
+	if strings.Contains(body, "<span>DE</span>") {
+		t.Error("gelar Dr. Eng. masih ikut dihitung sebagai inisial")
+	}
+}
