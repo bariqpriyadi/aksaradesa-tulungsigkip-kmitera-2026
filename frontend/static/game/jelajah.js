@@ -1037,11 +1037,11 @@ function buildWorld(){
     /* Obrolan antarwarga soal program: dua warga yang berdekatan bergantian bicara kalau pemain ada di dekat mereka */
     for(const c of crowd){if(c.bub){c.bub.t-=dt;if(c.bub.t<=0||!calling)c.bub=null}if(c.hold>0)c.hold-=dt}
     const free=a=>a!==nearT&&a!==talking&&!a.bub;
-    if(chatQ){chatQ.t-=dt;if(chatQ.t<=0){const b=chatQ.b;if(calling&&free(b))b.bub={txt:chatQ.txt,t:3,to:chatQ.a};chatQ=null}}
+    if(chatQ){chatQ.t-=dt;if(chatQ.t<=0){const b=chatQ.b;if(calling&&free(b))b.bub={txt:chatQ.txt,t:3.4,to:chatQ.a};chatQ=null}}
     if(calling&&!chatQ&&(chatCd-=dt)<=0){
       const ok=CHATS.filter(c=>{const a=ACT[c.a],b=ACT[c.b];return a&&b&&free(a)&&free(b)&&Math.hypot(a.x-b.x,a.z-b.z)<c.r&&Math.hypot(a.x-me.position.x,a.z-me.position.z)<14});
       if(ok.length){const c=pick(ok),a=ACT[c.a],b=ACT[c.b];c.i=c.i==null?Math.floor(rnd()*c.l.length):(c.i+1)%c.l.length;const [la,lb]=c.l[c.i];
-        a.bub={txt:la,t:2.8,to:b};a.hold=b.hold=6;a.with=b;b.with=a;chatQ={b,a,txt:lb,t:2.2};chatCd=6+rnd()*5}
+        a.bub={txt:la,t:4.4,to:b};a.hold=b.hold=7;a.with=b;b.with=a;chatQ={b,a,txt:lb,t:2.2};chatCd=6+rnd()*5}
       else chatCd=1.2}
     if(rphase!=='jeda')drive(dt);
     if(meQ){meQ.t-=dt;if(meQ.t<=0){if(calling)meBub={txt:meQ.txt,t:1.8};meQ=null}}

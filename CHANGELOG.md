@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.17.1] - 2026-12-11
+### Diperbaiki
+- Di dalam game: balon teks warga yang memulai obrolan kini bertahan sampai lawan bicaranya menjawab, jadi kedua kalimat terbaca bersamaan.
+
 ## [0.17.0] - 2026-12-11
 ### Ditambahkan
 - Di dalam game: Oyen, kucing kampung oranye yang berkeliling di jalan setapak dekat titik awal. Kalau didekati ia menoleh; tekan F atau Aksi untuk mengelus, lalu Oyen mendengkur, memejamkan mata, dan muncul hati. Jumlah elusan disimpan bersama progres, dan Oyen tampil sebagai titik oranye di peta mini.
