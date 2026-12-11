@@ -135,7 +135,7 @@ func navChildren(key, path string, y *content.Year) []NavLink {
 			out = append(out, NavLink{y.Program.Shop.Title, path + "#belanja"})
 		}
 		if y.Program.Game.Title != "" {
-			out = append(out, NavLink{y.Program.Game.Title, path + "#jelajah-desa"})
+			out = append(out, NavLink{y.Program.Game.Title, path + "jelajah-desa/"})
 		}
 	case "dokumentasi":
 		for _, g := range y.Docs.Groups() {
@@ -206,6 +206,7 @@ func (a *App) Handler() http.Handler {
 	pages.HandleFunc("GET /{year}/tentang/{$}", a.year(a.about))
 	pages.HandleFunc("GET /{year}/tentang/{slug}/{$}", a.year(a.aboutDetail))
 	pages.HandleFunc("GET /{year}/program/{$}", a.year(a.program))
+	pages.HandleFunc("GET /{year}/program/jelajah-desa/{$}", a.year(a.game))
 	pages.HandleFunc("GET /{year}/belanja/{$}", a.year(a.shop))
 	pages.HandleFunc("GET /{year}/belanja/{slug}/{$}", a.year(a.product))
 	pages.HandleFunc("GET /{year}/panduan/{$}", a.year(a.guide))
@@ -354,6 +355,17 @@ func (a *App) program(w http.ResponseWriter, r *http.Request, y *content.Year) (
 	p.Overlay = true
 	p.addCrumbs(a.opt.SiteURL, Crumb{"Program", p.Path})
 	return "program", p, nil
+}
+
+// game is the village walk game: the 3D game screen only, without the design notes.
+func (a *App) game(w http.ResponseWriter, r *http.Request, y *content.Year) (string, *Page, error) {
+	g := y.Program.Game
+	if g.Title == "" {
+		return "", nil, nil
+	}
+	p := a.page(y, fmt.Sprintf("/%d/program/jelajah-desa/", y.Year), "program", g.Title, g.Text)
+	p.addCrumbs(a.opt.SiteURL, Crumb{"Program", fmt.Sprintf("/%d/program/", y.Year)}, Crumb{g.Title, p.Path})
+	return "game", p, nil
 }
 
 func (a *App) shop(w http.ResponseWriter, r *http.Request, y *content.Year) (string, *Page, error) {
@@ -547,6 +559,9 @@ func (a *App) Paths() []string {
 			out = append(out, base+"tentang/"+s.Slug+"/")
 		}
 		out = append(out, base+"program/")
+		if y.Program.Game.Title != "" {
+			out = append(out, base+"program/jelajah-desa/")
+		}
 		if y.Shop.Title != "" {
 			out = append(out, base+"belanja/")
 			for _, pr := range y.Home.Products.Items {

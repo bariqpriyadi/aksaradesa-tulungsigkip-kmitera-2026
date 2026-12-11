@@ -6,6 +6,19 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.16.0] - 2026-12-11
+### Ditambahkan
+- Halaman game Jelajah Desa Tulung Singkip di `/2026/program/jelajah-desa/`. Isinya hanya layar game 3D (judul, ringkasan tombol, layar, dan tiga ikon pengaturan); penjelasan rancangan game tidak ikut di halaman ini.
+- Kode game, mesin 3D three.js r128 (lisensi MIT), serta font Press Start 2P dan Pixelify Sans (lisensi OFL) disimpan di `frontend/static/game/`, jadi halaman game tidak memuat apa pun dari luar situs.
+- Di dalam game: grup mahasiswa KKN ITERA berompi KKN coklat dan berjas almamater berkerumun di tepi jalan desa di bawah spanduk Aksara Peduli, seperti sosialisasi; Tim KKN bisa diajak ngobrol (pos 11 di peta), dan selokan punya penyeberangan baru di depan mereka.
+- Di dalam game: ikon piksel untuk musik, efek suara, dan efek piksel, serta tombol Keluar di menu jeda yang menutup layar penuh dan suara lalu memberi tautan kembali ke beranda.
+- Cuplikan game di section Jelajah Desa halaman Program.
+- Tes halaman game: layar dan skrip ada, tautan mengikuti base path, dan tidak ada catatan rancangan atau sumber luar.
+
+### Diubah
+- Section Jelajah Desa di halaman Program kini punya tombol Main sekarang menggantikan label Segera hadir, dan menu Program mengarah ke halaman game.
+- Template dasar punya blok `head` untuk CSS dan skrip khusus satu halaman.
+
 ## [0.15.1] - 2026-12-11
 ### Diperbaiki
 - Kartu personalia dalam satu baris kini sejajar: peran (Ketua atau Anggota Pelaksana), jabatan, dan program studi mulai di ketinggian yang sama walaupun nama salah satu dosen atau mahasiswa terlipat menjadi dua baris. Daftar personalia memakai grid dengan subgrid; ketua tetap di tengah barisan tiga dosen, dan di layar kecil tetap punya baris sendiri.

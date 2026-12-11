@@ -24,6 +24,7 @@
 <noscript><style>.site-header.is-overlay{position:absolute}</style></noscript>
 {{range .LD}}<script type="application/ld+json">{{.}}</script>
 {{end}}<script src="{{asset "js/main.js"}}" defer></script>
+{{block "head" .}}{{end}}
 </head>
 <body{{if .Overlay}} class="has-overlay"{{end}}>
 <a class="skip-link" href="#isi">Langsung ke isi</a>

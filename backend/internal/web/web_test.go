@@ -162,3 +162,31 @@ func TestInitialsSkipHonorifics(t *testing.T) {
 		}
 	}
 }
+
+// The game page carries only the game: the 3D screen, its own scripts and links that stay on the
+// site (base path included), and none of the design notes from the minigame prototype.
+func TestGamePage(t *testing.T) {
+	h := newApp(t, "/repo")
+	rec := get(h, "/repo/2026/program/jelajah-desa/")
+	if rec.Code != http.StatusOK {
+		t.Fatalf("HTTP %d", rec.Code)
+	}
+	body := rec.Body.String()
+	for _, want := range []string{
+		`id="screen"`, `id="ov"`, `/repo/static/game/three.min.js`, `/repo/static/game/jelajah.js`,
+		`/repo/static/game/jelajah.css`, `data-site="/repo/2026/"`, `data-shop="/repo/2026/belanja/"`,
+	} {
+		if !strings.Contains(body, want) {
+			t.Errorf("missing %q", want)
+		}
+	}
+	for _, notWant := range []string{"Perlu dicek", "Tujuh alat", "fonts.googleapis.com", "cdnjs.cloudflare.com"} {
+		if strings.Contains(body, notWant) {
+			t.Errorf("game page should not contain %q", notWant)
+		}
+	}
+	prog := get(h, "/repo/2026/program/").Body.String()
+	if !strings.Contains(prog, `href="/repo/2026/program/jelajah-desa/"`) || strings.Contains(prog, "Segera hadir") {
+		t.Error("program page should link to the game instead of saying it is coming soon")
+	}
+}

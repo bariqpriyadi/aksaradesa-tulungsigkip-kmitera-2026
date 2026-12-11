@@ -36,6 +36,7 @@ frontend/
   templates/            base.html, partials/, pages/ (html/template)
   icons/                ikon SVG garis, disisipkan langsung ke HTML
   static/               css/, js/, fonts/ (Poppins), img/, video/
+  static/game/          game Jelajah Desa: jelajah.js, jelajah.css, three.min.js (r128, MIT), font piksel (OFL)
 tools/watermark/        watermark foto dokumentasi (Python + Pillow) dan pengaturannya
 VERSION                 versi situs
 ```
@@ -48,6 +49,7 @@ VERSION                 versi situs
 | Tentang | `/2026/tentang/` |
 | Rincian tentang | `/2026/tentang/{latar-belakang, itera, aksara-peduli, lokasi, masyarakat, program-2026, km-itera, lppm-itera, personalia, mitra}/` |
 | Program | `/2026/program/` |
+| Game Jelajah Desa | `/2026/program/jelajah-desa/` |
 | Belanja | `/2026/belanja/`, produk `/2026/belanja/{slug}/` |
 | Panduan & FAQ | `/2026/panduan/` |
 | Berita | `/2026/berita/`, artikel `/2026/berita/{slug}/` |
@@ -68,6 +70,7 @@ Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
 - **Halaman Belanja** (`belanja.json`): judul, `lead`, foto `hero`, `categories` untuk tombol saring (etalase juga punya kotak cari dan pilihan urutan: unggulan, harga, nama; pilihan tersimpan di alamat, misalnya `?cari=abon&kategori=olahan-lele&urut=harga-naik`), langkah `order.steps`, dan section `origin`. Tombol Pesan memakai `order.whatsapp` (nomor 628..., pesan awal dari `order.message`, `{produk}` diganti nama produk); kalau kosong, `order.instagram` (nama akun, membuka DM); kalau kosong juga, `url` produk. Tanpa ketiganya tombol Pesan tidak tampil. Kalau `shop.url` di `program.json` berisi tautan luar, tombol di halaman Program mengarah ke sana; selain itu ke halaman Belanja.
 - **Latar belakang di beranda** (`beranda.json`, bagian `background`): `short` adalah versi singkat yang menggantikan `text` di layar kecil.
 - **Personalia** (`tentang.json`, bagian `personalia`): `group` menentukan kelompok, misalnya `Dosen` atau `Mahasiswa`. Tiap kelompok tampil sebagai section sendiri, berurutan sesuai kemunculan pertamanya di daftar. Beri `"lead": true` pada ketua atau koordinator: ia tampil di tengah barisan tiga orang, atau di baris sendiri di atas anggota lain.
+- **Game Jelajah Desa** (`program.json`, bagian `game`): `title` dan `text` tampil di section Program beserta cuplikan game dan tombol Main sekarang; halaman `/2026/program/jelajah-desa/` hanya berisi layar game. Kode game ada di `frontend/static/game/jelajah.js`, sama dengan artifact minigame; elemen `.stage` membawa `data-site` dan `data-shop` supaya tautan Keluar dan Belanja tetap di situs. Mesin 3D dan font piksel disimpan di repo, jadi halaman ini tidak memuat apa pun dari luar.
 - **Dropdown navigasi** dibuat otomatis: Tentang dari `sections`, Program dari `programs` (plus Belanja dan Jelajah Desa), Dokumentasi dari kategori yang punya item.
 - **Media sosial** (`site.json`, `socials`): ikon yang tersedia `globe`, `instagram`, `tiktok`, `youtube`, `mail`. Untuk email, isi `url` dengan `mailto:alamat@contoh`. Tautan dengan `url` kosong atau `#` belum tampil, dan organisasi tanpa tautan aktif ikut disembunyikan.
 
