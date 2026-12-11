@@ -6,6 +6,16 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.22.0] - 2026-12-11
+### Ditambahkan
+- Di dalam game: sepuluh misi berantai. Bang Agung, Menteri Sosial Masyarakat KM-ITERA, berdiri di depan gubuk dekat titik awal dan memberi arahan: sowan ke Pak Kades di balai desa, lalu Pak Kades meminta tolong membantu Lek Dodo yang memancing di tepi kolam bioflok. Setelah panen lele bersama Lek Dodo, misi mengikuti putaran zero waste sampai penjualan: pilah sampah bersama Mbak Rina, cek air kolam bersama Mang Udin, ikuti airnya ke rak hidroponik Pak Haris, tanya Pak Joko soal listrik surya, mampir ke dapur KWT Bu Siti, jual lele di lapak desa atau Kopdes, lalu lapor ke Bang Agung. Warga yang dituju punya obrolan khusus yang menyambung ke tujuan berikutnya.
+- Di dalam game: catatan misi di pojok kiri atas (nomor misi, tujuan, dan jarak), pemberitahuan Misi selesai dan Misi baru di tengah atas dengan jingle pendek, tanda seru di atas kepala orang yang dituju, lencana tanda seru di minimap, serta lingkaran tujuan dan keterangan misi di peta besar. Progres misi tersimpan di browser, dan menu jeda memuat Ulang misi setelah semua selesai.
+- Di dalam game: tokoh baru Bang Agung dengan jas almamater dan papan catatan, serta Lek Dodo yang duduk di ember terbalik dengan joran, pelampung yang bergoyang di air kolam, dan ember berisi lele.
+
+### Diubah
+- Di dalam game: tombol aksi (F, atau Aksi di layar sentuh) tidak lagi di tengah atas layar. Kotak kecil berisi nama, tombol, dan aksinya (Ngobrol, Elus, Baca) kini muncul di atas kepala warga, kucing, atau papan mading yang didekati, seperti game pada umumnya, dan turun ke tengah bawah kalau titik itu di luar layar.
+- Di dalam game: warga di balai desa kini Pak Kades, kepala desa. Warga di kerumunan sosialisasi KKN diberi rupa lain supaya tidak kembar dengan Pak Kades.
+
 ## [0.21.0] - 2026-12-11
 ### Ditambahkan
 - Di dalam game: lapangan desa di seberang jalan (pos 12). Bimo, Lala, dan Tio main layangan: layangan wajik berekor pita melayang dan bergoyang di atas lapangan, benangnya melengkung dari tangan, dan mereka saling bersahutan. Bimo bisa diajak ngobrol soal layangan dari bambu sisa pagar dan koran bekas serta benang yang digulung lagi supaya tidak melilit burung; saat ngobrol, kamera menengadah ke layangan. Lapangan punya gawang bambu dan pagar bambu rendah di kaki bukit, jadi batasnya terlihat.
