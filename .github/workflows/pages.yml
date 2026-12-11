@@ -39,6 +39,9 @@ jobs:
         env:
           REPO: ${{ github.event.repository.name }}
           OWNER: ${{ github.repository_owner }}
+          # Nomor WhatsApp pesanan dari secret repo (Settings, Secrets and variables, Actions),
+          # supaya tidak tersimpan di repo publik. Kosong: tombol Pesan membuka WhatsApp tanpa nomor.
+          AKSARA_WA: ${{ secrets.AKSARA_WA }}
         run: go run ./cmd/export -out ../dist -base "/$REPO" -site-url "https://$OWNER.github.io/$REPO"
       - uses: actions/upload-pages-artifact@v3
         with:

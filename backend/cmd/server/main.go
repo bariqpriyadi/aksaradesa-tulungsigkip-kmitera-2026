@@ -8,6 +8,7 @@ import (
 	"flag"
 	"log"
 	"net/http"
+	"os"
 	"time"
 
 	"github.com/bariqpriyadi/aksaradesa-tulungsigkip-kmitera-2026/backend/internal/news"
@@ -27,6 +28,8 @@ func main() {
 	opt := web.Options{
 		FrontendDir: *frontend, DataDir: *data, BasePath: *base, SiteURL: *siteURL,
 		Version: web.ReadVersion(".."), Dev: *dev,
+		// Nomor WhatsApp pesanan tidak disimpan di repo publik: berikan lewat AKSARA_WA.
+		OrderWhatsApp: os.Getenv("AKSARA_WA"),
 	}
 	if !*noNews {
 		opt.News = news.NewClient()

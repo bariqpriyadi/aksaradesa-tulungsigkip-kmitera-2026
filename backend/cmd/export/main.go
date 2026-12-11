@@ -33,7 +33,7 @@ func main() {
 		*siteURL = "http://localhost:8080" + *base
 	}
 
-	opt := web.Options{FrontendDir: *frontend, DataDir: *data, BasePath: *base, SiteURL: *siteURL, Version: web.ReadVersion("..")}
+	opt := web.Options{FrontendDir: *frontend, DataDir: *data, BasePath: *base, SiteURL: *siteURL, Version: web.ReadVersion(".."), OrderWhatsApp: os.Getenv("AKSARA_WA")}
 	if !*noNews {
 		opt.News = news.NewClient()
 	}

@@ -156,10 +156,33 @@ func TestInitialsSkipHonorifics(t *testing.T) {
 	}
 	// Lecturers have photos now; their cards show the picture, not the initials.
 	body := get(newApp(t, ""), "/2026/tentang/personalia/").Body.String()
-	for _, want := range []string{"img/dosen/feerzet-achmad.webp", "img/dosen/dean-corio.webp", "img/dosen/bobby-rahman.webp", `class="person-pos">Lektor Kepala`} {
+	for _, want := range []string{"img/dosen/feerzet-achmad.webp", "img/dosen/dean-corio.webp", "img/dosen/bobby-rahman.webp"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("personalia tidak memuat %s", want)
 		}
+	}
+	// Jabatan fungsional dan struktural dosen tidak ditampilkan.
+	for _, gone := range []string{"Lektor", "Wakil Rektor"} {
+		if strings.Contains(body, gone) {
+			t.Errorf("personalia masih memuat %q", gone)
+		}
+	}
+}
+
+// Tombol Pesan membuka WhatsApp. Nomornya tidak ada di repo: tanpa nomor, wa.me membiarkan
+// pembeli memilih chat; nomor dari luar repo (AKSARA_WA) dipakai kalau diberikan.
+func TestOrderWhatsApp(t *testing.T) {
+	body := get(newApp(t, ""), "/2026/belanja/").Body.String()
+	if !strings.Contains(body, "https://wa.me/?text=") || strings.Contains(body, "ig.me/m/") {
+		t.Error("tombol Pesan belum mengarah ke wa.me tanpa nomor")
+	}
+	a, err := New(Options{FrontendDir: "../../../frontend", DataDir: "../../data", SiteURL: "https://example.test", Version: "test", OrderWhatsApp: "0800-000-000"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body = get(a.Handler(), "/2026/belanja/").Body.String()
+	if !strings.Contains(body, "https://wa.me/62800000000?text=") {
+		t.Error("nomor dari AKSARA_WA tidak dipakai")
 	}
 }
 
@@ -175,6 +198,7 @@ func TestGamePage(t *testing.T) {
 	for _, want := range []string{
 		`id="screen"`, `id="ov"`, `/repo/static/game/three.min.js`, `/repo/static/game/jelajah.js`,
 		`/repo/static/game/jelajah.css`, `data-site="/repo/2026/"`, `data-shop="/repo/2026/belanja/"`,
+		"Game ini karya ilustrasi",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("missing %q", want)

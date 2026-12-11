@@ -27,6 +27,9 @@ type Options struct {
 	Version     string
 	News        *news.Client // nil disables Google News
 	Dev         bool         // reload templates and data on every request
+	// OrderWhatsApp is the shop's WhatsApp order number, given from outside the public
+	// repository (the AKSARA_WA environment variable). It overrides belanja.json.
+	OrderWhatsApp string
 }
 
 type App struct {
@@ -47,6 +50,11 @@ func (a *App) reload() error {
 	st, err := content.Load(a.opt.DataDir)
 	if err != nil {
 		return err
+	}
+	if a.opt.OrderWhatsApp != "" {
+		for _, y := range st.Years {
+			y.Shop.Order.WhatsApp = a.opt.OrderWhatsApp
+		}
 	}
 	a.store = st
 	if err := a.loadIcons(); err != nil {

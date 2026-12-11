@@ -196,9 +196,13 @@ type Shop struct {
 	Order      struct {
 		Title string `json:"title"`
 		Steps []Step `json:"steps"`
-		// WhatsApp is the order number in international form (628...). When empty,
-		// Instagram (a username) is used, then the product's own URL.
+		// WhatsApp is the order number (628... or 08...). The repository is public, so the
+		// number is better left empty here and given at build time (web.Options.OrderWhatsApp,
+		// from the AKSARA_WA environment variable). When it is empty and Via is "whatsapp",
+		// the button still opens WhatsApp with the message and lets the buyer pick the chat.
+		// Without either, Instagram (a username) is used, then the product's own URL.
 		WhatsApp  string `json:"whatsapp,omitempty"`
+		Via       string `json:"via,omitempty"`
 		Instagram string `json:"instagram,omitempty"`
 		// Message prefills the WhatsApp chat; {produk} becomes the product name.
 		Message string `json:"message,omitempty"`
@@ -236,19 +240,35 @@ func (s Shop) CategoryName(slug string) string {
 // when none of these is set.
 func (s Shop) OrderLink(p Product) Link {
 	switch {
-	case s.Order.WhatsApp != "":
+	case s.Order.WhatsApp != "" || s.Order.Via == "whatsapp":
 		msg := s.Order.Message
 		if msg == "" {
 			msg = "Halo, saya ingin memesan {produk}."
 		}
 		msg = strings.ReplaceAll(msg, "{produk}", p.Name)
-		return Link{Label: "Pesan lewat WhatsApp", URL: "https://wa.me/" + s.Order.WhatsApp + "?text=" + url.QueryEscape(msg), Icon: "whatsapp"}
+		return Link{Label: "Pesan lewat WhatsApp", URL: "https://wa.me/" + WhatsAppNumber(s.Order.WhatsApp) + "?text=" + strings.ReplaceAll(url.QueryEscape(msg), "+", "%20"), Icon: "whatsapp"}
 	case s.Order.Instagram != "":
 		return Link{Label: "Pesan lewat Instagram", URL: "https://ig.me/m/" + s.Order.Instagram, Icon: "instagram"}
 	case p.URL != "" && p.URL != "#":
 		return Link{Label: "Beli di toko desa", URL: p.URL, Icon: "bag"}
 	}
 	return Link{}
+}
+
+// WhatsAppNumber keeps the digits of a phone number and turns a local 08... number into
+// the international 628... form that wa.me expects.
+func WhatsAppNumber(s string) string {
+	var b strings.Builder
+	for _, r := range s {
+		if r >= '0' && r <= '9' {
+			b.WriteRune(r)
+		}
+	}
+	n := b.String()
+	if strings.HasPrefix(n, "0") {
+		n = "62" + n[1:]
+	}
+	return n
 }
 
 // ContactLink is the general order button of the store page.

@@ -546,15 +546,25 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 /* Detail pages: each band of the body gets its own background, a photo can stand beside the text. */
 .detail-band .prose > :first-child { margin-top: 0; }
 .detail-split { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 6rem); }
+.detail-text { max-width: 44rem; }
+/* The band photo is part of the colour block, not a card inside it: on phones it runs the full
+   width of the screen down to the next band, on wide screens it fills its half of the band from
+   top to bottom and out to the edge of the screen. The crop keeps the left side, where the
+   watermark of the documentation photos is, and the caption is a dark strip under the photo. */
+.detail-band { overflow-x: clip; }
+.detail-photo { display: flex; flex-direction: column; margin: 0 calc(-1 * var(--gutter)) calc(-1 * var(--band)); }
+.detail-photo img { display: block; }
+.detail-photo img, .detail-photo .ph { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.detail-photo figcaption { padding: .75rem var(--gutter); background: var(--ink); color: var(--white); font-size: .875rem; }
 @media (min-width: 60em) {
-  .detail-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; }
+  .detail-split { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: stretch; }
   .detail-split.is-flip { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
   .detail-split.is-flip .detail-photo { order: -1; }
-  .detail-photo { position: sticky; top: 6.5rem; }
+  .detail-photo { --edge: calc(-1 * max(var(--gutter), (100vw - var(--max)) / 2)); min-height: 30rem; margin: calc(-1 * var(--band)) var(--edge) calc(-1 * var(--band)) 0; }
+  .detail-split.is-flip .detail-photo { margin-inline: var(--edge) 0; }
+  .detail-photo img, .detail-photo .ph { flex: 1 1 0; min-height: 0; aspect-ratio: auto; object-position: left center; }
+  .detail-photo figcaption { padding-inline: 1.25rem; }
 }
-.detail-text { max-width: 44rem; }
-.detail-photo img { width: 100%; max-height: 40rem; object-fit: cover; }
-.detail-photo figcaption { margin-top: .75rem; font-size: .875rem; }
 .band-paper .prose th, .band-paper .prose td { border-bottom-color: #cbc9bf; }
 .band-green .prose li::marker { color: var(--leaf); }
 .band-green .prose blockquote { border-left-color: var(--leaf); }

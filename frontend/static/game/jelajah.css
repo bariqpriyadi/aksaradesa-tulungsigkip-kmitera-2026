@@ -13,6 +13,8 @@
 .jts h1{margin:0;font-weight:700;font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem);line-height:1.1}
 .jts .keys-line{margin:0;font-size:.9375rem}
 .jts .credit{margin:0;align-self:center;font-size:.8125rem;max-width:70ch}
+.jts .credit p{margin:0}
+.jts .credit p+p{margin-top:.5rem}
 .jts kbd{font:600 .8125rem/1 Poppins,sans-serif;padding:3px 6px;border:1px solid var(--pucuk);border-radius:4px}
 .jts{padding-inline:max(5vw,16px)}
 .jts .jts-head{max-width:1100px;margin-inline:auto}

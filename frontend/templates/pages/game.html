@@ -9,7 +9,7 @@
 <section class="band band-green jts" aria-labelledby="judul-game">
   <div class="jts-head">
     <h1 id="judul-game">{{.Title}}</h1>
-    <p class="keys-line">Jalan <kbd>WASD</kbd>, lompat <kbd>spasi</kbd>, ngobrol <kbd>F</kbd>, peta <kbd>M</kbd>, jeda <kbd>P</kbd></p>
+    <p class="keys-line">Jalan <kbd>WASD</kbd>, lompat <kbd>spasi</kbd>, ngobrol dan elus kucing <kbd>F</kbd>, peta <kbd>M</kbd>, jeda <kbd>P</kbd></p>
   </div>
   <div class="stage" data-site="{{url (printf "/%d/" .Year)}}" data-shop="{{url (printf "/%d/belanja/" .Year)}}">
     <div class="screen" id="screen" tabindex="0" aria-label="Layar game Jelajah Tulung Singkip. Ketuk tanah untuk berjalan, seret untuk memutar kamera, ketuk warga di dekatmu untuk ngobrol.">
@@ -39,7 +39,10 @@
       <button id="sfxb" data-tg="sfx" aria-pressed="true" aria-label="Efek suara" title="Efek suara nyala"></button>
       <button id="pix" data-tg="pix" aria-pressed="true" aria-label="Efek piksel" title="Efek piksel nyala"></button>
     </div>
-    <p class="credit">Peta intro: Natural Earth; batas kabupaten dari BPS, WFP, dan OCHA ROAP lewat geoBoundaries (CC BY 3.0 IGO). Mesin 3D: three.js (MIT).</p>
+    <div class="credit">
+      <p>Game ini karya ilustrasi. Bentuk desa, bangunan, dan tokohnya tidak sama dengan Desa Tulung Singkip yang asli, dan denahnya bukan peta resmi.</p>
+      <p>Peta intro: Natural Earth; batas kabupaten dari BPS, WFP, dan OCHA ROAP lewat geoBoundaries (CC BY 3.0 IGO). Mesin 3D: three.js (MIT).</p>
+    </div>
   </div>
   <p class="vh" aria-live="polite" id="live"></p>
 </section>

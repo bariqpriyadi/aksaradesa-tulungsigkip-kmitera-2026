@@ -6,6 +6,21 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.17.0] - 2026-12-11
+### Ditambahkan
+- Di dalam game: Oyen, kucing kampung oranye yang berkeliling di jalan setapak dekat titik awal. Kalau didekati ia menoleh; tekan F atau Aksi untuk mengelus, lalu Oyen mendengkur, memejamkan mata, dan muncul hati. Jumlah elusan disimpan bersama progres, dan Oyen tampil sebagai titik oranye di peta mini.
+- Di dalam game: warga yang berdekatan saling mengobrol soal program saat pemain lewat, misalnya "Wah, lelenya bagus-bagus ya!" dijawab "Iyaa, kolamnya buatan anak ITERA!", dan sesekali berceletuk sendiri. Balon teks yang muncul bersamaan tidak lagi bertumpuk.
+- Catatan bahwa game ini karya ilustrasi dan bentuk desa, bangunan, serta tokohnya tidak sama dengan Desa Tulung Singkip yang asli, di halaman game dan di layar awal game.
+- Nomor WhatsApp pesanan bisa diberikan dari luar repo lewat variabel `AKSARA_WA` (secret repo untuk GitHub Pages), jadi nomornya tidak tersimpan di repo publik.
+
+### Diubah
+- Tombol Pesan di Belanja kini membuka WhatsApp (`order.via`), bukan DM Instagram. Selama nomornya belum ada, tautan `wa.me/?text=...` membuka WhatsApp dengan pesan yang sudah terisi. Spasi di pesan ditulis `%20`.
+- Foto di halaman Tentang tidak lagi tampak seperti kartu di tengah blok warna: di layar lebar foto mengisi separuh band dari atas ke bawah sampai tepi layar, di ponsel foto selebar layar sampai band berikutnya. Potongan foto menjaga sisi kiri tempat watermark, dan keterangan foto menjadi pita gelap di bawahnya.
+- Label tokoh di game cukup "Mahasiswi ITERA" untuk kedua tokoh mahasiswi.
+
+### Dihapus
+- Jabatan fungsional dan struktural dosen (Lektor, Lektor Kepala, Wakil Rektor Bidang Keuangan dan Umum ITERA) di kartu personalia.
+
 ## [0.16.0] - 2026-12-11
 ### Ditambahkan
 - Halaman game Jelajah Desa Tulung Singkip di `/2026/program/jelajah-desa/`. Isinya hanya layar game 3D (judul, ringkasan tombol, layar, dan tiga ikon pengaturan); penjelasan rancangan game tidak ikut di halaman ini.

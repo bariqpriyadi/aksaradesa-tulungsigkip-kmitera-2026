@@ -96,8 +96,22 @@ func TestShopOrderLink(t *testing.T) {
 	}
 	s.Order.WhatsApp = "6281234"
 	s.Order.Message = "Pesan {produk}"
-	if l := s.OrderLink(p); l.URL != "https://wa.me/6281234?text=Pesan+Abon+lele" {
+	if l := s.OrderLink(p); l.URL != "https://wa.me/6281234?text=Pesan%20Abon%20lele" {
 		t.Errorf("whatsapp: got %q", l.URL)
+	}
+	// WhatsApp chosen but no number yet: wa.me without a number lets the buyer pick the chat.
+	s.Order.WhatsApp = ""
+	s.Order.Via = "whatsapp"
+	if l := s.OrderLink(p); l.URL != "https://wa.me/?text=Pesan%20Abon%20lele" || l.Icon != "whatsapp" {
+		t.Errorf("whatsapp tanpa nomor: got %q (%s)", l.URL, l.Icon)
+	}
+}
+
+func TestWhatsAppNumber(t *testing.T) {
+	for in, want := range map[string]string{"0812-3456-789": "628123456789", "+62 812 3456": "628123456", "6281234": "6281234", "": ""} {
+		if got := WhatsAppNumber(in); got != want {
+			t.Errorf("WhatsAppNumber(%q) = %q, want %q", in, got, want)
+		}
 	}
 }
 
