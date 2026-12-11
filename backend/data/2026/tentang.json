@@ -1,7 +1,9 @@
 {
   "hero": {
-    "alt": "Foto suasana Desa Tulung Singkip",
-    "tone": "ink"
+    "src": "img/foto/suasana-desa.webp",
+    "alt": "Rumah warga dan lahan di Desa Tulung Singkip",
+    "width": 1920,
+    "height": 1440
   },
   "sections": [
     {
@@ -167,8 +169,10 @@
       "style": "split",
       "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       "image": {
-        "alt": "Peta lokasi Desa Tulung Singkip",
-        "tone": "sand"
+        "src": "img/foto/kantor-desa.webp",
+        "alt": "Papan nama Kantor Desa Tulung Singkip",
+        "width": 1600,
+        "height": 1200
       },
       "body": [
         {
@@ -207,8 +211,10 @@
       "style": "split",
       "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       "image": {
-        "alt": "Foto masyarakat Desa Tulung Singkip",
-        "tone": "leaf"
+        "src": "img/foto/masyarakat-sosialisasi.webp",
+        "alt": "Warga Desa Tulung Singkip dan mahasiswa berfoto bersama di balai desa",
+        "width": 1600,
+        "height": 1200
       },
       "body": [
         {
@@ -247,8 +253,10 @@
       "style": "image",
       "summary": "Smart Aquaponic yang mengintegrasikan budidaya lele bioflok, hidroponik, ternak maggot, pemantauan IoT, dan panel surya bersama Kelompok Wanita Tani dan Karang Taruna.",
       "image": {
-        "alt": "Foto instalasi Smart Aquaponic",
-        "tone": "green"
+        "src": "img/foto/kolam-paranet.webp",
+        "alt": "Kolam bioflok di bawah paranet dengan pagar bambu",
+        "width": 1600,
+        "height": 1200
       },
       "body": [
         {
@@ -522,8 +530,10 @@
       "style": "split",
       "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       "image": {
-        "alt": "Foto kegiatan LPPM ITERA",
-        "tone": "paper"
+        "src": "img/foto/kunjungan-lppm.webp",
+        "alt": "Kunjungan laporan kemajuan bersama LPPM ITERA di kolam bioflok Desa Tulung Singkip",
+        "width": 1600,
+        "height": 900
       },
       "body": [
         {
@@ -675,8 +685,10 @@
           "kind": "Mitra produktif",
           "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
           "image": {
-            "alt": "Foto Kelompok Wanita Tani",
-            "tone": "leaf"
+            "src": "img/foto/ibu-ibu-warga.webp",
+            "alt": "Ibu-ibu warga Desa Tulung Singkip mengikuti sosialisasi program",
+            "width": 1200,
+            "height": 900
           }
         },
         {
@@ -693,8 +705,10 @@
           "kind": "Fasilitator",
           "summary": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
           "image": {
-            "alt": "Foto Balai Desa Tulung Singkip",
-            "tone": "paper"
+            "src": "img/foto/foto-bersama-kantor-desa.webp",
+            "alt": "Foto bersama di depan Kantor Desa Tulung Singkip",
+            "width": 1600,
+            "height": 1200
           }
         }
       ]

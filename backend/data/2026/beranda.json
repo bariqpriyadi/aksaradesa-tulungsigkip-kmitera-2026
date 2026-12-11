@@ -18,8 +18,10 @@
       "Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
     ],
     "image": {
-      "alt": "Foto kolam lele dan kebun hidroponik desa",
-      "tone": "leaf"
+      "src": "img/foto/kolam-bioflok.webp",
+      "alt": "Deretan kolam lele bioflok berpagar bambu di Desa Tulung Singkip",
+      "width": 1920,
+      "height": 1080
     }
   },
   "products": {

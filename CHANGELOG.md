@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.11.3] - 2026-12-11
+### Diubah
+- Sepuluh placeholder halaman kini memakai foto kegiatan asli dari Drive: foto lebar kolam di beranda, hero Program dan Tentang, foto Program KKN, section Desa Tulung Singkip, Masyarakat desa, Program 2026, dan LPPM ITERA, serta foto mitra Kelompok Wanita Tani dan Pemerintah Desa. Foto disimpan di `img/foto/` tanpa metadata lokasi dan tanpa watermark, karena dipakai sebagai latar halaman.
+
 ## [0.11.2] - 2026-12-10
 ### Diubah
 - Harga produk tampil langsung di kartu, di bawah nama dan asal produk, bukan lagi di dalam penjelasan yang muncul saat kartu disorot. Berlaku di beranda dan di section Belanja halaman Program.
