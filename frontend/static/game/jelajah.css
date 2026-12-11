@@ -31,6 +31,10 @@ html.fsdoc,html.fsdoc body{overflow:hidden}
 .jts .stage.fs{position:fixed;inset:0;z-index:100;max-width:none;width:auto;margin:0;padding:8px;background:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center}
 .jts .stage.fs .screen{aspect-ratio:auto;flex:none}
 .jts .stage.fs .bar{margin:8px 0 0}
+/* Layar penuh ringkas di HP dan layar pendek: tanpa bingkai dan bilah bawah, layar game mengisi lebar ponsel */
+.jts .stage.fs.fsc{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.jts .stage.fs.fsc .bar{display:none}
+.jts .stage.fs.fsc .screen{border-radius:0;box-shadow:none}
 .jts .where span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .jts .where i{flex:none;width:8px;height:8px;border-radius:50%;background:#6b7a3e}
 .jts .where.on i{background:var(--pucuk);box-shadow:0 0 0 2px rgba(185,219,143,.25)}
@@ -146,4 +150,5 @@ html.fsdoc,html.fsdoc body{overflow:hidden}
 @media (max-width:699px){.jts .screen{aspect-ratio:4/3}.jts .stage{width:100%}}
 .jts .stage{width:min(100%,calc((100svh - 250px) * 16 / 9))}
 @media (max-width:699px){.jts .stage{width:100%}}
+@media (max-height:560px){.jts .stage{width:min(100%,calc((100svh - 64px) * 16 / 9))}}
 @media (max-width:899px){.jts .opts{grid-template-columns:minmax(0,1fr)}}

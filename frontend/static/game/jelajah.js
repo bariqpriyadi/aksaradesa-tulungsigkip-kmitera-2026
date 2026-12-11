@@ -163,14 +163,14 @@ const POSTS=[
   {id:'masjid',name:'Masjid',x:49.6,z:-1,mx:43,mz:-1,info:'Pak Salim, tempat warga berkumpul',npc:{name:'Pak Salim',role:'takmir masjid',look:'salim',face:Math.PI/2}},
   {id:'kopdes',name:'Kopdes Merah Putih',x:54.1,z:.4,mx:59,mz:1.5,mg:1,info:'Bu Rahma, jual lele juga di sini',npc:{name:'Bu Rahma',role:'pengurus Kopdes',look:'rahma',face:-Math.PI/2}},
   {id:'balai',name:'Balai desa',x:80,z:12.9,info:'Pak Kades, kepala desa',npc:{name:'Pak Kades',role:'kepala desa',look:'darto'}},
-  {id:'kkn',name:'Sosialisasi KKN',x:51,z:30.2,info:'Tim KKN ITERA mengenalkan Aksara Peduli',npc:{name:'Tim KKN ITERA',role:'mahasiswa KKN',look:'kkn'}},
+  {id:'kkn',name:'Sosialisasi KKN',x:51,z:28.6,info:'Cecep, ketua KKN ITERA, mengenalkan Aksara Peduli',npc:{name:'Cecep',role:'ketua KKN ITERA',look:'cecep',face:Math.PI}},
   {id:'layang',name:'Lapangan desa',x:12,z:29.6,info:'Bimo dan teman-teman main layangan',npc:{name:'Bimo',role:'anak desa, main layangan',look:'bimo',kite:1}}
 ];
 /* Sapaan: warga memanggil tokoh sesuai pilihan tokohnya */
 const ADDR=['Mas','Mbak','Pak','Bu','Mas','Mbak','Mbak'],addr=()=>ADDR[store.avatar]||'Kak';
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const CALLS={kolam:a=>`${a}, bantu panen lele!`,sensor:()=>'Sini, cek air kolam!',hidro:a=>`${a}, bantu cek pipa!`,maggot:()=>'Tolong bantu pilah!',surya:()=>'Bantu bersihkan panel!',dapur:()=>'Mampir, cicipi abon!',lapak:a=>store.lele>0?'Bawa lelenya ke sini!':`Lelenya habis, ${a}!`,balai:a=>`${a}, mampir ke balai!`,raka:()=>'Kak, main yuk!',ani:a=>`Mari, ${a}.`,
-  masjid:a=>`Mampir ke masjid, ${a}!`,kopdes:a=>store.lele>0?`Lelenya jual ke sini, ${a}!`:`Mampir ke Kopdes, ${a}!`,yati:()=>'Kopdes lagi ramai!',dimas:()=>'Kak, ke masjid yuk!',rudi:a=>`Duduk dulu, ${a}!`,kkn:a=>`${a}, mampir ke sosialisasi!`,layang:a=>`${a}, lihat layanganku!`,sumi:()=>'Mampir dulu, Nak!',
+  masjid:a=>`Mampir ke masjid, ${a}!`,kopdes:a=>store.lele>0?`Lelenya jual ke sini, ${a}!`:`Mampir ke Kopdes, ${a}!`,yati:()=>'Kopdes lagi ramai!',dimas:()=>'Kak, ke masjid yuk!',rudi:a=>`Duduk dulu, ${a}!`,kkn:a=>{const q=qCur();return q&&q.to.includes('kkn')?`${a}, sini sebentar!`:`${a}, mampir ke sosialisasi!`},layang:a=>`${a}, lihat layanganku!`,sumi:()=>'Mampir dulu, Nak!',
   agung:a=>store.quest===0?`${a}, sini dulu!`:store.quest===QUEST.length-1?`${a}, bagaimana hasilnya?`:null,dodo:()=>{const q=qCur();return q&&q.to.includes('dodo')?'Tolong bantu Lek!':null}};
 const callText=t=>CALLS[t.id]?CALLS[t.id](addr()):null;
 const replyTo=t=>{const h=t.name.split(' ')[0];return t.id==='kkn'?'Iya, Kak!':t.id==='layang'?'Wah, tinggi sekali!':t.id==='sumi'?'Iya, Mbah!':t.id==='raka'||t.id==='dimas'?'Nanti, Dik!':t.id==='ani'?`Mari, ${h}!`:`Iya, ${h}!`};
@@ -207,7 +207,7 @@ const CHATS=[
   {a:'yati',b:'kopdes',r:3.5,l:[['Isi ulang sabun ada, Bu?','Ada! Bawa botolnya, ya.'],['Saya bawa tas kain, Bu.','Mantap, tanpa kresek!']]},
   {a:'c-lala',b:'layang',r:5.5,l:[['Bim, ulur lagi benangnya!','Siap! Anginnya kencang.'],['Layanganku goyang terus!','Ekornya kurang panjang, La!'],['Nanti benangnya digulung, ya.','Iya, biar tak nyangkut di pohon.']]},
   {a:'c-tio',b:'c-lala',r:9,l:[['Ayo adu tinggi, La!','Punyaku lebih tinggi, Tio!'],['Kertasnya koran bekas, ya?','Iya, lemnya dari nasi!']]},
-  {a:'sumi',b:'c-kknj2',r:6,l:[['Daun kering dibuang ke mana?','Jadikan kompos, Mbah!'],['Sisa sayur Mbah antar ke maggot.','Mantap, Mbah! Maggot senang.']]}
+  {a:'sumi',b:'c-kkni',r:6,l:[['Daun kering dibuang ke mana?','Jadikan kompos, Mbah!'],['Sisa sayur Mbah antar ke maggot.','Mantap, Mbah! Maggot senang.']]}
 ];
 /* Celetukan sendiri: kadang menggantikan panggilan minta bantuan, lebih sering setelah pemain mengobrol dengan warganya */
 const SOLO={
@@ -226,7 +226,7 @@ const SOLO={
 const CAT={name:'Oyen',role:'kucing kampung',path:[[-8,15.9],[-3,15.9],[2.5,15.9],[-3,15.9],[-8,15.9],[-7,11],[-7,6],[-1,5],[-7,6],[-7,11]]};
 /* Misi: Bang Agung, Menteri Sosial Masyarakat KM-ITERA, memberi arahan. Urutannya mengikuti siklus zero waste program:
    sowan ke Pak Kades, panen lele bersama Lek Dodo, pilah sampah jadi pakan maggot, air kolam ke hidroponik, listrik surya,
-   olahan KWT, sampai lele terjual. to: siapa yang dituju. ev: yang menyelesaikan misi (talk = selesai ngobrol,
+   olahan KWT, sampai lele terjual. Setelah itu Cecep, ketua KKN, memberi tugas sosialisasi ke warga sebelum lapor ke Bang Agung. to: siapa yang dituju. ev: yang menyelesaikan misi (talk = selesai ngobrol,
    lele = panen lele, pilah = selesai memilah, jual = lele terjual). where: petunjuk tempat. */
 const QUEST=[
   {to:['agung'],ev:'talk',title:'Temui Bang Agung',where:'depan gubuk dekat titik awal'},
@@ -238,6 +238,9 @@ const QUEST=[
   {to:['surya'],ev:'talk',title:'Tanya Pak Joko soal listrik',where:'panel surya'},
   {to:['dapur'],ev:'talk',title:'Mampir ke dapur KWT Bu Siti',where:'dapur KWT'},
   {to:['lapak','kopdes'],ev:'jual',title:'Jual lele tanpa plastik',where:'lapak desa atau Kopdes'},
+  {to:['kkn'],ev:'talk',title:'Temui Cecep, ketua KKN',where:'sosialisasi KKN di seberang jalan'},
+  {to:['sumi'],ev:'talk',title:'Cek kompos Mbah Sumi',where:'halaman rumah di sebelah sosialisasi KKN'},
+  {to:['masjid'],ev:'talk',title:'Ajak Pak Salim pilah sisa makanan',where:'masjid'},
   {to:['agung'],ev:'talk',title:'Lapor ke Bang Agung',where:'depan gubuk dekat titik awal'}
 ];
 let qNotes=[],qFlash=0,qShown=false;
@@ -272,13 +275,18 @@ function pickAvatar(i){i=(i+AVATARS.length)%AVATARS.length;store.avatar=i;save()
 function startWalk(){goFull();audioInit();setSong('jelajah');musicStart();rphase='jalan';ov(null);focusScreen();
   if(qOn()&&!qShown){qShown=true;qNote(store.quest?'Lanjutkan misi':'Misi baru',qCur().title,'new')}}
 /* Layar penuh: Mulai jelajah membuka layar penuh. Bila browser atau bingkai menolak,
-   panggung dibentangkan menutupi jendela dengan CSS. Layar game dijaga antara 5:4 dan 16:9. */
+   panggung dibentangkan menutupi jendela dengan CSS. Layar game dijaga antara 5:4 dan 16:9.
+   Di HP dan layar pendek, layar penuh dibuat ringkas: tanpa bingkai dan bilah bawah, dan layar game boleh selebar 2,4:1
+   supaya ponsel 20:9 terisi penuh. Tombol Perkecil pindah ke menu jeda. */
 const stageEl=document.querySelector('.stage'),fsb=$('#fsb'),barEl=stageEl.querySelector('.bar');
 let fsOn=false,fsNative=false;
+let fsCompact=false;
 function fitFs(){
-  if(!fsOn){screen.style.width=screen.style.height=barEl.style.width='';return}
-  const W=stageEl.clientWidth-16,H=stageEl.clientHeight-24-barEl.offsetHeight,a=W/Math.max(1,H);
-  let w=W,h=H;if(a>16/9)w=H*16/9;else if(a<1.25)h=W/1.25;
+  if(!fsOn){screen.style.width=screen.style.height=barEl.style.width='';stageEl.classList.remove('fsc');fsCompact=false;return}
+  fsCompact=touchOn||window.innerHeight<560;stageEl.classList.toggle('fsc',fsCompact);
+  const cs=getComputedStyle(stageEl),px=parseFloat(cs.paddingLeft)+parseFloat(cs.paddingRight),py=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+  const W=stageEl.clientWidth-px,H=stageEl.clientHeight-py-(fsCompact?0:barEl.offsetHeight+8),a=W/Math.max(1,H),amax=fsCompact?2.4:16/9;
+  let w=W,h=H;if(a>amax)w=H*amax;else if(a<1.25)h=W/1.25;
   screen.style.width=Math.floor(w)+'px';screen.style.height=Math.floor(h)+'px';barEl.style.width=Math.floor(w)+'px';
 }
 function setFs(on){
@@ -308,10 +316,11 @@ function questLines(t){
     if(store.quest===0)return [[0,'Halo! Aku Agung, Menteri Sosial Masyarakat KM-ITERA. Panggil saja Bang Agung.'],
       [0,'Hari ini kita bantu program Aksara Peduli. Sampah desa diputar jadi pakan, pakan jadi lele, lele jadi rezeki warga.'],
       [1,'Siap, Bang. Mulai dari mana?'],
-      [0,'Sowan dulu ke Pak Kades di balai desa, di ujung timur jalan. Minta izin dan arahan beliau.'],
+      [0,'Sowan dulu ke Pak Kades di balai desa, di ujung timur jalan. Minta izin dan arahan beliau. Nanti Cecep, ketua KKN, juga punya tugas untukmu.'],
       [0,'Misimu tercatat di pojok kiri atas. Tanda seru menunjukkan orang yang dituju, di layar dan di minimap.']];
     if(store.quest===QUEST.length-1)return [[0,'Sudah kembali! Bagaimana keliling desanya?'],
       [1,'Lele dipanen, sampah dipilah jadi pakan maggot, air kolam menyiram sayur, dan lelenya terjual.'],
+      [1,'Mbah Sumi dan Pak Salim juga mau antar sisa makanan ke kandang maggot. Kata Cecep, tim KKN siap bantu.'],
       [0,'Itulah siklus zero waste Aksara Peduli. Sampah jadi pakan, pakan jadi lele, lele jadi rezeki warga.'],
       [0,'Terima kasih sudah membantu. Desa ini maju karena warga dan mahasiswa bergerak bersama.']];
     if(!q)return [[0,'Kerja bagus hari ini! Siklusnya terus berputar selama warga ikut memilah sampah.'],[0,'Mau mengulang misi? Pilih Ulang misi di menu jeda.']];
@@ -343,6 +352,15 @@ function questLines(t){
     case 'dapur':return [[0,'Lele segar dari kolam, ya? Ibu-ibu KWT mengolahnya jadi abon, nugget, dan keripik.'],
       [0,'Kepala dan tulangnya direbus jadi kaldu. Sisanya kembali ke maggot. Tidak ada yang dibuang.'],[1,'Benar-benar tanpa sisa, Bu.'],
       [0,'Lele yang segar jual saja di lapak Mas Andi atau di Kopdes. Ingat, bungkusnya tanpa plastik!']];
+    case 'kkn':return [[0,'Halo! Aku Cecep, ketua KKN ITERA. Bang Agung sudah cerita, kamu keliling bantu program dari kolam sampai lapak.'],
+      [0,'Siklusnya jalan kalau warga ikut memilah dari rumah. Tim KKN sedang sosialisasi, tapi butuh bantuan.'],[1,'Siap, Kak. Apa yang bisa saya bantu?'],
+      [0,'Mampir ke Mbah Sumi di sebelah. Lihat kompos daunnya, lalu ajak beliau antar sisa sayur ke kandang maggot.'],
+      [0,'Setelah itu ke masjid, ajak Pak Salim kirim sisa makanan pengajian ke Mbak Rina. Lalu lapor ke Bang Agung, bilang tim KKN siap bantu.']];
+    case 'sumi':return [[0,'Eh, ada tamu lagi. Disuruh Nak Cecep, ya?'],[0,'Ini kompos daun Mbah. Sudah sebulan, baunya seperti tanah, tidak busuk.'],
+      [1,'Mbah, sisa sayur dan nasi juga bisa diantar ke kandang maggot Mbak Rina. Jadi pakan lele.'],[0,'Oh, begitu. Besok Mbah titip ke cucu, sekalian dia main ke sana.']];
+    case 'masjid':return [[1,'Assalamualaikum, Pak. Saya diutus Cecep dari tim KKN.'],[0,'Waalaikumsalam. Wah, soal sampah pengajian, ya?'],
+      [1,'Iya, Pak. Sisa makanan pengajian bisa diantar ke kandang maggot Mbak Rina, jadi pakan lele.'],
+      [0,'Bagus itu. Mulai Jumat ini sisa makanannya kami pisahkan, nanti remaja masjid yang mengantar.']];
   }
   return null;
 }
@@ -365,7 +383,7 @@ function talkLines(t){
     case 'rudi':return [[0,'Saya menunggu pikap sayur. Hasil hidroponik dijual lewat Kopdes.'],[1,'Jadi sayur desa sampai ke pembeli ya, Pak.']];
     case 'yati':return [[0,'Saya belanja di Kopdes pakai tas kain, jadi tidak perlu kresek.'],[1,'Wah, contoh yang bagus, Bu.']];
     case 'dimas':return [[0,'Kak, nanti sore ada mengaji di masjid.'],[1,'Iya, Dimas. Jangan lupa bawa botol minum sendiri.']];
-    case 'kkn':return [[0,'Halo! Kami mahasiswa KKN ITERA. Hari ini sosialisasi program Aksara Peduli di pinggir jalan.'],[0,'Di area program ada kolam lele bioflok, kandang maggot, rak hidroponik, dan panel surya. Semuanya dikelola bersama warga.'],[1,'Warga bisa ikut dari mana, Kak?'],[0,'Datangi pos-pos di area program dan ngobrol dengan pengelolanya. Nanti diajak praktik langsung.'],[0,'Dari rumah juga bisa: pilah sampah, dan bawa wadah sendiri kalau belanja.']];
+    case 'kkn':return [[0,'Halo! Aku Cecep, ketua KKN ITERA. Hari ini kami sosialisasi program Aksara Peduli di pinggir jalan.'],[0,'Di area program ada kolam lele bioflok, kandang maggot, rak hidroponik, dan panel surya. Semuanya dikelola bersama warga.'],[1,'Warga bisa ikut dari mana, Kak?'],[0,'Datangi pos-pos di area program dan ngobrol dengan pengelolanya. Nanti diajak praktik langsung.'],[0,'Dari rumah juga bisa: pilah sampah, dan bawa wadah sendiri kalau belanja.']];
     case 'layang':return [[0,'Kak, lihat! Layanganku paling tinggi di lapangan.'],[0,'Bikin sendiri, lho. Rangkanya bambu sisa pagar kolam, kertasnya koran bekas, lemnya nasi.'],[1,'Keren! Benangnya nanti dibawa pulang, ya?'],[0,'Iya, Kak. Benang putus yang nyangkut di pohon bisa melilit burung. Jadi kami gulung lagi.'],[0,'Mainnya juga di lapangan, jauh dari jalan dan kabel listrik.']];
     case 'sumi':return [[0,'Eh, ada tamu. Mbah lagi nyapu daun kering.'],[0,'Dulu daunnya Mbah bakar. Asapnya bikin batuk, cucu Mbah jadi sesak.'],[0,'Sekarang daunnya masuk keranjang bambu itu, dicampur sisa sayur. Sebulan jadi kompos buat pot cabai.'],[1,'Hemat pupuk, udaranya juga bersih ya, Mbah.'],[0,'Betul. Anak KKN di sebelah yang ngajari.']];
     case 'raka':return [[0,'Kak, jajan di warung sekarang boleh bawa wadah sendiri, lho.'],[1,'Bagus, jadi bungkus plastiknya berkurang.']];
@@ -411,9 +429,9 @@ function bungkus(v){
   const msg=v==='ember'?'Lele langsung masuk ember pembeli. Tidak ada kemasan yang dibuang.'
     :v==='daun'?(own?'Daun pisang bisa terurai, tapi pembeli sudah membawa ember. Pakai wadah yang ada lebih dulu.':'Daun pisang membungkus lele, lalu terurai jadi kompos setelah dipakai.')
     :'Kresek dipakai sebentar, lalu jadi sampah yang bertahan puluhan sampai ratusan tahun. Tawarkan daun pisang atau wadah pembeli.';
-  ov(`<b>${per?'Terjual tanpa plastik':'Terjual'}</b><p>${msg}</p><p>+${base+bonus} koin${bonus?', termasuk bonus '+bonus:''}.</p><div class="row"><button data-act="tutup">Lanjut jelajah</button>${shopLink}</div>`,true);
-  live.textContent=`Terjual ${n} lele, ${base+bonus} koin.`;
-  qEvent('jual');
+  const qj=qEvent('jual');
+  ov(`<b>${per?'Terjual tanpa plastik':'Terjual'}</b><p>${msg}</p><p>+${base+bonus} koin${bonus?', termasuk bonus '+bonus:''}.</p>${qj?'<p>Kabar dari Bang Agung: Cecep, ketua KKN, menunggumu di sosialisasi seberang jalan.</p>':''}<div class="row"><button data-act="tutup">Lanjut jelajah</button>${shopLink}</div>`,true);
+  live.textContent=`Terjual ${n} lele, ${base+bonus} koin.`+(qj?' Misi baru: temui Cecep, ketua KKN.':'');
 }
 function closeCard(){lapak=null;rphase='jalan';ov(null);focusScreen()}
 
@@ -481,7 +499,7 @@ function toTitle(){rphase='title';titleOv();focusScreen()}
 const setRow=()=>`<div class="row set" role="group" aria-label="Pengaturan">${tgBtn('mus',store.music)}${tgBtn('sfx',store.sfx)}${tgBtn('pix',store.pixel)}</div>`;
 function pause(){
   if(mode!=='jelajah'&&gphase==='play'){gphase='pause';ov(`<b>Jeda</b><p>Waktu ${Math.ceil(timeLeft)} detik, skor ${score}</p><div class="row"><button data-act="lanjut">Lanjut</button><button class="alt" data-act="keluar">Keluar</button></div>${setRow()}<p class="note">Keluar: hasil yang sudah didapat tetap dibawa, skor tidak masuk rekor.</p>`,true)}
-  else if(mode==='jelajah'&&rphase==='jalan'){rphase='jeda';ov(`<b>Jeda</b><div class="row"><button data-act="lanjut">Lanjut</button><button class="alt" data-act="peta">Peta</button><button class="alt" data-act="menu">Ganti tokoh</button>${qOn()?'':'<button class="alt" data-act="ulang-misi">Ulang misi</button>'}<button class="alt" data-act="keluar-game">Keluar</button></div>${setRow()}`,true)}
+  else if(mode==='jelajah'&&rphase==='jalan'){rphase='jeda';ov(`<b>Jeda</b><div class="row"><button data-act="lanjut">Lanjut</button><button class="alt" data-act="peta">Peta</button><button class="alt" data-act="menu">Ganti tokoh</button>${qOn()?'':'<button class="alt" data-act="ulang-misi">Ulang misi</button>'}${fsOn?'<button class="alt" data-act="perkecil">Perkecil</button>':''}<button class="alt" data-act="keluar-game">Keluar</button></div>${setRow()}`,true)}
 }
 /* Peta besar: tombol M, ketuk minimap, atau dari menu jeda */
 function openMap(){
@@ -514,7 +532,7 @@ ovEl.addEventListener('click',e=>{if(e.target.id==='bigmap'){e.stopPropagation()
   if(b.dataset.tg){toggle(b.dataset.tg);return}
   const a=b.dataset.act;
   if(a==='buka'){if(introSeen)toTitle();else startIntro()}else if(a==='lewati-intro')endIntro();else if(a==='peta')openMap();else if(a==='tutup-peta')closeMap();else if(a==='tutup-mading')closeMading();
-  else if(a==='jalan')startWalk();else if(a==='prev')pickAvatar(store.avatar-1);else if(a==='next')pickAvatar(store.avatar+1);else if(a==='main')startGame();else if(a==='kembali')backToWalk();else if(a==='lanjut')resume();else if(a==='keluar')quitGame();else if(a==='keluar-game')exitGame();else if(a==='main-lagi')playAgain();else if(a==='menu')toTitle();else if(a==='tutup')closeCard();else if(a==='bungkus')bungkus(b.dataset.v);else if(a==='ulang-misi')qRestart()});
+  else if(a==='jalan')startWalk();else if(a==='prev')pickAvatar(store.avatar-1);else if(a==='next')pickAvatar(store.avatar+1);else if(a==='main')startGame();else if(a==='kembali')backToWalk();else if(a==='lanjut')resume();else if(a==='keluar')quitGame();else if(a==='keluar-game')exitGame();else if(a==='main-lagi')playAgain();else if(a==='menu')toTitle();else if(a==='tutup')closeCard();else if(a==='bungkus')bungkus(b.dataset.v);else if(a==='ulang-misi')qRestart();else if(a==='perkecil'){exitFull();resume()}});
 ovEl.addEventListener('pointerdown',e=>e.stopPropagation());
 
 for(const id of ['#mus','#sfxb','#pix'])$(id).addEventListener('click',e=>toggle(e.currentTarget.dataset.tg));
@@ -530,7 +548,7 @@ bJ.addEventListener('click',e=>{e.stopPropagation();if(e.detail===0&&W)W.jump()}
 /* Tombol, stik sentuh, dan kamera bebas */
 const K={u:0,d:0,l:0,r:0,q:0,e:0};
 let inView=true,touchOn=matchMedia('(pointer:coarse)').matches;
-const setTouch=on=>{touchOn=on;screen.classList.toggle('tc',on)};setTouch(touchOn);
+const setTouch=on=>{touchOn=on;screen.classList.toggle('tc',on);if(fsOn)fitFs()};setTouch(touchOn);
 window.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!touchOn)setTouch(true)},true);
 const KEYS={ArrowUp:'u',KeyW:'u',ArrowDown:'d',KeyS:'d',ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',KeyQ:'q',KeyE:'e'};
 const active=()=>(mode!=='jelajah'&&gphase==='play')||(mode==='jelajah'&&rphase==='jalan');
@@ -647,6 +665,8 @@ const LOOK={
   kknj:{skin:0xd3a07a,shirt:0x3a3f4a,vest:0x8a5a36,kkn:1,pants:0x2b2e33,hair:0x1b1a17,head:'hijab',hijab:0xe8dfc9,skirt:1},
   kknj2:{skin:0xc98e62,shirt:0x2b2e33,vest:0x8a5a36,kkn:1,pants:0x3a3328,hair:0x1b1a17,head:'hijab',hijab:0x1d201e,skirt:1},
   kkni:{skin:0xd3a07a,shirt:0x8a96a0,vest:0x8a5a36,kkn:1,pants:0x2b2e33,hair:0x2a1f17,head:'long'},
+  /* Cecep, ketua KKN ITERA: rompi KKN, kacamata, poni ke depan */
+  cecep:{skin:0xc98e62,shirt:0xe8e4da,vest:0x8a5a36,kkn:1,pants:0x2b2e33,hair:0x1b1a17,head:'short',glasses:1,poni:1},
   mhsj2:{skin:0xc98e62,shirt:0x1d201e,inner:0xf1efe6,badge:0xd8b56a,pants:0x2b2e33,hair:0x1b1a17,head:'hijab',hijab:0x2f5a3a,skirt:1},
   ojek1:{skin:0xc08a5e,shirt:0x2f4f6a,pants:0x2b2e33,hair:0x1b1a17,head:'helm',hat:0xb3352a},
   ojek2:{skin:0xc98e62,shirt:0x6f8f4e,pants:0x3a3328,hair:0x1b1a17,head:'helm',hat:0xe8e4da},
@@ -680,6 +700,12 @@ function makePerson(mesh,box,o){
   kid.add(mesh(box(.5,.46,.46),sk,0,1.17,0));
   kid.add(mesh(box(.06,.1,.02),0x0e1411,-.11,1.18,.235));kid.add(mesh(box(.06,.1,.02),0x0e1411,.11,1.18,.235));
   if(o.kumis)kid.add(mesh(box(.22,.04,.02),o.hair,0,1.07,.235));
+  /* kacamata: lensa terang dengan pupil di depannya, bingkai gelap, gagang ke telinga */
+  if(o.glasses){const gc=0x141414;for(const s of [-1,1]){const cx=s*.11;kid.add(mesh(box(.15,.12,.01),0xcfe0dc,cx,1.18,.247));kid.add(mesh(box(.05,.07,.01),0x0e1411,cx,1.18,.253));
+    kid.add(mesh(box(.18,.03,.02),gc,cx,1.255,.25));kid.add(mesh(box(.18,.03,.02),gc,cx,1.105,.25));kid.add(mesh(box(.03,.18,.02),gc,cx-.075,1.18,.25));kid.add(mesh(box(.03,.18,.02),gc,cx+.075,1.18,.25));
+    kid.add(mesh(box(.02,.03,.3),gc,s*.255,1.23,.1))}kid.add(mesh(box(.06,.03,.02),gc,0,1.21,.25))}
+  /* poni ke depan: jambul menutup dahi dengan ujung bergerigi di atas kacamata */
+  if(o.poni){kid.add(mesh(box(.54,.1,.08),o.hair,0,1.34,.215));for(const [x,w] of [[-.17,.13],[-.02,.1],[.14,.12]])kid.add(mesh(box(w,.06,.06),o.hair,x,1.29,.23))}
   if(o.head==='hijab'){const c=o.hijab;
     kid.add(mesh(box(.58,.14,.54),c,0,1.44,-.01));kid.add(mesh(box(.08,.5,.52),c,-.29,1.18,-.01));kid.add(mesh(box(.08,.5,.52),c,.29,1.18,-.01));
     kid.add(mesh(box(.58,.52,.08),c,0,1.18,-.25));kid.add(mesh(box(.6,.16,.5),c,0,.9,0))}
@@ -705,8 +731,9 @@ function portrait(c,o){
   r(6,11,4,1,hex(o.skin));r(4,4,8,7,hex(o.skin));
   r(6,7,1,1,'#0E1411');r(9,7,1,1,'#0E1411');
   if(o.kumis){r(6,9,4,1,hex(o.hair));r(7,10,2,1,'#8a4a3a')}else r(7,9,2,1,'#8a4a3a');
+  if(o.glasses){r(5,6,3,3,'#0E1411');r(8,6,3,3,'#0E1411');r(6,7,1,1,'#cfe0dc');r(9,7,1,1,'#cfe0dc')}
   if(o.head==='hijab'){const h=hex(o.hijab);r(4,2,8,3,h);r(3,3,2,9,h);r(11,3,2,9,h);r(3,11,10,2,h)}
-  else{const h=hex(o.hair);r(4,3,8,2,h);r(4,5,1,2,h);r(11,5,1,2,h);
+  else{const h=hex(o.hair);r(4,3,8,2,h);r(4,5,1,2,h);r(11,5,1,2,h);if(o.poni){r(4,5,8,1,h);r(5,6,1,1,h);r(9,6,1,1,h)}
     const t=o.hat!=null?hex(o.hat):null;
     if(o.head==='caping'){r(6,0,4,1,t);r(4,1,8,1,t);r(2,2,12,1,t)}
     else if(o.head==='peci')r(4,1,8,3,t);
@@ -1048,10 +1075,11 @@ function buildWorld(){
 
   /* Warga desa: satu di tiap pos, dua berjalan */
   /* Sosialisasi KKN ITERA di seberang jalan, di depan pertigaan jalan rabat: spanduk Aksara Peduli di tepi jalan, meja selebaran,
-     mahasiswa berompi KKN dan berjas almamater berkerumun, beberapa warga ikut mendengarkan. Yang bisa diajak ngobrol hanya Tim KKN (pos 11).
-     Tata letaknya sama dengan yang dulu di utara jalan, digeser 20 m ke timur dan 13,3 m ke selatan, supaya spanduk tetap menghadap kamera. */
+     mahasiswa berompi KKN dan berjas almamater berkerumun, beberapa warga ikut mendengarkan. Yang bisa diajak ngobrol hanya Cecep, ketua KKN (pos 11).
+     Tata letaknya yang dulu di utara jalan, diputar setengah lingkaran di sekitar tikar (51, 29,4): spanduk, meja, dan mahasiswa menghadap jalan,
+     warga yang mendengarkan berdiri di sisi jalan. Bagian belakang spanduk polos supaya tulisannya tidak terbaca terbalik. */
   const crowd=[];
-  {const X=v=>v+20,Z=v=>v+13.3;
+  {const X=v=>82-v,Z=v=>45.5-v;
    flat(9.4,3.2,0xa58660,51,29.4,.016);mr(46.3,27.9,55.7,31,'#a58660');
    const kC=document.createElement('canvas');kC.width=192;kC.height=48;const kT=new T3.CanvasTexture(kC);kT.magFilter=T3.NearestFilter;const kIm={};
    const drawK=()=>{const g=kC.getContext('2d');g.fillStyle='#1E5B3A';g.fillRect(0,0,192,48);g.fillStyle='#B9DB8F';g.fillRect(0,0,192,2);g.fillRect(0,46,192,2);
@@ -1060,13 +1088,14 @@ function buildWorld(){
      g.fillStyle='#B9DB8F';g.fillText('SOSIALISASI',96,21);g.fillText('KKN ITERA',96,32);kT.needsUpdate=true};
    for(const k of ['itera','bina']){const im=new Image();im.onload=()=>{kIm[k]=im;drawK()};im.src=LOGO[k]}
    drawK();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawK);
-   const kb=add(new T3.Mesh(new T3.PlaneGeometry(5.6,1.4),new T3.MeshBasicMaterial({map:kT,side:T3.DoubleSide})));kb.position.set(51,3.25,Z(14.95));
+   const kb=add(new T3.Mesh(new T3.PlaneGeometry(5.6,1.4),new T3.MeshBasicMaterial({map:kT})));kb.position.set(51,3.25,Z(14.95)-.02);kb.rotation.y=Math.PI;
+   oc(add(mesh(box(5.64,1.44,.03),0x1a4d32,51,3.25,Z(14.95)+.01)));
    for(const x of [28.1,33.9]){add(mesh(new T3.CylinderGeometry(.06,.07,4.1,6),0xcdb27a,X(x),2.05,Z(14.95)));C(X(x),Z(14.95),.2)}
    add(mesh(box(1.4,.06,.62),0xe8e4da,X(34.3),.74,Z(15.75)));for(const [dx,dz] of [[-.62,-.25],[.62,-.25],[-.62,.25],[.62,.25]])add(mesh(box(.05,.72,.05),0x6a6f6c,X(34.3)+dx,.36,Z(15.75)+dz));
-   for(let i=0;i<5;i++)add(mesh(box(.2,.02,.28),i%2?0xB9DB8F:0xf1efe6,X(33.85+i*.2),.78+i*.005,Z(15.7+(i%2)*.08)));add(mesh(box(.34,.26,.26),0xb08a5a,X(34.75),.9,Z(15.8)));B(X(33.55),Z(15.4),X(35.05),Z(16.1));
+   for(let i=0;i<5;i++)add(mesh(box(.2,.02,.28),i%2?0xB9DB8F:0xf1efe6,X(33.85+i*.2),.78+i*.005,Z(15.7+(i%2)*.08)));add(mesh(box(.34,.26,.26),0xb08a5a,X(34.75),.9,Z(15.8)));B(X(35.05),Z(16.1),X(33.55),Z(15.4));
    for(const [look,x0,z0,f0,act] of [['kkn2',29.3,16.2,.3],['mhsj',30.2,15.6,.1],['kknj',31.9,15.6,-.2,'flyer'],['mhs',32.8,16.4,-.35,'mega'],['kkn3',28.2,15.5,.5],['mhsi',33.7,16.9,-.7,'flyer'],['kknj2',27.5,16.6,.75],['kkni',34.8,15.1,-.4],['mhsj2',29.1,15.2,.2],
        ['ani',28.8,17.35,Math.PI-.4,'listen'],['parman',33.4,17.55,Math.PI+.35,'listen'],['raka',29.9,17.75,Math.PI-.1,'listen']]){
-     const x=X(x0),z=Z(z0),f=f0,o=makePerson(mesh,box,LOOK[look]);o.kid.position.set(x,0,z);o.kid.rotation.y=f;add(o.kid);C(x,z,.3);
+     const x=X(x0),z=Z(z0),f=f0+Math.PI,o=makePerson(mesh,box,LOOK[look]);o.kid.position.set(x,0,z);o.kid.rotation.y=f;add(o.kid);C(x,z,.3);
      if(act==='mega'){o.armR.add(mesh(new T3.ConeGeometry(.1,.28,8,1,true).rotateX(Math.PI/2),0xe8e4da,0,-.5,.16));o.armR.rotation.x=-1.35}
      if(act==='flyer')o.armL.add(mesh(box(.16,.02,.22),0xf1efe6,0,-.5,.1));
      crowd.push({o,x,z,f,act,ph:x*1.7,look})}
@@ -1302,7 +1331,8 @@ function buildWorld(){
     for(const r of ripples)if(r.t>0){r.t-=dt;const u=1-r.t/.8;r.m.scale.setScalar(1+u*1.8);r.m.material.opacity=.7*(1-u);if(r.t<=0)r.m.visible=false}
     if(petArm>0){petArm-=dt;PL.armR.rotation.x=-1.15+Math.sin(clock*11)*.28;if(!moving)turn(me,Math.atan2(cat.x-me.position.x,cat.z-me.position.z),dt*10)}
     if(land>0){land=Math.max(0,land-dt);const q=Math.sin(land/.18*Math.PI)*.16;me.scale.set(1+q*.5,1-q,1+q*.5)}else if(me.scale.y!==1)me.scale.set(1,1,1);
-    nearT=null;let bd=9;for(const t of talkers){const d=Math.hypot(t.x-me.position.x,t.z-me.position.z);if(d<(t.post?2.6:1.8)&&d<bd){bd=d;nearT=t}}
+    /* tujuan misi didahulukan kalau ada warga lain yang sama dekat, misalnya Bu Ani yang lewat di depan Bang Agung */
+    nearT=null;let bd=9;const qt=qCur();for(const t of talkers){const d=Math.hypot(t.x-me.position.x,t.z-me.position.z),dd=d-(qt&&qt.to.includes(t.id)?.8:0);if(d<(t.post?2.6:1.8)&&dd<bd){bd=dd;nearT=t}}
     {const d=Math.hypot(cat.x-me.position.x,cat.z-me.position.z);if(d<1.5&&d<bd){bd=d;nearT=cat}}
     {const d=Math.hypot(MD.x-me.position.x,MD.z-me.position.z);if(d<2.1&&d<bd){bd=d;nearT=MD}}
     const talking=talk?talk.t:null,line=talk?talk.lines[talk.i]:null,typing=line&&talk.n<line[1].length;
@@ -1390,8 +1420,11 @@ function buildWorld(){
     /* Mading: tokoh menepi ke sisi barat papan (menjauh dari Mbak Rina), kamera meluncur ke depan papan */
     else if(rphase==='mading'){const dx=MD.sx-p.x,dz=MD.sz-p.z,d=Math.hypot(dx,dz);if(d>.04){const st=Math.min(d,dt*3.2);p.x+=dx/d*st;p.z+=dz/d*st;walkPh+=dt*16}
       turn(me,Math.atan2(MD.x-p.x,MD.z-p.z),dt*8);camPos.set(MD.x+MD.nx*2.25,MD.y+.05,MD.z+MD.nz*2.25);look.set(MD.x,MD.y,MD.z)}
-    /* Sosialisasi KKN: kamera dari arah halaman di selatan supaya spanduk dan kerumunan terlihat, tidak masuk ke tengah kerumunan */
-    else if(talking&&talking.id==='kkn'){const mx=(p.x+talking.x)/2,mz=(p.z+talking.z)/2;camPos.set(mx+(p.x-talking.x)*.4,2.7,mz+5.6);look.set(mx,1.2,mz-.6)}
+    /* Sosialisasi KKN: kamera dari sisi jalan di utara supaya muka spanduk dan kerumunan terlihat, tidak masuk ke tengah kerumunan */
+    else if(talking&&talking.id==='kkn'){const mx=(p.x+talking.x)/2,mz=(p.z+talking.z)/2,a=Math.atan2(talking.x-p.x,talking.z-p.z);
+      /* serong dari sisi jalan: tegak lurus garis tokoh dan Cecep, ditarik ke utara supaya keduanya dan muka spanduk terlihat */
+      let sx=Math.cos(a),sz=-Math.sin(a);if(sz>0||(Math.abs(sz)<.2&&sx*(p.x-talking.x)<0)){sx=-sx;sz=-sz}
+      const dx=sx,dz=sz-.9,dl=Math.hypot(dx,dz);camPos.set(mx+dx/dl*5.4,2.5,mz+dz/dl*5.4);look.set(mx,1.15,mz+.4)}
     /* Main layangan: kamera rendah di sisi lapangan, menengadah supaya anak dan layangannya terlihat */
     else if(talking&&talking.id==='layang'){camPos.set(talking.x-12.5,1.5,talking.z-.8);look.set(talking.x+.5,2.3,talking.z+4.2)}
     else if(talking){const mx=(p.x+talking.x)/2,mz=(p.z+talking.z)/2,a=Math.atan2(talking.x-p.x,talking.z-p.z),dy=v=>Math.abs(Math.atan2(Math.sin(v-camS.yaw),Math.cos(v-camS.yaw)));
@@ -2035,7 +2068,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function fitRes(){
   /* Tinggi gambar ikut ukuran layar: sekitar 3 piksel layar per piksel game, 240 sampai 360 baris */
   const b=screen.getBoundingClientRect();if(!b.width||!b.height)return;
-  const h=Math.round(clamp(b.height/3.1,240,360)),w=Math.round(clamp(h*b.width/b.height,h*1.2,h*2.1));
+  const h=Math.round(clamp(b.height/3.1,240,360)),w=Math.round(clamp(h*b.width/b.height,h*1.2,h*2.4));
   /* HUD punya resolusi sendiri: teks 8 px tetap sekitar 20 px di layar, juga saat layar penuh */
   const hh=Math.round(Math.max(h,b.height/2.6)),hw=Math.round(hh*w/h);
   /* teks HUD kiri atas bergeser ke kanan tombol jeda */

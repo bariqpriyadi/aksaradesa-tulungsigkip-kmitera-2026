@@ -6,6 +6,20 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.23.0] - 2026-12-11
+### Ditambahkan
+- Di dalam game: Cecep, ketua KKN ITERA, memimpin sosialisasi di seberang jalan. Ia memakai rompi KKN coklat, kacamata, dan poni ke depan, dan tampil juga di potret obrolan.
+- Di dalam game: tiga misi baru dari Cecep, sehingga misi berantai kini tiga belas. Setelah lele terjual, Bang Agung mengabarkan bahwa Cecep menunggu di sosialisasi. Cecep meminta pemain mengecek kompos Mbah Sumi di halaman sebelah, lalu mengajak Pak Salim di masjid memilah sisa makanan untuk kandang maggot, baru kemudian lapor ke Bang Agung.
+
+### Diubah
+- Di dalam game: spanduk dan kerumunan sosialisasi KKN kini menghadap jalan desa, jadi spanduknya terbaca dari jalan. Saat ngobrol dengan Cecep, kamera menyorot dari sisi jalan supaya pemain dan Cecep sama-sama terlihat.
+- Di dalam game: kalau ada warga lain yang sama dekat, misalnya warga yang sedang lewat, orang yang dituju misi didahulukan saat menekan F atau Aksi.
+- Di dalam game: tombol Perkecil di layar penuh HP pindah ke menu jeda. Menekannya keluar dari layar penuh dan langsung lanjut jalan.
+
+### Diperbaiki
+- Di dalam game: layar penuh di HP kini benar-benar penuh. Sebelumnya layar game dikunci 16:9, jadi ponsel mendatar menyisakan pita hitam lebar di kiri dan kanan serta bilah bawah. Kini di layar sentuh dan layar pendek, layar game mengisi seluruh layar sampai rasio 2,4:1, tanpa bingkai dan bilah bawah, dan menghormati area aman poni ponsel.
+- Di halaman game: saat ponsel mendatar dan tidak dalam layar penuh, layar game tidak lagi mengecil sampai selebar ibu jari.
+
 ## [0.22.0] - 2026-12-11
 ### Ditambahkan
 - Di dalam game: sepuluh misi berantai. Bang Agung, Menteri Sosial Masyarakat KM-ITERA, berdiri di depan gubuk dekat titik awal dan memberi arahan: sowan ke Pak Kades di balai desa, lalu Pak Kades meminta tolong membantu Lek Dodo yang memancing di tepi kolam bioflok. Setelah panen lele bersama Lek Dodo, misi mengikuti putaran zero waste sampai penjualan: pilah sampah bersama Mbak Rina, cek air kolam bersama Mang Udin, ikuti airnya ke rak hidroponik Pak Haris, tanya Pak Joko soal listrik surya, mampir ke dapur KWT Bu Siti, jual lele di lapak desa atau Kopdes, lalu lapor ke Bang Agung. Warga yang dituju punya obrolan khusus yang menyambung ke tujuan berikutnya.
