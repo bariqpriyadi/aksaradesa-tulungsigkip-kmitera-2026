@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.20.0] - 2026-12-11
+### Ditambahkan
+- Di dalam game: mading desa di sebelah barat kandang maggot, papan kayu beratap yang ditempeli poster Pilah Sampah bergambar. Dekati lalu tekan F atau Aksi, atau ketuk papannya: tokoh menepi ke samping, kamera meluncur ke depan papan, lalu poster terbuka sebagai kartu tutorial bergaya kertas tempel dengan infografis tiga wadah, contoh sampahnya, dan cara main. Tekan F, Esc, atau Tutup untuk kembali jalan. Gambar di poster dirender dari model 3D yang sama dengan di meja pilah, jadi pemain bisa belajar memilah sebelum ngobrol dengan Mbak Rina.
+
 ## [0.19.1] - 2026-12-11
 ### Diubah
 - Di dalam game: tabel Pilah Sampah di kartu pembuka diganti infografis bergambar. Tiap kolom menampilkan gambar wadahnya (peti maggot, tong bank sampah, tong residu), nama dan keterangan singkatnya, lalu empat contoh sampah lengkap dengan gambarnya. Gambar dirender sekali dari model 3D yang sama dengan di meja, jadi bentuk dan warnanya cocok dengan yang dimainkan. Di layar pendek, misalnya ponsel mendatar, ukurannya dikecilkan otomatis supaya muat tanpa digulir, dan judul di belakang kartu disembunyikan agar tidak bertumpuk.

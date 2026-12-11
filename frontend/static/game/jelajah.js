@@ -335,6 +335,14 @@ function pilahTable(){
 /* Kartu pembuka Pilah dikecilkan bertahap sampai muat di layar yang pendek, misalnya ponsel mendatar */
 function fitOv(){if(ovEl.hidden||!ovEl.classList.contains('pilah'))return;let k=1;ovEl.style.setProperty('--k',k);
   while(ovEl.scrollHeight>ovEl.clientHeight+1&&k>.45){k-=.05;ovEl.style.setProperty('--k',k.toFixed(2))}}
+/* Mading desa: kamera mendekat ke papan, lalu posternya terbuka sebagai kertas tutorial Pilah Sampah */
+let madT=0;
+function openMading(){if(rphase!=='jalan'||!W)return;rphase='mading';madT=0;W.madingStart();ov(null);sfx('open');live.textContent='Membaca mading desa: cara memilah sampah.'}
+function showMading(){
+  ov(`<div class="paper"><b>Mading desa</b><p class="lead">Pilah sampah dari sumbernya. Coba langsung di kandang maggot bersama Mbak Rina.</p>${pilahTable()}`+
+    `<p class="how"><strong>Cara main</strong> Ketuk lajur, atau panah kiri dan kanan lalu spasi. Salah wadah memunculkan kartu fakta singkat.</p></div>`+
+    `<div class="row"><button data-act="tutup-mading">Tutup</button></div>`,true,'pilah mading');fitOv();focusScreen()}
+function closeMading(){if(rphase!=='mading')return;rphase='jalan';ov(null);sfx('swish');focusScreen()}
 const BTN_GO='<div class="row"><button data-act="main">Mulai</button><button class="alt" data-act="kembali">Kembali</button></div>';
 const BTN_END='<div class="row"><button data-act="main">Main lagi</button><button class="alt" data-act="kembali">Kembali jelajah</button></div>';
 function enterGame(id){mode=id;gphase='ready';G().reset();setSong(id);ov(INTRO[id]()+BTN_GO,id==='pilah',id==='pilah'?'pilah':'');fitOv();focusScreen()}
@@ -406,14 +414,14 @@ ovEl.addEventListener('click',e=>{if(e.target.id==='bigmap'){e.stopPropagation()
   const b=e.target.closest('button');if(!b)return;e.stopPropagation();
   if(b.dataset.tg){toggle(b.dataset.tg);return}
   const a=b.dataset.act;
-  if(a==='buka'){if(introSeen)toTitle();else startIntro()}else if(a==='lewati-intro')endIntro();else if(a==='peta')openMap();else if(a==='tutup-peta')closeMap();
+  if(a==='buka'){if(introSeen)toTitle();else startIntro()}else if(a==='lewati-intro')endIntro();else if(a==='peta')openMap();else if(a==='tutup-peta')closeMap();else if(a==='tutup-mading')closeMading();
   else if(a==='jalan')startWalk();else if(a==='prev')pickAvatar(store.avatar-1);else if(a==='next')pickAvatar(store.avatar+1);else if(a==='main')startGame();else if(a==='kembali')backToWalk();else if(a==='lanjut')resume();else if(a==='keluar')quitGame();else if(a==='keluar-game')exitGame();else if(a==='main-lagi')playAgain();else if(a==='menu')toTitle();else if(a==='tutup')closeCard();else if(a==='bungkus')bungkus(b.dataset.v)});
 ovEl.addEventListener('pointerdown',e=>e.stopPropagation());
 
 for(const id of ['#mus','#sfxb','#pix'])$(id).addEventListener('click',e=>toggle(e.currentTarget.dataset.tg));
 function pressA(){
   if(mode!=='jelajah'){if(gphase==='play')G().a();else if(gphase==='pause')resume();else startGame();return}
-  if(rphase==='title')startWalk();else if(rphase==='jalan'){const t=W&&W.near();if(t){if(t.cat)W.pet();else talkTo(t)}}else if(rphase==='bicara')talkStep();else if(rphase==='kartu'){if(!lapak)closeCard()}else if(rphase==='jeda')resume();else if(rphase==='peta')closeMap();else if(rphase==='intro')endIntro();
+  if(rphase==='title')startWalk();else if(rphase==='jalan'){const t=W&&W.near();if(t){if(t.cat)W.pet();else if(t.mading)openMading();else talkTo(t)}}else if(rphase==='mading')closeMading();else if(rphase==='bicara')talkStep();else if(rphase==='kartu'){if(!lapak)closeCard()}else if(rphase==='jeda')resume();else if(rphase==='peta')closeMap();else if(rphase==='intro')endIntro();
 }
 $('#bA').addEventListener('click',e=>{e.stopPropagation();pressA()});
 const pbEl=$('#pb');pbEl.addEventListener('click',e=>{e.stopPropagation();pause()});pbEl.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -431,6 +439,7 @@ window.addEventListener('keydown',e=>{
   if(!inView)return;
   if(rphase==='peta'&&/^(KeyM|Escape|KeyP)$/.test(e.code)){closeMap();e.preventDefault();return}
   if(rphase==='intro'&&/^(Space|Enter|Escape)$/.test(e.code)){endIntro();e.preventDefault();return}
+  if(rphase==='mading'&&/^(Space|Enter|Escape|KeyF|KeyP)$/.test(e.code)){closeMading();e.preventDefault();return}
   if(e.target.closest&&e.target.closest('button,a,input,select'))return;
   if(mode==='jelajah'&&rphase==='jalan'&&e.code==='KeyM'){openMap();e.preventDefault();return}
   if(mode==='jelajah'&&rphase==='title'&&/^(ArrowLeft|ArrowRight|KeyA|KeyD)$/.test(e.code)){pickAvatar(store.avatar+(/Left|KeyA/.test(e.code)?-1:1));e.preventDefault();return}
@@ -742,6 +751,33 @@ function buildWorld(){
   add(mesh(new T3.CylinderGeometry(.4,.34,.7,7),0xe8e4da,-20.6,.35,-6.7));add(mesh(new T3.CylinderGeometry(.41,.41,.08,7),0x2f69a8,-20.6,.45,-6.7));
   add(mesh(new T3.CylinderGeometry(.4,.36,.7,7),0x6f7775,-19.5,.35,-6.7));
   B(-22.2,-7.1,-19.1,-6.3);
+  /* Mading desa di samping kandang maggot: poster pilah sampah. Didekati lalu F, kamera mendekat dan posternya terbuka sebagai tutorial */
+  const MD={x:-24.6,z:-5.9,ry:.45,y:1.42,name:'Mading desa',mading:1};MD.nx=Math.sin(MD.ry);MD.nz=Math.cos(MD.ry);
+  {const g=new T3.Group();g.position.set(MD.x,0,MD.z);g.rotation.y=MD.ry;
+   for(const x of [-1.02,1.02])g.add(mesh(box(.12,2.1,.12),0x6b4a2b,x,1.05,0));
+   g.add(mesh(box(2.18,1.44,.08),0x7a5530,0,MD.y,0));
+   const rf=mesh(box(2.56,.07,.6),0x6e3a2c,0,2.18,.05);rf.rotation.x=.2;g.add(rf);
+   const cv=document.createElement('canvas');cv.width=192;cv.height=128;MD.cv=cv;MD.tex=new T3.CanvasTexture(cv);MD.tex.magFilter=T3.NearestFilter;
+   const pm=new T3.Mesh(new T3.PlaneGeometry(1.98,1.28),new T3.MeshBasicMaterial({map:MD.tex}));pm.position.set(0,MD.y,.045);g.add(pm);
+   MD.g=add(g);oc(g.children[2]);
+   for(const t of [-.95,0,.95])C(MD.x+Math.cos(MD.ry)*t,MD.z-Math.sin(MD.ry)*t,.2);
+   mr(MD.x-.9,MD.z-.25,MD.x+.9,MD.z+.25,'#7a5530')}
+  /* Poster: judul, tiga wadah, dan contoh sampahnya. Gambar menyusul setelah tempat pilah sampah selesai dibuat */
+  let madIm=null;
+  const drawPoster=()=>{const g=MD.cv.getContext('2d'),Wd=192,Ht=128;g.imageSmoothingEnabled=false;
+    g.fillStyle='#F5F4EF';g.fillRect(0,0,Wd,Ht);g.fillStyle='#1E5B3A';g.fillRect(0,0,Wd,15);
+    g.font='8px "Press Start 2P",monospace';g.textAlign='center';g.textBaseline='top';g.fillStyle='#F5F4EF';g.fillText('PILAH SAMPAH',Wd/2,4);
+    const cols=[0x7a5530,0xe8e4da,0x6f7775];
+    for(let i=0;i<3;i++){const x0=i*64;g.fillStyle='#cfccc0';if(i)g.fillRect(x0,19,1,Ht-23);
+      if(madIm&&madIm.bins[i])g.drawImage(madIm.bins[i],x0+18,16,28,28);else{g.fillStyle='#'+cols[i].toString(16).padStart(6,'0');g.fillRect(x0+22,22,20,18)}
+      g.fillStyle='#1E5B3A';g.font='bold 8px Poppins,sans-serif';g.fillText(BINS[i],x0+32,45);g.fillRect(x0+6,56,52,1);
+      ITEMS.filter(it=>it.b===i).forEach((it,j)=>{const k=ITEMS.indexOf(it),x=x0+7+(j%2)*26,y=60+Math.floor(j/2)*32;
+        if(madIm&&madIm.items[k])g.drawImage(madIm.items[k],x,y,24,24);else{g.fillStyle='#d8d4c6';g.fillRect(x+4,y+6,16,12)}})}
+    g.fillStyle='#b3352a';for(const x of [6,Wd-9])g.fillRect(x,18,3,3);
+    MD.tex.needsUpdate=true};
+  drawPoster();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawPoster);
+  const madingArt=th=>{if(!th||!th.items.length)return;const all=[...th.bins,...th.items],ims=all.map(u=>{const im=new Image();im.src=u;return im});let n=0;
+    ims.forEach(im=>{const done=()=>{if(++n===ims.length){madIm={bins:ims.slice(0,3),items:ims.slice(3)};drawPoster()}};if(im.complete)done();else{im.onload=done;im.onerror=done}})};
 
   /* Panel surya */
   const pt=tex(8,4,g=>{g.fillStyle='#23344a';g.fillRect(0,0,8,4);g.fillStyle='#3f5876';for(let x=0;x<8;x+=2)g.fillRect(x,0,1,4);g.fillRect(0,2,8,1)});pt.repeat.set(2,2);
@@ -1018,6 +1054,7 @@ function buildWorld(){
   const ray=new T3.Raycaster(),gplane=new T3.Plane(new T3.Vector3(0,1,0),0),hit=new T3.Vector3(),ndc=new T3.Vector2();
   function tap(e){const b=glc.getBoundingClientRect();ndc.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height*2-1));ray.setFromCamera(ndc,cam);
     if(ray.intersectObject(cat.g,true).length){if(cat===nearT)pet();else{tx=cat.x;tz=cat.z}return}
+    if(ray.intersectObject(MD.g,true).length){if(MD===nearT)openMading();else{tx=MD.x+MD.nx*1.2;tz=MD.z+MD.nz*1.2}return}
     for(const t of talkers)if(ray.intersectObject(t.o.kid,true).length){if(t===nearT)talkTo(t);else{tx=t.x;tz=t.z}return}
     if(ray.ray.intersectPlane(gplane,hit)){tx=hit.x;tz=hit.z}}
   const inside=()=>me.position.x>-16&&me.position.x<10&&me.position.z>-18&&me.position.z<-1;
@@ -1052,6 +1089,7 @@ function buildWorld(){
     if(land>0){land=Math.max(0,land-dt);const q=Math.sin(land/.18*Math.PI)*.16;me.scale.set(1+q*.5,1-q,1+q*.5)}else if(me.scale.y!==1)me.scale.set(1,1,1);
     nearT=null;let bd=9;for(const t of talkers){const d=Math.hypot(t.x-me.position.x,t.z-me.position.z);if(d<(t.post?2.6:1.8)&&d<bd){bd=d;nearT=t}}
     {const d=Math.hypot(cat.x-me.position.x,cat.z-me.position.z);if(d<1.5&&d<bd){bd=d;nearT=cat}}
+    {const d=Math.hypot(MD.x-me.position.x,MD.z-me.position.z);if(d<2.1&&d<bd){bd=d;nearT=MD}}
     const talking=talk?talk.t:null,line=talk?talk.lines[talk.i]:null,typing=line&&talk.n<line[1].length;
     /* Warga memanggil minta bantuan: balon teks di atas kepala, paling banyak dua sekaligus */
     const calling=rphase==='jalan';let nb=0;
@@ -1118,6 +1156,9 @@ function buildWorld(){
     /* Kamera: putar di judul, dekat saat ngobrol, selebihnya bebas */
     const p=me.position;
     if(rphase==='title'||rphase==='muat'||rphase==='intro'){orbit+=dt*.3;const ya=Math.sin(orbit)*.9;camPos.set(p.x+Math.sin(ya)*6.2,2.9,p.z+Math.cos(ya)*6.2);look.set(p.x,.15,p.z);turn(me,ya,dt*4)}
+    /* Mading: tokoh menepi ke sisi barat papan (menjauh dari Mbak Rina), kamera meluncur ke depan papan */
+    else if(rphase==='mading'){const dx=MD.sx-p.x,dz=MD.sz-p.z,d=Math.hypot(dx,dz);if(d>.04){const st=Math.min(d,dt*3.2);p.x+=dx/d*st;p.z+=dz/d*st;walkPh+=dt*16}
+      turn(me,Math.atan2(MD.x-p.x,MD.z-p.z),dt*8);camPos.set(MD.x+MD.nx*2.25,MD.y+.05,MD.z+MD.nz*2.25);look.set(MD.x,MD.y,MD.z)}
     /* Sosialisasi KKN: kamera dari arah jalan supaya spanduk dan kerumunan terlihat, tidak masuk ke tengah kerumunan */
     else if(talking&&talking.id==='kkn'){const mx=(p.x+talking.x)/2,mz=(p.z+talking.z)/2;camPos.set(mx+(p.x-talking.x)*.4,2.7,mz+5.6);look.set(mx,1.2,mz-.6)}
     else if(talking){const mx=(p.x+talking.x)/2,mz=(p.z+talking.z)/2,a=Math.atan2(talking.x-p.x,talking.z-p.z),dy=v=>Math.abs(Math.atan2(Math.sin(v-camS.yaw),Math.cos(v-camS.yaw)));
@@ -1127,7 +1168,7 @@ function buildWorld(){
       let yw=y1;if(f1<1){ocB.set(mx+Math.sin(y2)*5.6,2.3,mz+Math.cos(y2)*5.6);if(clearFrac(ocA,ocB)>f1)yw=y2}
       camPos.set(mx+Math.sin(yw)*5.6,2.3,mz+Math.cos(yw)*5.6);look.set(mx,.45,mz);unblock(ocA,camPos)}
     else{const cp=Math.cos(camS.pitch);camPos.set(p.x+Math.sin(camS.yaw)*cp*camS.dist,Math.sin(camS.pitch)*camS.dist+.6,p.z+Math.cos(camS.yaw)*cp*camS.dist);look.set(p.x,1,p.z);ocA.set(p.x,1.1,p.z);unblock(ocA,camPos)}
-    const k=Math.min(1,dt*(rphase==='title'?3:7));cam.position.lerp(camPos,k);lookCur.lerp(look,k);cam.lookAt(lookCur);
+    const k=Math.min(1,dt*(rphase==='title'?3:rphase==='mading'?3.4:7));cam.position.lerp(camPos,k);lookCur.lerp(look,k);cam.lookAt(lookCur);
     sun.position.set(p.x-14,26,p.z+10);sun.target.position.set(p.x,0,p.z);
   }
   const pv=new T3.Vector3();
@@ -1140,7 +1181,10 @@ function buildWorld(){
     if(meBub)o.push({x:me.position.x,y:me.position.y+1.95,z:me.position.z,txt:meBub.txt,t:meBub.t,me:1});
     return o};
   return {scene,cam,sun,update,tap,setAvatar,jump,air:()=>air,near:()=>nearT,pos:()=>me.position,place:(x,z)=>{me.position.set(x,0,z);lookCur.set(x,1,z);cam.position.set(x,10.5,z+11)},ponds,
-    map:MAP,trees:treeXZ,cars,talkers,facing:()=>me.rotation.y,hum:()=>humLv,proj,bubbles,pet,cat:()=>cat,hearts:()=>hearts};
+    map:MAP,trees:treeXZ,cars,talkers,facing:()=>me.rotation.y,hum:()=>humLv,proj,bubbles,pet,cat:()=>cat,hearts:()=>hearts,madingArt,
+    /* titik menepi: di samping papan, tetap di sisi tempat tokoh berdiri */
+    madingStart(){const p=me.position,lx=Math.cos(MD.ry),lz=-Math.sin(MD.ry),rx=p.x-MD.x,rz=p.z-MD.z,lo=rx*lx+rz*lz,no=rx*MD.nx+rz*MD.nz,
+      l2=Math.min(lo,-1.45),n2=clamp(no,.75,1.5);MD.sx=MD.x+lx*l2+MD.nx*n2;MD.sz=MD.z+lz*l2+MD.nz*n2;tx=null}};
 }
 
 /* Minigame Tangkap Lele */
@@ -1648,7 +1692,7 @@ function drawHud(){
     icon(hx,'lele',padL,7);txt(String(store.lele),padL+15,6,8);icon(hx,'pakan',padL+1,20);txt(String(store.pakan),padL+15,18,8);icon(hx,'koin',padL+2,31);txt(String(store.koin),padL+15,30,8,'#B9DB8F');
     minimap();
     const t=W.near();
-    if(t&&rphase==='jalan'){const l2=(touchOn?'Aksi':'F')+(t.cat?': elus':': ngobrol'),w=Math.max(t.name.length,l2.length)*8+20;hx.fillStyle='rgba(14,20,17,.8)';hx.fillRect((HW-w)/2,4,w,30);txt(t.name,HW/2,9,8,'#F5F4EF','center');txt(l2,HW/2,22,8,'#B9DB8F','center')}
+    if(t&&rphase==='jalan'){const l2=(touchOn?'Aksi':'F')+(t.cat?': elus':t.mading?': baca':': ngobrol'),w=Math.max(t.name.length,l2.length)*8+20;hx.fillStyle='rgba(14,20,17,.8)';hx.fillRect((HW-w)/2,4,w,30);txt(t.name,HW/2,9,8,'#F5F4EF','center');txt(l2,HW/2,22,8,'#B9DB8F','center')}
     if(toast&&rphase==='jalan'){const w=toast.txt.length*8+16;hx.globalAlpha=Math.min(1,toast.t*2);hx.fillStyle='rgba(14,20,17,.8)';hx.fillRect((HW-w)/2,40,w,18);txt(toast.txt,HW/2,45,8,'#B9DB8F','center');hx.globalAlpha=1}
     return;
   }
@@ -1675,6 +1719,7 @@ function frame(now){
   if(!inView||document.hidden){hum(0);return}
   clock+=dt;if(toast){toast.t-=dt;if(toast.t<=0)toast=null}
   if(intro){intro.t+=dt;if(intro.t>=INTRO_END)endIntro()}
+  if(rphase==='mading'&&madT>=0){madT+=dt;if(madT>.75){madT=-1;showMading()}}
   if(mode!=='jelajah'&&gphase==='play'){timeLeft-=dt;const s=Math.ceil(timeLeft);if(s<=5&&s!==lastSec&&s>0){lastSec=s;sfx('tick')}if(timeLeft<=0)endGame()}
   if(R&&W&&L&&P&&rphase==='intro'&&mode==='jelajah')hum(0);
   else if(R&&W&&L&&P){
@@ -1730,6 +1775,7 @@ async function start(data){
     L=buildLele();setLoad(.7,'Menyiapkan tempat pilah sampah');await nap(30);
     P=buildPilah();fitRes();setPix(typeof data.pixel==='boolean'?data.pixel:store.pixel);setLoad(.85,'Memanaskan grafis');await nap(30);
     for(const s of [W,L,P])R.compile(s.scene,s.cam);
+    try{W.madingArt(P.thumbs())}catch(e){}
   }catch(e){R=W=L=P=null;console.error(e)}}
   else setPix(store.pixel);
   if(!W){ov(null);const d=document.createElement('div');d.className='nogl';d.textContent='Grafis 3D tidak bisa dimuat di perangkat ini. Rancangan minigame tetap bisa dibaca di bawah.';screen.appendChild(d);return}

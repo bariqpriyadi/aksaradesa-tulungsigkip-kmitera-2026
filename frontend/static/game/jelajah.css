@@ -87,6 +87,17 @@ html.fsdoc,html.fsdoc body{overflow:hidden}
 .jts .ov .pcol ul{grid-template-columns:1fr 1fr;gap:calc(.8cqw*var(--k,1)) calc(.6cqw*var(--k,1));width:100%}
 .jts .ov .pcol li{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:calc(clamp(9px,2.3cqw,15px)*var(--k,1));line-height:1.15}
 .jts .ov .pcol li img{width:calc(clamp(26px,7cqw,60px)*var(--k,1));height:auto;image-rendering:pixelated}
+.jts .ov.mading{background:rgba(14,20,17,.5)}
+.jts .ov.mading .paper{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(1.3cqw*var(--k,1));max-width:min(100%,64em);padding:calc(2.2cqw*var(--k,1)) calc(2.8cqw*var(--k,1));background:var(--kertas);color:var(--tinta);border-radius:3px;box-shadow:0 0 0 calc(1cqw*var(--k,1)) #7a5530,0 calc(1.4cqw*var(--k,1)) 0 calc(1cqw*var(--k,1)) rgba(14,20,17,.35)}
+.jts .ov.mading .paper::before,.jts .ov.mading .paper::after{content:"";position:absolute;top:calc(1cqw*var(--k,1));width:calc(1.4cqw*var(--k,1));height:calc(1.4cqw*var(--k,1));border-radius:50%;background:#b3352a;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.jts .ov.mading .paper::before{left:calc(1.2cqw*var(--k,1))}.jts .ov.mading .paper::after{right:calc(1.2cqw*var(--k,1))}
+.jts .ov.mading .paper b,.jts .ov.mading .phead strong,.jts .ov.mading .how strong{color:#1E5B3A}
+.jts .ov.mading .paper b{margin:0;font-size:calc(clamp(11px,3.6cqw,18px)*var(--k,1))}
+.jts .ov.mading .row button{padding-top:calc(1.6cqw*var(--k,1));padding-bottom:calc(1.6cqw*var(--k,1))}
+.jts .ov.mading .phead{border-bottom-color:#1E5B3A}
+.jts .ov.mading .pcol+.pcol{border-left-color:rgba(30,91,58,.3)}
+.jts .ov.mading .lead,.jts .ov.mading .how{max-width:46em;font-size:calc(clamp(9px,2.2cqw,15px)*var(--k,1));line-height:1.3}
+.jts .ov.mading .how strong{margin-right:.5em;font:400 calc(clamp(8px,1.9cqw,13px)*var(--k,1)) "Press Start 2P",monospace}
 .jts .ov a{color:var(--pucuk)}
 .jts .ov button,.jts .ov a.alt{flex:none;min-height:44px;padding:2.4cqw 3.6cqw;border:0;border-radius:6px;background:var(--pucuk);color:var(--tinta);font:clamp(10px,2.6cqw,14px) "Press Start 2P",monospace;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 .jts .ov .alt,.jts .ov a.alt{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:transparent;color:var(--kertas);box-shadow:inset 0 0 0 2px var(--pucuk)}
