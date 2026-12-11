@@ -482,26 +482,35 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .split-media-text p { margin-top: 1.25rem; max-width: 52ch; }
 .split-media-text .btn { margin-top: 2rem; }
 
-.people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 1.25rem; margin-top: 2.5rem; }
+.people { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.25rem; margin-block: 2.5rem -2.5rem; }
 .people-preview { margin-top: 0; }
-@media (min-width: 56em) { .people { grid-template-columns: repeat(4, 1fr); gap: 3rem 1.5rem; } }
+.person { margin-bottom: 2.5rem; }
+@media (min-width: 56em) {
+  .people { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 1.5rem; margin-bottom: -3rem; }
+  .person { margin-bottom: 3rem; }
+}
+/* Cards in one row share their rows (photo, name, role, jabatan, unit), so a name that wraps
+   to two lines does not push that card's role below its neighbours'. */
+@supports (grid-template-rows: subgrid) {
+  .person { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .person-pos { grid-row: 4; }
+  .person-unit { grid-row: 5; }
+}
 .person-photo { aspect-ratio: 3 / 4; background: var(--sand); }
 .portrait span { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 600; color: var(--green); max-width: none; }
 .person h3 { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.35; letter-spacing: 0; }
 .person-role { margin-top: .25rem; font-size: .9375rem; font-weight: 500; color: var(--green); }
 .person-pos { font-size: .875rem; font-weight: 500; color: var(--ink); }
 .person-unit { font-size: .875rem; color: var(--ink-soft); }
-/* Personalia page: headings, cards and an unfilled last row are all centred. */
+/* Personalia page: headings and cards are centred, and a short row of cards stands in the middle. */
 .people-group { text-align: center; }
-.people-group .people { display: flex; flex-wrap: wrap; justify-content: center; }
-.people-group .person { flex: 0 0 calc((100% - 1.25rem) / 2); }
-@media (min-width: 56em) { .people-group .person { flex-basis: calc((100% - 3 * 1.5rem) / 4); } }
 /* The lead (ketua, koordinator) has a row of its own on small screens. On wide screens it
    stands in the middle of a row of three, or alone above a larger group. */
-.people-lead-mid .person-lead, .people-lead-top .person-lead { order: -1; margin-inline: calc(25% + .3125rem); }
+.people-lead-mid .person-lead, .people-lead-top .person-lead { order: -1; grid-column: 1 / -1; justify-self: center; width: calc((100% - 1.25rem) / 2); }
 @media (min-width: 56em) {
-  .people-lead-mid .person-lead { order: 0; margin-inline: 0; }
-  .people-lead-top .person-lead { margin-inline: calc((100% - (100% - 3 * 1.5rem) / 4) / 2); }
+  .people-group .people { grid-template-columns: repeat(auto-fit, calc((100% - 3 * 1.5rem) / 4)); justify-content: center; }
+  .people-lead-mid .person-lead { order: 0; grid-column: auto; width: auto; }
+  .people-lead-top .person-lead { width: calc((100% - 3 * 1.5rem) / 4); }
 }
 
 .partners { display: grid; gap: 0; margin-top: 2.5rem; }

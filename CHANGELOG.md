@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.15.1] - 2026-12-11
+### Diperbaiki
+- Kartu personalia dalam satu baris kini sejajar: peran (Ketua atau Anggota Pelaksana), jabatan, dan program studi mulai di ketinggian yang sama walaupun nama salah satu dosen atau mahasiswa terlipat menjadi dua baris. Daftar personalia memakai grid dengan subgrid; ketua tetap di tengah barisan tiga dosen, dan di layar kecil tetap punya baris sendiri.
+
 ## [0.15.0] - 2026-12-11
 ### Ditambahkan
 - Foto ketiga dosen pelaksana di halaman Personalia, diambil dari situs resmi ITERA dan Program Studi Teknik Elektro ITERA, dipotong menjadi potret lalu disimpan sebagai WebP tanpa metadata.
