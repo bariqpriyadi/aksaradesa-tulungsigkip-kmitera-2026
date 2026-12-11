@@ -75,12 +75,18 @@ html.fsdoc,html.fsdoc body{overflow:hidden}
 .jts .ov b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(11px,3.6cqw,18px);color:var(--pucuk);display:block;margin-bottom:1.5cqw}
 .jts .ov ul{list-style:none;padding:0;margin:0;display:grid;gap:1cqw}
 .jts .ov .row{display:flex;gap:2.4cqw;flex-wrap:wrap;justify-content:center}
-.jts .ov.pilah{overflow:auto;gap:2cqw;justify-content:safe center}
-.jts .ov .pt{width:auto;border-collapse:collapse;font-size:clamp(10px,2.7cqw,18px);line-height:1.25;text-align:left}
-.jts .ov .pt th{padding:0 2.2cqw 1.2cqw;border-bottom:2px solid var(--pucuk);color:var(--pucuk);font:clamp(9px,2.2cqw,14px)/1.3 "Press Start 2P",monospace;vertical-align:bottom}
-.jts .ov .pt th small{display:block;margin-top:.6cqw;color:var(--kertas);font:clamp(10px,2.3cqw,15px)/1.2 "Pixelify Sans",Poppins,sans-serif}
-.jts .ov .pt td{padding:.9cqw 2.2cqw;border-bottom:1px solid rgba(185,219,143,.2);vertical-align:top;white-space:nowrap}
-.jts .ov .pt th+th,.jts .ov .pt td+td{border-left:1px solid rgba(185,219,143,.35)}
+.jts .ov.pilah{overflow:auto;gap:calc(2cqw*var(--k,1));justify-content:safe center}
+.jts .ov.pilah b{margin-bottom:0}
+.jts .ov .pinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,60em)}
+.jts .ov .pcol{display:flex;flex-direction:column;align-items:center;gap:calc(1.2cqw*var(--k,1));padding:0 calc(1.2cqw*var(--k,1))}
+.jts .ov .pcol+.pcol{border-left:1px solid rgba(185,219,143,.35)}
+.jts .ov .phead{display:flex;flex-direction:column;align-items:center;gap:calc(.4cqw*var(--k,1));width:100%;padding-bottom:calc(1cqw*var(--k,1));border-bottom:2px solid var(--pucuk);line-height:1.15}
+.jts .ov .phead img{width:calc(clamp(34px,9cqw,76px)*var(--k,1));height:auto;image-rendering:pixelated}
+.jts .ov .phead strong{color:var(--pucuk);font:400 calc(clamp(8px,2cqw,14px)*var(--k,1))/1.3 "Press Start 2P",monospace}
+.jts .ov .phead small{font-size:calc(clamp(9px,2.2cqw,15px)*var(--k,1))}
+.jts .ov .pcol ul{grid-template-columns:1fr 1fr;gap:calc(.8cqw*var(--k,1)) calc(.6cqw*var(--k,1));width:100%}
+.jts .ov .pcol li{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:calc(clamp(9px,2.3cqw,15px)*var(--k,1));line-height:1.15}
+.jts .ov .pcol li img{width:calc(clamp(26px,7cqw,60px)*var(--k,1));height:auto;image-rendering:pixelated}
 .jts .ov a{color:var(--pucuk)}
 .jts .ov button,.jts .ov a.alt{flex:none;min-height:44px;padding:2.4cqw 3.6cqw;border:0;border-radius:6px;background:var(--pucuk);color:var(--tinta);font:clamp(10px,2.6cqw,14px) "Press Start 2P",monospace;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 .jts .ov .alt,.jts .ov a.alt{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:transparent;color:var(--kertas);box-shadow:inset 0 0 0 2px var(--pucuk)}

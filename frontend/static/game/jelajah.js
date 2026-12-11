@@ -212,7 +212,7 @@ function setPix(on){store.pixel=on;save();syncTog('pix',on);resize()}
 
 function ov(html,full,cls){
   if(!html){ovEl.hidden=true;ovEl.innerHTML='';return}
-  ovEl.hidden=false;ovEl.className='ov'+(full?' full':'')+(cls?' '+cls:'');ovEl.innerHTML=html;
+  ovEl.hidden=false;ovEl.className='ov'+(full?' full':'')+(cls?' '+cls:'');ovEl.style.removeProperty('--k');ovEl.innerHTML=html;
 }
 const fmt=n=>n.toLocaleString('id-ID',{maximumFractionDigits:1});
 const say=(t,s)=>{toast={t:s||2.6,txt:t}};
@@ -323,16 +323,21 @@ const INTRO={
   lele:()=>`<p>Serok lele besar saat muncul ke permukaan. Biarkan yang kecil tumbuh.${store.pakan>=PAKAN?' Pakan maggot cukup: lele besar lebih banyak.':''}</p>`,
   pilah:()=>'<b>Ke wadah mana?</b>'+pilahTable()
 };
-/* Tabel contekan Pilah Sampah, disusun dari ITEMS supaya selalu sama dengan sampah di dalam game */
+/* Infografis Pilah Sampah: tiap wadah dengan gambar dan contoh sampahnya. Gambar dibuat dari model 3D yang sama dengan di meja,
+   dan daftar disusun dari ITEMS, jadi isinya selalu cocok dengan game */
 const BIN_HINT=['sisa makanan','laku dijual','tak bisa didaur'];
 function pilahTable(){
-  const c=BINS.map((_,b)=>ITEMS.filter(i=>i.b===b).map(i=>i.n)),n=Math.max(...c.map(a=>a.length));
-  return `<table class="pt" aria-label="Sampah dan wadahnya"><thead><tr>${BINS.map((b,i)=>`<th scope="col">${b}<small>${BIN_HINT[i]}</small></th>`).join('')}</tr></thead>`+
-    `<tbody>${Array.from({length:n},(_,r)=>`<tr>${c.map(a=>`<td>${a[r]||''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  let th={items:[],bins:[]};try{if(P&&P.thumbs)th=P.thumbs()}catch(e){}
+  const img=u=>u?`<img src="${u}" alt="" width="64" height="64">`:'';
+  return `<div class="pinfo">${BINS.map((b,i)=>`<div class="pcol"><div class="phead">${img(th.bins[i])}<strong>${b}</strong><small>${BIN_HINT[i]}</small></div>`+
+    `<ul aria-label="Masuk ${b}">${ITEMS.map((it,j)=>it.b===i?`<li>${img(th.items[j])}<span>${it.n}</span></li>`:'').join('')}</ul></div>`).join('')}</div>`;
 }
+/* Kartu pembuka Pilah dikecilkan bertahap sampai muat di layar yang pendek, misalnya ponsel mendatar */
+function fitOv(){if(ovEl.hidden||!ovEl.classList.contains('pilah'))return;let k=1;ovEl.style.setProperty('--k',k);
+  while(ovEl.scrollHeight>ovEl.clientHeight+1&&k>.45){k-=.05;ovEl.style.setProperty('--k',k.toFixed(2))}}
 const BTN_GO='<div class="row"><button data-act="main">Mulai</button><button class="alt" data-act="kembali">Kembali</button></div>';
 const BTN_END='<div class="row"><button data-act="main">Main lagi</button><button class="alt" data-act="kembali">Kembali jelajah</button></div>';
-function enterGame(id){mode=id;gphase='ready';G().reset();setSong(id);ov(INTRO[id]()+BTN_GO,id==='pilah',id==='pilah'?'pilah':'');focusScreen()}
+function enterGame(id){mode=id;gphase='ready';G().reset();setSong(id);ov(INTRO[id]()+BTN_GO,id==='pilah',id==='pilah'?'pilah':'');fitOv();focusScreen()}
 function startGame(){
   audioInit();musicStart();setSong(mode);
   score=0;combo=0;timeLeft=ROUND;lastSec=99;gphase='play';ov(null);
@@ -1348,6 +1353,21 @@ function buildPilah(){
     ()=>{const a=mesh(new T3.CylinderGeometry(.035,.035,.3,5),0xc8372d,0,.15,0),b=mesh(new T3.CylinderGeometry(.035,.035,.3,5),0xf3f3ee,0,.45,0);const g=grp(a,b);g.rotation.z=Math.PI/2;g.position.set(.3,.04,0);return grp(g)},
     ()=>grp(mesh(box(.48,.05,.34),0xd9b23a,0,.025,0),mesh(box(.49,.055,.1),0xc8372d,0,.025,0))
   ];
+  /* Gambar kecil tiap sampah dan wadah untuk infografis kartu pembuka, dirender sekali dari model yang sama */
+  let TH=null;
+  function thumbs(){
+    if(TH)return TH;
+    const S=64,ts=new T3.Scene(),tc=new T3.PerspectiveCamera(28,1,.05,40),rt=new T3.WebGLRenderTarget(S,S),buf=new Uint8Array(S*S*4);
+    ts.add(new T3.HemisphereLight(0xf4f1dc,0x4a5a2a,.85));const dl=new T3.DirectionalLight(0xfff0d0,.85);dl.position.set(-3,6,5);ts.add(dl);
+    const cv=document.createElement('canvas');cv.width=cv.height=S;const cg=cv.getContext('2d'),id=cg.createImageData(S,S);
+    const bb=new T3.Box3(),sp=new T3.Sphere(),dir=new T3.Vector3(.45,1.35,1).normalize(),oc=R.getClearColor(new T3.Color()),oa=R.getClearAlpha();
+    const shot=o=>{ts.add(o);bb.setFromObject(o).getBoundingSphere(sp);
+      tc.position.copy(sp.center).addScaledVector(dir,sp.radius/Math.sin(tc.fov*Math.PI/360)*.86);tc.lookAt(sp.center);
+      R.setRenderTarget(rt);R.setClearColor(0,0);R.clear();R.render(ts,tc);R.readRenderTargetPixels(rt,0,0,S,S,buf);
+      for(let y=0;y<S;y++)id.data.set(buf.subarray((S-1-y)*S*4,(S-y)*S*4),y*S*4);cg.putImageData(id,0,0);ts.remove(o);return cv.toDataURL()};
+    try{TH={items:MK.map(f=>shot(f())),bins:bins.map(b=>{const c=b.clone();c.position.set(0,0,0);c.scale.setScalar(1);return shot(c)})}}
+    catch(e){TH={items:[],bins:[]}}
+    R.setRenderTarget(null);R.setClearColor(oc,oa);rt.dispose();return TH}
   /* Gerak sampah di meja */
   const its=[],cnt=[0,0,0,0],missed=[],pops=[];let nextT=.3,prev=-1,banner=null,pl=0,pr=0,pd=0;
   const v3=new T3.Vector3(),pv=new T3.Vector3();
@@ -1411,7 +1431,7 @@ function buildPilah(){
     const m=[0,0,0];missed.forEach(k=>m[k.b]++);const w=m.indexOf(Math.max(...m));
     return [TIPS[4],TIPS[3],TIPS[1]][w];
   }
-  return {scene,cam,sun,update,reset,a:drop,tap,proj,pops,hud,tip,counts:()=>cnt.slice()};
+  return {scene,cam,sun,update,reset,a:drop,tap,proj,pops,hud,tip,thumbs,counts:()=>cnt.slice()};
 }
 
 /* Layar HUD */
@@ -1634,6 +1654,7 @@ function drawHud(){
   }
   const M=G();if(!M)return;
   if(gphase==='ready'){
+    if(!ovEl.hidden&&ovEl.classList.contains('pilah'))return;
     if(M.hud)M.hud(true);
     txt(mode==='lele'?'Tangkap Lele':'Pilah Sampah',HW/2,12,16,'#F5F4EF','center');
     const b=mode==='lele'?store.best:store.bestPilah;if(b>0)txt('Terbaik '+b,HW/2,34,8,'#B9DB8F','center');return}
@@ -1688,7 +1709,7 @@ function fitRes(){
   for(const s of [W,L,P])if(s){s.cam.aspect=LW/LH;s.cam.updateProjectionMatrix()}
   resize();
 }
-new ResizeObserver(()=>{fitRes();if(!store.pixel)resize();if(rphase==='peta'){mapShape();drawBigMap()}}).observe(screen);
+new ResizeObserver(()=>{fitRes();fitOv();if(!store.pixel)resize();if(rphase==='peta'){mapShape();drawBigMap()}}).observe(screen);
 
 /* Layar muat: bilah kemajuan mengikuti tahap membangun dunia, lalu tombol Main */
 function setLoad(p,msg){const i=$('#lbar i');if(i)i.style.width=Math.round(p*100)+'%';const b=$('#lbar');if(b)b.setAttribute('aria-valuenow',String(Math.round(p*100)));const m=$('#lmsg');if(m)m.textContent=msg}
