@@ -321,11 +321,18 @@ function closeCard(){lapak=null;rphase='jalan';ov(null);focusScreen()}
 /* Alur minigame: siap, main, jeda, selesai */
 const INTRO={
   lele:()=>`<p>Serok lele besar saat muncul ke permukaan. Biarkan yang kecil tumbuh.${store.pakan>=PAKAN?' Pakan maggot cukup: lele besar lebih banyak.':''}</p>`,
-  pilah:()=>'<p>Sisa makanan ke maggot, barang laku ke bank sampah, sisanya residu.</p>'
+  pilah:()=>'<b>Ke wadah mana?</b>'+pilahTable()
 };
+/* Tabel contekan Pilah Sampah, disusun dari ITEMS supaya selalu sama dengan sampah di dalam game */
+const BIN_HINT=['sisa makanan','laku dijual','tak bisa didaur'];
+function pilahTable(){
+  const c=BINS.map((_,b)=>ITEMS.filter(i=>i.b===b).map(i=>i.n)),n=Math.max(...c.map(a=>a.length));
+  return `<table class="pt" aria-label="Sampah dan wadahnya"><thead><tr>${BINS.map((b,i)=>`<th scope="col">${b}<small>${BIN_HINT[i]}</small></th>`).join('')}</tr></thead>`+
+    `<tbody>${Array.from({length:n},(_,r)=>`<tr>${c.map(a=>`<td>${a[r]||''}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
 const BTN_GO='<div class="row"><button data-act="main">Mulai</button><button class="alt" data-act="kembali">Kembali</button></div>';
 const BTN_END='<div class="row"><button data-act="main">Main lagi</button><button class="alt" data-act="kembali">Kembali jelajah</button></div>';
-function enterGame(id){mode=id;gphase='ready';G().reset();setSong(id);ov(INTRO[id]()+BTN_GO);focusScreen()}
+function enterGame(id){mode=id;gphase='ready';G().reset();setSong(id);ov(INTRO[id]()+BTN_GO,id==='pilah',id==='pilah'?'pilah':'');focusScreen()}
 function startGame(){
   audioInit();musicStart();setSong(mode);
   score=0;combo=0;timeLeft=ROUND;lastSec=99;gphase='play';ov(null);
@@ -744,6 +751,8 @@ function buildWorld(){
   const eastClear=[[19,13.5,130,28.5],[38.5,5,49.5,13.6],[49,-11,55,19],[54,6,62.5,14.5],[62.5,6,71,13.6],[70,-3,91,18.5],[35.5,-9.5,50,6.5],[52.5,-4,64.5,7],[34.5,27.5,46,36],[56,27.5,66.5,36],[80.5,27.5,92,36],[92,16,98,30]];
   const inEC=(x,z)=>eastClear.some(([a,b,c,d])=>x>a&&x<c&&z>b&&z<d);
   const walkable=(x,z)=>(Math.abs(x)<36&&Math.abs(z)<26)||(x>33&&x<98&&z>-16&&z<28);
+  /* seberang jalan juga bisa didatangi sampai kaki bukit, jadi pohon di sana ikut padat */
+  const reach=(x,z)=>walkable(x,z)||(x>-36&&x<98&&z>=24&&z<37);
   const trunk=[],crown=[],bt=[],bl=[],pt2=[],pl=[],cas=[],tuft=[];
   const plant=(x,z,i,R)=>{
     const k=R(),s=.8+R()*.8,col=[0x3f7a35,0x4a8a3c,0x356b2e,0x5a9440][i%4];
@@ -755,12 +764,12 @@ function buildWorld(){
     const x=rnd()*92-46,z=rnd()*74-40;if(inClear(x,z))continue;
     const n0=[trunk.length,crown.length,bt.length,bl.length,pt2.length,pl.length],s=plant(x,z,i,rnd);
     if(inEC(x,z)){[trunk,crown,bt,bl,pt2,pl].forEach((a,j)=>{a.length=n0[j]});continue}
-    if(walkable(x,z))C(x,z,.45*s);
+    if(reach(x,z))C(x,z,.45*s);
   }
   const rE=kit(37).rnd;
   for(let i=0;i<240;i++){
     const x=46+rE()*82,z=rE()*76-40;if(inEC(x,z)||(walkable(x,z)&&rE()<.5))continue;
-    const s=plant(x,z,i,rE);if(walkable(x,z))C(x,z,.45*s);
+    const s=plant(x,z,i,rE);if(reach(x,z))C(x,z,.45*s);
   }
   const treeXZ=[...trunk,...bt,...pt2].map(t=>[t[0],t[2]]);
   inst(new T3.CylinderGeometry(.12,.17,1.3,5),0x6b4a2b,trunk);
@@ -998,7 +1007,7 @@ function buildWorld(){
     for(const v of cars)if(v.wait<=0)pushBox(p,pr,v.x-v.len/2,v.z-v.wid/2,v.x+v.len/2,v.z+v.wid/2);
     for(const t of talkers){const dx=p.x-t.x,dz=p.z-t.z,d=Math.hypot(dx,dz),m=.38+pr;if(d<m&&d>1e-4){p.x=t.x+dx/d*m;p.z=t.z+dz/d*m}}
     {const dx=p.x-cat.x,dz=p.z-cat.z,d=Math.hypot(dx,dz),m=.26+pr;if(d<m&&d>1e-4){p.x=cat.x+dx/d*m;p.z=cat.z+dz/d*m}}
-    p.x=Math.max(-34,Math.min(94,p.x));p.z=Math.max(-24,Math.min(26,p.z));
+    p.x=Math.max(-34,Math.min(94,p.x));p.z=Math.max(-24,Math.min(p.x<29?29.5:Math.min(35.5,p.x+.5),p.z));
   };
   const turn=(o,want,k)=>{let d=want-o.rotation.y;d=Math.atan2(Math.sin(d),Math.cos(d));o.rotation.y+=d*Math.min(1,k)};
   const ray=new T3.Raycaster(),gplane=new T3.Plane(new T3.Vector3(0,1,0),0),hit=new T3.Vector3(),ndc=new T3.Vector2();

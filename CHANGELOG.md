@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.19.0] - 2026-12-11
+### Ditambahkan
+- Di dalam game: kartu pembuka Pilah Sampah, yang muncul setelah obrolan dengan warga dan sebelum tombol Mulai, kini berisi tabel ke wadah mana tiap sampah dibuang. Kolomnya Maggot (sisa makanan), Bank sampah (laku dijual), dan Residu (tak bisa didaur), masing-masing dengan empat contoh. Tabel disusun dari daftar sampah di game, jadi selalu sama dengan yang muncul di meja.
+
+### Diperbaiki
+- Di dalam game: dinding tak terlihat di tepi selatan jalan desa dihapus. Seberang jalan kini bisa didatangi sampai kaki bukit, dan pohon di sana ikut padat sehingga tidak bisa ditembus.
+
 ## [0.18.0] - 2026-12-11
 ### Ditambahkan
 - Section game kecil di Beranda, di antara foto kolam dan Produk hasil desa: pita gelap berisi gambar game, judul "Main Jelajah Desa", satu kalimat ajakan, dan tombol Main sekarang ke halaman game. Isinya diatur dari `game` di `beranda.json`; judul kosong menyembunyikannya.
