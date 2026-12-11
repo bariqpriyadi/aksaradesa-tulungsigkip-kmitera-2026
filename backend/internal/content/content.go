@@ -272,8 +272,10 @@ type Person struct {
 	Name  string `json:"name"`
 	Title string `json:"title"` // gelar, e.g. "S.T., M.T."
 	Role  string `json:"role"`
-	Unit  string `json:"unit,omitempty"`
-	Group string `json:"group,omitempty"` // kelompok di halaman personalia, e.g. "Dosen", "Mahasiswa"
+	// Position is the jabatan fungsional or struktural, e.g. "Lektor Kepala".
+	Position string `json:"position,omitempty"`
+	Unit     string `json:"unit,omitempty"`
+	Group    string `json:"group,omitempty"` // kelompok di halaman personalia, e.g. "Dosen", "Mahasiswa"
 	// Lead marks the head of a group (ketua, koordinator): placed in the middle of a row of
 	// three, otherwise on a row of its own above the others.
 	Lead  bool  `json:"lead,omitempty"`

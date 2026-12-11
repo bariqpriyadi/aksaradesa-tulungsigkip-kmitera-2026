@@ -55,6 +55,7 @@
   <div class="person-photo">{{if .Photo.Src}}<img src="{{src .Photo.Src}}" alt="{{.Photo.Alt}}" loading="lazy">{{else}}<div class="ph ph-sand portrait" role="img" aria-label="Foto formal {{.Name}}"><span>{{initials .Name}}</span></div>{{end}}</div>
   <h3>{{.Name}}{{if .Title}}, {{.Title}}{{end}}</h3>
   <p class="person-role">{{.Role}}</p>
+  {{if .Position}}<p class="person-pos">{{.Position}}</p>{{end}}
   {{if .Unit}}<p class="person-unit">{{.Unit}}</p>{{end}}
 </li>
 {{end}}

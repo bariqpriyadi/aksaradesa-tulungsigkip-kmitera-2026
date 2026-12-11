@@ -6,6 +6,16 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.15.0] - 2026-12-11
+### Ditambahkan
+- Foto ketiga dosen pelaksana di halaman Personalia, diambil dari situs resmi ITERA dan Program Studi Teknik Elektro ITERA, dipotong menjadi potret lalu disimpan sebagai WebP tanpa metadata.
+- Kartu personalia punya baris jabatan (field `position`): Lektor Kepala atau Lektor, ditambah jabatan struktural bila ada, misalnya Wakil Rektor Bidang Keuangan dan Umum ITERA.
+
+### Diubah
+- Program studi dosen ditulis lengkap dengan fakultasnya: Teknik Kimia dan Teknik Elektro (Fakultas Teknologi Industri), Perencanaan Wilayah dan Kota (Fakultas Teknologi Infrastruktur dan Kewilayahan).
+- Tombol Pesan di halaman Belanja kini selebar kartu produk di semua ukuran layar.
+- Fungsi inisial potret dipisah dari daftar fungsi template supaya bisa dites langsung.
+
 ## [0.14.0] - 2026-12-11
 ### Ditambahkan
 - Halaman detail Tentang kini terbagi menjadi beberapa band berwarna (putih, hijau, kertas) mengikuti judul bagian, paling banyak empat band per halaman, supaya tidak terasa seperti membaca dokumen. Foto pertama di band tanpa tabel tampil di samping teks dan tetap terlihat saat menggulir.

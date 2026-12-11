@@ -58,28 +58,7 @@ func (a *App) funcs() template.FuncMap {
 		"odd":      func(i int) bool { return i%2 == 1 },
 		"add":      func(a, b int) int { return a + b },
 		"external": func(u string) bool { return strings.HasPrefix(u, "http") },
-		"initials": func(name string) string {
-			// Gelar depan dan singkatan bertitik (Dr., Eng., Ir., M.) dilewati,
-			// supaya "Dr. Eng. Feerzet Achmad" menjadi FA, bukan DE.
-			words := strings.Fields(name)
-			var plain []string
-			for _, w := range words {
-				if !strings.HasSuffix(w, ".") {
-					plain = append(plain, w)
-				}
-			}
-			if len(plain) > 0 {
-				words = plain
-			}
-			var out []rune
-			for _, w := range words {
-				r := []rune(w)
-				if len(r) > 0 && len(out) < 2 {
-					out = append(out, r[0])
-				}
-			}
-			return strings.ToUpper(string(out))
-		},
+		"initials": initials,
 		"dict": func(kv ...any) map[string]any {
 			m := map[string]any{}
 			for i := 0; i+1 < len(kv); i += 2 {
@@ -152,4 +131,28 @@ func (a *App) render(name string, p *Page) ([]byte, error) {
 		return nil, err
 	}
 	return buf.Bytes(), nil
+}
+
+// initials gives the two letters shown on a portrait placeholder.
+func initials(name string) string {
+	// Gelar depan dan singkatan bertitik (Dr., Eng., Ir., M.) dilewati,
+	// supaya "Dr. Eng. Feerzet Achmad" menjadi FA, bukan DE.
+	words := strings.Fields(name)
+	var plain []string
+	for _, w := range words {
+		if !strings.HasSuffix(w, ".") {
+			plain = append(plain, w)
+		}
+	}
+	if len(plain) > 0 {
+		words = plain
+	}
+	var out []rune
+	for _, w := range words {
+		r := []rune(w)
+		if len(r) > 0 && len(out) < 2 {
+			out = append(out, r[0])
+		}
+	}
+	return strings.ToUpper(string(out))
 }

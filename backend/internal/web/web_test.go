@@ -149,13 +149,16 @@ func TestShopToolsAndLinkBlock(t *testing.T) {
 }
 
 func TestInitialsSkipHonorifics(t *testing.T) {
-	body := get(newApp(t, ""), "/2026/tentang/personalia/").Body.String()
-	for _, want := range []string{"<span>FA</span>", "<span>BR</span>", "<span>DC</span>"} {
-		if !strings.Contains(body, want) {
-			t.Errorf("personalia tidak memuat inisial %s", want)
+	for name, want := range map[string]string{"Dr. Eng. Feerzet Achmad": "FA", "Ir. M. Bobby Rahman": "BR", "Dean Corio": "DC"} {
+		if got := initials(name); got != want {
+			t.Errorf("initials(%q) = %q, want %q", name, got, want)
 		}
 	}
-	if strings.Contains(body, "<span>DE</span>") {
-		t.Error("gelar Dr. Eng. masih ikut dihitung sebagai inisial")
+	// Lecturers have photos now; their cards show the picture, not the initials.
+	body := get(newApp(t, ""), "/2026/tentang/personalia/").Body.String()
+	for _, want := range []string{"img/dosen/feerzet-achmad.webp", "img/dosen/dean-corio.webp", "img/dosen/bobby-rahman.webp", `class="person-pos">Lektor Kepala`} {
+		if !strings.Contains(body, want) {
+			t.Errorf("personalia tidak memuat %s", want)
+		}
 	}
 }

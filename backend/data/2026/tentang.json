@@ -793,30 +793,36 @@
           "title": "S.T., M.T.",
           "role": "Ketua Pelaksana",
           "lead": true,
-          "unit": "Teknik Kimia",
+          "position": "Lektor Kepala",
+          "unit": "Program Studi Teknik Kimia, Fakultas Teknologi Industri",
           "group": "Dosen",
           "photo": {
-            "alt": "Foto formal Dr. Eng. Feerzet Achmad"
+            "src": "img/dosen/feerzet-achmad.webp",
+            "alt": "Foto Dr. Eng. Feerzet Achmad"
           }
         },
         {
           "name": "Dean Corio",
           "title": "S.T., M.T.",
           "role": "Anggota Pelaksana",
-          "unit": "Teknik Elektro",
+          "position": "Lektor",
+          "unit": "Program Studi Teknik Elektro, Fakultas Teknologi Industri",
           "group": "Dosen",
           "photo": {
-            "alt": "Foto formal Dean Corio"
+            "src": "img/dosen/dean-corio.webp",
+            "alt": "Foto Dean Corio"
           }
         },
         {
           "name": "Ir. M. Bobby Rahman",
           "title": "S.T., M.Si.(Han), Ph.D.",
           "role": "Anggota Pelaksana",
-          "unit": "Perencanaan Wilayah dan Kota",
+          "position": "Lektor Kepala, Wakil Rektor Bidang Keuangan dan Umum ITERA",
+          "unit": "Program Studi Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan",
           "group": "Dosen",
           "photo": {
-            "alt": "Foto formal Ir. M. Bobby Rahman"
+            "src": "img/dosen/bobby-rahman.webp",
+            "alt": "Foto Ir. M. Bobby Rahman"
           }
         },
         {

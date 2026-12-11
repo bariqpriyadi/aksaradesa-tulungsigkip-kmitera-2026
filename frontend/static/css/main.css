@@ -489,6 +489,7 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .portrait span { font-size: clamp(2rem, 1.5rem + 2vw, 3rem); font-weight: 600; color: var(--green); max-width: none; }
 .person h3 { margin-top: 1rem; font-size: 1.0625rem; line-height: 1.35; letter-spacing: 0; }
 .person-role { margin-top: .25rem; font-size: .9375rem; font-weight: 500; color: var(--green); }
+.person-pos { font-size: .875rem; font-weight: 500; color: var(--ink); }
 .person-unit { font-size: .875rem; color: var(--ink-soft); }
 /* Personalia page: headings, cards and an unfilled last row are all centred. */
 .people-group { text-align: center; }
@@ -908,7 +909,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .shop-source { margin-top: .25rem; color: var(--green); font-size: .9375rem; }
 .shop-price { margin: .5rem 0 1.25rem; font-size: 1.125rem; font-weight: 600; }
 .shop-price span, .pd-price span { font-weight: 400; font-size: .875em; }
-.shop-item .btn { margin-top: auto; align-self: flex-start; }
+.shop-item .btn { margin-top: auto; align-self: stretch; justify-content: center; }
 .shop-note { margin-top: clamp(2rem, 4vw, 3rem); font-size: .9375rem; }
 .pd-info .shop-note { margin-top: 1.5rem; }
 @media (max-width: 47.99em) {
@@ -916,7 +917,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   .shop-search { flex-basis: 100%; }
   .shop-filter { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scrollbar-width: none; }
   .shop-filter button { flex: none; }
-  .shop-item .btn { align-self: stretch; }
   .shop-link h3 { font-size: 1.0625rem; }
 }
 
