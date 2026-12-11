@@ -739,18 +739,26 @@ html:has(.lightbox[open]) { overflow: hidden; }
 /* The footer opens with a green rule and a paper band so it never blends with the last section. */
 .site-footer { border-top: 4px solid var(--green); }
 .footer-logos { background: var(--paper); padding-block: 2.5rem; }
-.footer-logos-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.25rem; }
+/* Tiers (ministry, ITERA, student organisations) stack as centred rows until every logo
+   fits on one line (about 1345 px), then flow as a single row with Bina Desa at the end. */
+.footer-logos-row { display: flex; flex-direction: column; align-items: center; gap: 1.75rem; }
+.footer-tier { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1.25rem 2.25rem; }
 .footer-logos-row img { height: 2.75rem; width: auto; }
 .footer-logos-row picture { display: flex; }
-/* Tiers (ministry, ITERA, student organisations) flow as one row on wide screens and
-   stack as centred rows on small ones. */
-.footer-tier { display: contents; }
 .lockup { display: inline-flex; align-items: center; gap: .625rem; font-size: 1.125rem; font-weight: 700; white-space: nowrap; }
-@media (min-width: 72em) { .lockup { margin-left: auto; } }
 @media (max-width: 55.99em) {
-  .footer-logos-row { flex-direction: column; gap: 1.5rem; }
-  .footer-tier { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; }
+  .footer-logos-row { gap: 1.5rem; }
+  .footer-tier { gap: 1rem 1.5rem; }
   .footer-logos-row img { height: 2.25rem; }
+}
+@media (max-width: 23.99em) {
+  .footer-tier { gap: 1rem; }
+  .footer-logos-row img { height: 2rem; }
+}
+@media (min-width: 86em) {
+  .footer-logos-row { flex-direction: row; align-items: center; gap: 2.25rem; }
+  .footer-tier { display: contents; }
+  .lockup { margin-left: auto; }
 }
 
 .footer-main { background: var(--ink); color: var(--white); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; }

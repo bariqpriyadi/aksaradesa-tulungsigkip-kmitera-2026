@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.12.1] - 2026-12-11
+### Diperbaiki
+- Deretan logo footer di layar menengah (sekitar 900 sampai 1370 px) tidak lagi pecah dengan Bina Desa turun sendirian di kanan. Susunan tiga tingkat yang rata tengah kini dipakai sampai layar cukup lebar untuk satu baris penuh (86em). Di layar di bawah 384 px logo sedikit diperkecil supaya baris kementerian tetap satu baris.
+
 ## [0.12.0] - 2026-12-11
 ### Ditambahkan
 - Halaman Belanja (`/2026/belanja/`): etalase lengkap produk desa dengan tombol saring kategori, langkah cara memesan, dan section asal produk. Pengaturannya di file baru `belanja.json`.
