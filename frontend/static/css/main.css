@@ -825,6 +825,44 @@ html:has(.lightbox[open]) { overflow: hidden; }
 /* ---------- Belanja: etalase dan halaman produk ---------- */
 .page-hero-lead { margin-top: 1.25rem; max-width: 46ch; font-size: clamp(1.0625rem, 1rem + .4vw, 1.25rem); line-height: 1.55; }
 .shop-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 2rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.shop-head:has(+ .shop-tools:not([hidden])) { margin-bottom: 1.5rem; }
+.shop-search { position: relative; flex: 0 1 26rem; }
+.shop-search svg { position: absolute; left: 1rem; top: 50%; translate: 0 -50%; width: 1.25rem; height: 1.25rem; pointer-events: none; }
+.shop-search input {
+  width: 100%; min-height: 3rem; padding: .625rem 1rem .625rem 2.875rem; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--white); color: var(--ink); font: inherit; font-size: 1rem;
+}
+.shop-search input:hover { border-color: var(--ink); }
+.shop-search input:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-color: var(--green); }
+.shop-search input::placeholder { color: var(--ink); opacity: .6; }
+.shop-search input::-webkit-search-cancel-button {
+  -webkit-appearance: none; appearance: none; width: 1.125rem; height: 1.125rem; background: var(--ink); cursor: pointer;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m5 5 14 14M19 5 5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m5 5 14 14M19 5 5 19'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.shop-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.shop-tools .shop-filter { padding-left: .75rem; border-left: 1px solid var(--line); }
+.shop-tools[hidden], .shop-search[hidden] { display: none; }
+.shop-count { margin: 0 0 0 auto; font-size: .9375rem; white-space: nowrap; }
+.shop-sort {
+  position: relative; flex: none; display: inline-flex; align-items: center; gap: .25rem; min-height: 2.75rem; padding-left: 1.125rem;
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); font-size: .9375rem; font-weight: 500; cursor: pointer;
+  transition: border-color .15s var(--ease);
+}
+.shop-sort:hover, .shop-sort.is-set { border-color: var(--ink); }
+.shop-sort:focus-within { outline: 2px solid var(--green); outline-offset: 2px; }
+.shop-sort select {
+  appearance: none; -webkit-appearance: none; align-self: stretch; padding: 0 2.5rem 0 0; border: 0; background: transparent;
+  color: var(--ink); font: inherit; font-weight: 600; cursor: pointer;
+}
+.shop-sort select:focus-visible { outline: none; }
+.shop-sort svg { position: absolute; right: .875rem; top: 50%; translate: 0 -50%; width: 1rem; height: 1rem; pointer-events: none; }
+@media (max-width: 63.99em) {
+  /* Until sort, categories and count fit one row: categories on top, sort and count below. */
+  .shop-tools .shop-filter { order: -1; flex-basis: 100%; padding-left: 0; border-left: 0; }
+}
+.shop-empty { padding-block: 1rem 2rem; }
+.shop-empty p { margin-bottom: 1.25rem; font-size: 1.125rem; }
 .shop-filter { display: flex; flex-wrap: wrap; gap: .5rem; }
 .shop-filter button {
   min-height: 2.75rem; padding: .5rem 1.125rem; border: 1px solid var(--line); border-radius: var(--radius);
@@ -852,6 +890,7 @@ html:has(.lightbox[open]) { overflow: hidden; }
 .pd-info .shop-note { margin-top: 1.5rem; }
 @media (max-width: 47.99em) {
   /* One scrollable row of categories instead of a wrapped block. */
+  .shop-search { flex-basis: 100%; }
   .shop-filter { flex-wrap: nowrap; overflow-x: auto; width: calc(100% + var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-right: var(--gutter); scrollbar-width: none; }
   .shop-filter button { flex: none; }
   .shop-item .btn { align-self: stretch; }

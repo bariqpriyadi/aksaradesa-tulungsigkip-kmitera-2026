@@ -374,18 +374,82 @@
     }
   }
 
-  // Store: category filter. Without script every product stays listed.
-  const filter = document.querySelector("[data-shop-filter]");
-  if (filter) {
-    const items = document.querySelectorAll("[data-shop] .shop-item");
-    filter.hidden = false;
-    filter.addEventListener("click", (e) => {
+  // Store: search, sort and category filter. Without script every product stays
+  // listed in its usual order. The choice is kept in the address (?cari=&kategori=&urut=)
+  // so a filtered shelf can be shared or reloaded.
+  const shop = document.querySelector("[data-shop]");
+  const grid = shop && shop.querySelector("[data-shop-grid]");
+  if (grid) {
+    const fold = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const items = [...grid.querySelectorAll(".shop-item")];
+    const text = new Map(items.map((it) => [it, fold(`${it.dataset.name} ${it.dataset.search}`)]));
+    const order = new Map(items.map((it, i) => [it, i]));
+    const q = shop.querySelector("[data-shop-q]");
+    const sort = shop.querySelector("[data-shop-sort]");
+    const filter = shop.querySelector("[data-shop-filter]");
+    const chips = filter ? [...filter.querySelectorAll("[data-filter]")] : [];
+    const count = shop.querySelector("[data-shop-count]");
+    const empty = shop.querySelector("[data-shop-empty]");
+    const sortOptions = [...sort.options].map((o) => o.value);
+    let cat = "";
+
+    const setCat = (c) => {
+      cat = chips.some((b) => b.dataset.filter === c) ? c : "";
+      chips.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.filter === cat)));
+    };
+    const price = (it) => Number(it.dataset.price) || 0;
+    const compare = (a, b) => {
+      const by = sort.value;
+      if (by === "harga-naik" || by === "harga-turun") {
+        const pa = price(a), pb = price(b);
+        if (!pa !== !pb) return pa ? -1 : 1; // "Tanya harga" goes last
+        if (pa !== pb) return by === "harga-naik" ? pa - pb : pb - pa;
+      }
+      if (by === "nama") return a.dataset.name.localeCompare(b.dataset.name, "id");
+      return order.get(a) - order.get(b);
+    };
+    const apply = () => {
+      const words = fold(q.value).split(/\s+/).filter(Boolean);
+      let shown = 0;
+      items.forEach((it) => {
+        const ok = (cat === "" || it.dataset.category === cat) && words.every((w) => text.get(it).includes(w));
+        it.hidden = !ok;
+        if (ok) shown++;
+      });
+      items.slice().sort(compare).forEach((it) => grid.append(it));
+      count.textContent = shown === items.length ? `${items.length} produk` : `${shown} dari ${items.length} produk`;
+      empty.hidden = shown > 0;
+      shop.querySelector(".shop-sort").classList.toggle("is-set", sort.value !== "");
+      const p = new URLSearchParams();
+      if (q.value.trim()) p.set("cari", q.value.trim());
+      if (cat) p.set("kategori", cat);
+      if (sort.value) p.set("urut", sort.value);
+      const qs = p.toString();
+      history.replaceState(history.state, "", (qs ? `?${qs}` : location.pathname) + location.hash);
+    };
+
+    const start = new URLSearchParams(location.search);
+    q.value = start.get("cari") || "";
+    sort.value = sortOptions.includes(start.get("urut")) ? start.get("urut") : "";
+    setCat(start.get("kategori") || "");
+    shop.querySelectorAll("[data-shop-tools]").forEach((el) => { el.hidden = false; });
+
+    q.addEventListener("input", apply);
+    sort.addEventListener("change", apply);
+    if (filter) filter.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-filter]");
       if (!btn) return;
-      const cat = btn.dataset.filter;
-      filter.querySelectorAll("[data-filter]").forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
-      items.forEach((it) => { it.hidden = cat !== "" && it.dataset.category !== cat; });
+      setCat(btn.dataset.filter);
+      apply();
     });
+    shop.querySelector("[data-shop-reset]").addEventListener("click", () => {
+      q.value = "";
+      sort.value = "";
+      setCat("");
+      apply();
+      q.focus();
+    });
+    apply();
   }
 
   // Product page: thumbnails switch the large photo.

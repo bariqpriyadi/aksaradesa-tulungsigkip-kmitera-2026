@@ -13,15 +13,36 @@
   <div class="wrap">
     <div class="shop-head">
       <h2 id="etalase-title" class="display">Etalase</h2>
-      {{if $s.Categories}}<div class="shop-filter" role="group" aria-label="Saring menurut kategori" data-shop-filter hidden>
+      <div class="shop-search" role="search" data-shop-tools hidden>
+        <label for="shop-q" class="visually-hidden">Cari produk</label>
+        {{icon "search"}}
+        <input id="shop-q" type="search" placeholder="Cari produk" autocomplete="off" enterkeyhint="search" data-shop-q>
+      </div>
+    </div>
+    {{/* Without script the tools stay hidden and every product is listed in its usual order. */}}
+    <div class="shop-tools" data-shop-tools hidden>
+      <label class="shop-sort"><span>Urutkan:</span>
+        <select data-shop-sort>
+          <option value="">Unggulan</option>
+          <option value="harga-naik">Harga terendah</option>
+          <option value="harga-turun">Harga tertinggi</option>
+          <option value="nama">Nama A sampai Z</option>
+        </select>{{icon "chevron-down"}}
+      </label>
+      {{if $s.Categories}}<div class="shop-filter" role="group" aria-label="Saring menurut kategori" data-shop-filter>
         <button type="button" aria-pressed="true" data-filter="">Semua</button>
         {{range $s.Categories}}<button type="button" aria-pressed="false" data-filter="{{.Slug}}">{{.Name}}</button>
         {{end}}
       </div>{{end}}
+      <p class="shop-count" aria-live="polite" data-shop-count></p>
     </div>
-    <ul class="shop-grid" role="list">
+    <ul class="shop-grid" role="list" data-shop-grid>
       {{range .Y.Home.Products.Items}}{{if .Slug}}{{template "shop-item" (dict "P" . "Shop" $s "Base" $base)}}{{end}}{{end}}
     </ul>
+    <div class="shop-empty" data-shop-empty hidden>
+      <p>Belum ada produk yang cocok dengan pencarianmu.</p>
+      <button type="button" class="btn btn-outline btn-small" data-shop-reset>Tampilkan semua produk</button>
+    </div>
     {{range $s.Notes}}<p class="shop-note">{{.}}</p>{{end}}
   </div>
 </section>

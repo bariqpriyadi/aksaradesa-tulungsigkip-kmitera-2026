@@ -63,6 +63,8 @@ type Block struct {
 	Head  []string   `json:"head,omitempty"`
 	Rows  [][]string `json:"rows,omitempty"`
 	Image *Image     `json:"image,omitempty"`
+	// URL is the target of a "link" block, shown as a button that opens a new tab.
+	URL string `json:"url,omitempty"`
 }
 
 type SocialGroup struct {

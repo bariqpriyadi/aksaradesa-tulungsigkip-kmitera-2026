@@ -6,6 +6,14 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.13.0] - 2026-12-11
+### Ditambahkan
+- Etalase Belanja punya kotak cari (nama, asal, kategori, dan keterangan produk) dan chip Urutkan (unggulan, harga terendah, harga tertinggi, nama A sampai Z) di samping chip kategori, plus jumlah produk yang tampil dan pesan bila tidak ada yang cocok. Pilihan tersimpan di alamat halaman, jadi etalase yang sudah disaring bisa dibagikan. Produk tanpa harga ditaruh paling akhir saat diurutkan menurut harga.
+- Blok `link` untuk isi halaman rincian: tombol ke situs luar yang dibuka di tab baru.
+- Section Program Aksara Peduli: tombol ke BIMA Kemdiktisaintek dan foto tim di kolam bioflok Tulung Singkip.
+- Section Institut Teknologi Sumatera: empat foto kampus ITERA (gerbang dan kawasan kampus dari udara, Gedung Kuliah Umum, gerbang depan), tanpa metadata.
+- Ikon cari.
+
 ## [0.12.1] - 2026-12-11
 ### Diperbaiki
 - Deretan logo footer di layar menengah (sekitar 900 sampai 1370 px) tidak lagi pecah dengan Bina Desa turun sendirian di kanan. Susunan tiga tingkat yang rata tengah kini dipakai sampai layar cukup lebar untuk satu baris penuh (86em). Di layar di bawah 384 px logo sedikit diperkecil supaya baris kementerian tetap satu baris.

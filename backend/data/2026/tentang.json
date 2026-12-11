@@ -89,8 +89,10 @@
       "style": "image",
       "summary": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
       "image": {
-        "alt": "Foto kampus Institut Teknologi Sumatera",
-        "tone": "ink"
+        "src": "img/foto/itera-gerbang-udara.webp",
+        "alt": "Gerbang Institut Teknologi Sumatera dilihat dari udara, dengan jalan masuk dan gedung kampus di belakangnya",
+        "width": 1567,
+        "height": 965
       },
       "body": [
         {
@@ -100,6 +102,16 @@
         {
           "type": "p",
           "text": "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/foto/itera-kampus-udara.webp",
+            "alt": "Kawasan kampus ITERA dari udara: gerbang, gedung-gedung putih, hutan kampus, dan embung",
+            "caption": "Kawasan kampus ITERA dari udara.",
+            "width": 1600,
+            "height": 1066
+          }
         },
         {
           "type": "h2",
@@ -118,8 +130,28 @@
           ]
         },
         {
+          "type": "figure",
+          "image": {
+            "src": "img/foto/itera-gedung-kuliah.webp",
+            "alt": "Gedung Kuliah Umum dan Gedung Laboratorium Teknik ITERA dari udara, dikelilingi pepohonan",
+            "caption": "Gedung Kuliah Umum dan Gedung Laboratorium Teknik.",
+            "width": 1241,
+            "height": 650
+          }
+        },
+        {
           "type": "p",
           "text": "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/foto/itera-gerbang.webp",
+            "alt": "Gerbang bertuliskan Institut Teknologi Sumatera di bawah langit biru",
+            "caption": "Gerbang Institut Teknologi Sumatera.",
+            "width": 1280,
+            "height": 853
+          }
         }
       ]
     },
@@ -151,12 +183,27 @@
           ]
         },
         {
+          "type": "link",
+          "text": "Buka BIMA Kemdiktisaintek",
+          "url": "https://bima.kemdiktisaintek.go.id/"
+        },
+        {
           "type": "h2",
           "text": "Aksara Peduli di Tulung Singkip"
         },
         {
           "type": "p",
           "text": "Di Desa Tulung Singkip, tim mahasiswa dan dosen ITERA menjalankan Aksara Peduli lewat program Smart Aquaponic: budidaya lele bioflok, hidroponik, ternak maggot, pemantauan kualitas air berbasis IoT, dan panel surya. Programnya dijalankan bersama Pemerintah Desa, Kelompok Wanita Tani, dan Karang Taruna."
+        },
+        {
+          "type": "figure",
+          "image": {
+            "src": "img/foto/tim-di-kolam.webp",
+            "alt": "Tim program, dosen, dan mahasiswa berfoto di belakang kolam bioflok Desa Tulung Singkip",
+            "caption": "Tim Aksara Peduli ITERA di kolam bioflok Desa Tulung Singkip.",
+            "width": 1920,
+            "height": 1080
+          }
         }
       ],
       "image": {

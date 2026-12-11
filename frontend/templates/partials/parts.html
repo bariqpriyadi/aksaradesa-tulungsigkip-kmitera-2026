@@ -46,6 +46,7 @@
 {{else if eq .Type "ol"}}{{if .Text}}<p>{{.Text}}</p>{{end}}<ol>{{range .Items}}<li>{{.}}</li>{{end}}</ol>
 {{else if eq .Type "quote"}}<blockquote><p>{{.Text}}</p></blockquote>
 {{else if eq .Type "table"}}<div class="table-wrap"><table>{{if .Text}}<caption>{{.Text}}</caption>{{end}}<thead><tr>{{range .Head}}<th scope="col">{{.}}</th>{{end}}</tr></thead><tbody>{{range .Rows}}<tr>{{range $i, $c := .}}{{if eq $i 0}}<th scope="row">{{$c}}</th>{{else}}<td>{{$c}}</td>{{end}}{{end}}</tr>{{end}}</tbody></table></div>
+{{else if eq .Type "link"}}{{if .URL}}<p><a class="btn btn-outline" href="{{.URL}}" target="_blank" rel="noopener">{{.Text}}{{icon "arrow-up-right"}}</a></p>{{end}}
 {{else if eq .Type "figure"}}<figure class="prose-figure">{{template "img" .Image}}{{if .Image.Caption}}<figcaption>{{.Image.Caption}}</figcaption>{{end}}</figure>
 {{end}}{{end}}{{end}}
 
@@ -84,7 +85,7 @@
 {{end}}
 
 {{define "shop-item"}}{{$p := .P}}{{$o := .Shop.OrderLink $p}}
-<li class="shop-item" data-category="{{$p.Category}}">
+<li class="shop-item" data-category="{{$p.Category}}" data-name="{{$p.Name}}" data-price="{{priceNum $p.Price}}" data-search="{{$p.Name}} {{$p.Source}} {{.Shop.CategoryName $p.Category}} {{$p.Summary}}{{range $p.Description}} {{.}}{{end}}">
   <a class="shop-link" href="{{url (printf "%s%s/" .Base $p.Slug)}}">
     <div class="shop-media">{{template "img" $p.Image}}</div>
     <h3>{{$p.Name}}</h3>

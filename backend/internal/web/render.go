@@ -53,6 +53,8 @@ func (a *App) funcs() template.FuncMap {
 		"datetime": longDate,
 		"iso":      func(t time.Time) string { return t.Format("2006-01-02") },
 		"pad2":     func(i int) string { return fmt.Sprintf("%02d", i) },
+		// priceNum turns "Rp 35.000" into 35000 for sorting; 0 means no price yet.
+		"priceNum": func(s string) int { n, _ := rupiah(s); return n },
 		"odd":      func(i int) bool { return i%2 == 1 },
 		"add":      func(a, b int) int { return a + b },
 		"external": func(u string) bool { return strings.HasPrefix(u, "http") },

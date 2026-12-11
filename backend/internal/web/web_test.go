@@ -131,3 +131,19 @@ func TestRupiah(t *testing.T) {
 		}
 	}
 }
+
+// The shelf carries what its search, sort and filter need, and the link block of the
+// Aksara Peduli section opens BIMA.
+func TestShopToolsAndLinkBlock(t *testing.T) {
+	h := newApp(t, "")
+	shop := get(h, "/2026/belanja/").Body.String()
+	for _, want := range []string{`data-shop-q`, `data-shop-sort`, `data-filter="olahan-lele"`, `data-price="35000"`, `data-price="0"`, `data-name="Abon lele"`} {
+		if !strings.Contains(shop, want) {
+			t.Errorf("belanja page lacks %s", want)
+		}
+	}
+	about := get(h, "/2026/tentang/aksara-peduli/").Body.String()
+	if !strings.Contains(about, `href="https://bima.kemdiktisaintek.go.id/"`) {
+		t.Error("Aksara Peduli page lacks the BIMA link")
+	}
+}
