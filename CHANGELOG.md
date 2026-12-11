@@ -6,6 +6,16 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.21.0] - 2026-12-11
+### Ditambahkan
+- Di dalam game: lapangan desa di seberang jalan (pos 12). Bimo, Lala, dan Tio main layangan: layangan wajik berekor pita melayang dan bergoyang di atas lapangan, benangnya melengkung dari tangan, dan mereka saling bersahutan. Bimo bisa diajak ngobrol soal layangan dari bambu sisa pagar dan koran bekas serta benang yang digulung lagi supaya tidak melilit burung; saat ngobrol, kamera menengadah ke layangan. Lapangan punya gawang bambu dan pagar bambu rendah di kaki bukit, jadi batasnya terlihat.
+- Di dalam game: rombongan anak SD berseragam putih merah bersepeda pulang sekolah. Muncul acak dari salah satu ujung jalan, berdua-dua di tepi kiri jalan, menyapa kalau lewat dekat, dan berhenti sambil membunyikan bel kalau tokoh menghalangi. Mobil dan motor menyalip agak ke tengah, atau ikut pelan di belakang kalau lajur lawan ramai.
+- Di dalam game: Mbah Sumi menyapu daun kering di halaman rumah seberang jalan dan mengomposnya di keranjang bambu, bukan membakarnya. Ia juga mengobrol dengan mahasiswa KKN di sebelahnya.
+
+### Diubah
+- Di dalam game: sosialisasi KKN ITERA pindah ke seberang jalan, di depan pertigaan jalan rabat menuju masjid, supaya interaksi tersebar ke sisi selatan jalan. Wilayah area program tidak berubah.
+- Di dalam game: seberang jalan di sekitar lapangan kini datar dan bisa didatangi lebih jauh ke selatan. Penanda lokasi menampilkan Seberang jalan, dan peta desa diperluas sampai lapangan.
+
 ## [0.20.0] - 2026-12-11
 ### Ditambahkan
 - Di dalam game: mading desa di sebelah barat kandang maggot, papan kayu beratap yang ditempeli poster Pilah Sampah bergambar. Dekati lalu tekan F atau Aksi, atau ketuk papannya: tokoh menepi ke samping, kamera meluncur ke depan papan, lalu poster terbuka sebagai kartu tutorial bergaya kertas tempel dengan infografis tiga wadah, contoh sampahnya, dan cara main. Tekan F, Esc, atau Tutup untuk kembali jalan. Gambar di poster dirender dari model 3D yang sama dengan di meja pilah, jadi pemain bisa belajar memilah sebelum ngobrol dengan Mbak Rina.
