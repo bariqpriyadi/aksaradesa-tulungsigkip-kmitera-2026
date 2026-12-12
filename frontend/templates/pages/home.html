@@ -28,14 +28,29 @@
 <figure class="bleed">{{template "img" $h.Background.Image}}</figure>
 
 {{with $h.Game}}{{if .Title}}{{$play := printf "%sprogram/jelajah-desa/" $base}}
-<section class="band band-ink game-mini" aria-labelledby="main-title">
-  <div class="wrap game-mini-in">
-    <a class="game-mini-art" href="{{url $play}}" tabindex="-1" aria-hidden="true">{{template "img" .Image}}</a>
-    <div class="game-mini-text">
-      <h2 id="main-title">{{.Title}}</h2>
-      <p>{{.Text}}</p>
+<section class="band band-ink game-band" aria-labelledby="main-title">
+  <div class="wrap">
+    <div class="game-band-head">
+      <h2 id="main-title" class="display">{{.Title}}</h2>
+      <p class="game-band-lead">{{.Text}}</p>
     </div>
-    <a class="btn btn-light" href="{{url $play}}">Main sekarang{{icon "arrow-right"}}</a>
+    <div class="game-band-body">
+      <div class="game-band-media">
+        {{if .Video}}<video muted loop playsinline preload="none" poster="{{src .Poster}}" data-loop-video aria-hidden="true">
+          {{if .VideoWebM}}<source src="{{src .VideoWebM}}" type="video/webm">{{end}}
+          <source src="{{src .Video}}" type="video/mp4">
+        </video>
+        <button class="video-toggle" type="button" data-loop-toggle aria-label="Putar cuplikan permainan" aria-pressed="true">
+          <span class="when-playing">{{icon "pause"}}</span><span class="when-paused">{{icon "play"}}</span>
+        </button>{{else}}{{template "img" .Image}}{{end}}
+      </div>
+      <div class="game-band-side">
+        {{if .Points}}<ul class="game-points">
+          {{range .Points}}<li><strong>{{.Num}}</strong><span>{{.Label}}</span></li>
+          {{end}}</ul>{{end}}
+        <a class="btn btn-leaf btn-lg" href="{{url $play}}">{{icon "play"}}Main sekarang</a>
+      </div>
+    </div>
   </div>
 </section>
 {{end}}{{end}}

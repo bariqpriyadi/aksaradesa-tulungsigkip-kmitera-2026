@@ -116,6 +116,30 @@
     sync();
   }
 
+  // Game band clip: plays only while on screen and never by itself for reduced motion;
+  // the round button pauses or plays it, and a pause by the visitor sticks while scrolling.
+  document.querySelectorAll("[data-loop-video]").forEach((clip) => {
+    const btn = clip.parentElement.querySelector("[data-loop-toggle]");
+    let held = reduceMotion;
+    const sync = () => {
+      if (!btn) return;
+      btn.setAttribute("aria-pressed", String(clip.paused));
+      btn.setAttribute("aria-label", clip.paused ? "Putar cuplikan permainan" : "Jeda cuplikan permainan");
+    };
+    const play = () => { const p = clip.play(); if (p && p.catch) p.catch(() => {}); };
+    clip.addEventListener("play", sync);
+    clip.addEventListener("pause", sync);
+    if (btn) btn.addEventListener("click", () => { if (clip.paused) { held = false; play(); } else { held = true; clip.pause(); } });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) { if (!held) play(); } else if (!clip.paused) clip.pause();
+        }
+      }, { threshold: 0.35 }).observe(clip);
+    } else if (!held) play();
+    sync();
+  });
+
   // Village products: on hover (or keyboard focus, or a tap on the photo) the card lifts in
   // place above a dimmed page, shows its short description and rotates its photos.
   const productRow = document.querySelector("[data-products]");

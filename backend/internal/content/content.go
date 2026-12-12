@@ -177,17 +177,29 @@ type Home struct {
 		Short string `json:"short,omitempty"`
 		Image Image  `json:"image"`
 	} `json:"background"`
-	// Game is the short band that invites visitors to the browser game. Empty title hides it.
+	// Game is the dark band that invites visitors to the browser game. Empty title hides it.
+	// Video is a short muted loop of gameplay (VideoWebM is tried first); Poster shows before
+	// it plays and for visitors who prefer less motion. Without a video the band shows Image.
 	Game struct {
-		Title string `json:"title"`
-		Text  string `json:"text"`
-		Image Image  `json:"image"`
+		Title     string      `json:"title"`
+		Text      string      `json:"text"`
+		Image     Image       `json:"image"`
+		Video     string      `json:"video,omitempty"`
+		VideoWebM string      `json:"videoWebm,omitempty"`
+		Poster    string      `json:"poster,omitempty"`
+		Points    []GamePoint `json:"points,omitempty"`
 	} `json:"game"`
 	Products struct {
 		Title string    `json:"title"`
 		Text  string    `json:"text"`
 		Items []Product `json:"items"`
 	} `json:"products"`
+}
+
+// GamePoint is one highlight under the game band's text: a big number and what it counts.
+type GamePoint struct {
+	Num   string `json:"num"`
+	Label string `json:"label"`
 }
 
 // ---- Belanja ----

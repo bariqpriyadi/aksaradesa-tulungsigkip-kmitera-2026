@@ -26,13 +26,30 @@
   },
   "game": {
     "title": "Main Jelajah Desa",
-    "text": "Keliling area program di browser, ngobrol dengan warga, lalu tangkap lele dan pilah sampah. Tanpa instal, bisa di HP.",
+    "text": "Keliling area program Aksara Peduli langsung di browser. Ngobrol dengan warga, bantu tim KKN memotret desa, tangkap lele, dan pilah sampah. Tanpa instal, bisa di HP.",
     "image": {
       "src": "img/program/jelajah-desa.webp",
       "alt": "",
       "width": 1200,
       "height": 900
-    }
+    },
+    "video": "video/jelajah-desa.mp4",
+    "videoWebm": "video/jelajah-desa.webm",
+    "poster": "video/jelajah-desa-poster.webp",
+    "points": [
+      {
+        "num": "16",
+        "label": "misi berantai bersama warga dan tim KKN"
+      },
+      {
+        "num": "2",
+        "label": "minigame: Tangkap Lele dan Pilah Sampah"
+      },
+      {
+        "num": "7",
+        "label": "tokoh warga dan mahasiswa ITERA"
+      }
+    ]
   },
   "products": {
     "title": "Produk hasil desa",

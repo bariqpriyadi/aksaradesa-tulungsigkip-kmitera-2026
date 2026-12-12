@@ -190,7 +190,7 @@ func TestOrderWhatsApp(t *testing.T) {
 func TestHomeGameBand(t *testing.T) {
 	h := newApp(t, "/repo")
 	body := get(h, "/repo/2026/").Body.String()
-	band := strings.Index(body, `class="band band-ink game-mini"`)
+	band := strings.Index(body, `class="band band-ink game-band"`)
 	photo := strings.Index(body, `img/foto/kolam-bioflok.webp`)
 	products := strings.Index(body, `id="produk-title"`)
 	if band < 0 {
@@ -200,7 +200,9 @@ func TestHomeGameBand(t *testing.T) {
 		t.Errorf("game band should sit between the pond photo and the products (photo %d, band %d, products %d)", photo, band, products)
 	}
 	section := body[band:products]
-	for _, want := range []string{`href="/repo/2026/program/jelajah-desa/"`, "Main sekarang", "Main Jelajah Desa", "/repo/static/img/program/jelajah-desa.webp"} {
+	for _, want := range []string{`href="/repo/2026/program/jelajah-desa/"`, "Main sekarang", "Main Jelajah Desa",
+		`<source src="/repo/static/video/jelajah-desa.webm" type="video/webm">`, `poster="/repo/static/video/jelajah-desa-poster.webp"`,
+		`data-loop-toggle`, `<strong>16</strong>`} {
 		if !strings.Contains(section, want) {
 			t.Errorf("game band missing %q", want)
 		}

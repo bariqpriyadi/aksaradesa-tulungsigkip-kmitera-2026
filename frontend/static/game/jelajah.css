@@ -102,6 +102,17 @@ html.fsdoc,html.fsdoc body{overflow:hidden}
 .jts .ov.mading .pcol+.pcol{border-left-color:rgba(30,91,58,.3)}
 .jts .ov.mading .lead,.jts .ov.mading .how{max-width:46em;font-size:calc(clamp(9px,2.2cqw,15px)*var(--k,1));line-height:1.3}
 .jts .ov.mading .how strong{margin-right:.5em;font:400 calc(clamp(8px,1.9cqw,13px)*var(--k,1)) "Press Start 2P",monospace}
+/* Kartu foto misi Aan */
+.jts .ov.foto{overflow:auto;gap:calc(2.2cqw*var(--k,1));justify-content:safe center}
+.jts .ov.foto b{margin-bottom:0}
+.jts .ov.foto.satu{flex-direction:row;gap:4cqw}
+.jts .ov.foto .side{display:flex;flex-direction:column;align-items:center;gap:2cqw;max-width:40cqw}
+.jts .ov .polo{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(2cqw*var(--k,1));max-width:100%}
+.jts .ov .pol{margin:0;padding:calc(1cqw*var(--k,1)) calc(1cqw*var(--k,1)) calc(.4cqw*var(--k,1));background:var(--kertas);color:var(--tinta);box-shadow:0 .7cqw 0 rgba(0,0,0,.35);transform:rotate(-2deg)}
+.jts .ov .pol:nth-child(even){transform:rotate(2deg)}
+.jts .ov .pol img,.jts .ov .pol .ph{display:block;width:calc(clamp(120px,34cqw,280px)*var(--k,1));height:auto;aspect-ratio:4/3;image-rendering:pixelated;background:#2d3a25}
+.jts .ov .album .pol img,.jts .ov .album .pol .ph{width:calc(clamp(60px,13cqw,150px)*var(--k,1))}
+.jts .ov .pol figcaption{padding-top:calc(.4cqw*var(--k,1));font:calc(clamp(9px,2.1cqw,14px)*var(--k,1))/1.3 "Pixelify Sans",Poppins,sans-serif;text-align:center}
 .jts .ov a{color:var(--pucuk)}
 .jts .ov button,.jts .ov a.alt{flex:none;min-height:44px;padding:2.4cqw 3.6cqw;border:0;border-radius:6px;background:var(--pucuk);color:var(--tinta);font:clamp(10px,2.6cqw,14px) "Press Start 2P",monospace;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
 .jts .ov .alt,.jts .ov a.alt{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:transparent;color:var(--kertas);box-shadow:inset 0 0 0 2px var(--pucuk)}

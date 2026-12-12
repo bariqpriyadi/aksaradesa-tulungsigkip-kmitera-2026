@@ -6,6 +6,16 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.24.0] - 2026-12-12
+### Ditambahkan
+- Di dalam game: Aan, kadiv PDD KKN ITERA, berdiri di samping sosialisasi KKN dengan rompi KKN, topi hitam, dan kamera. Sesekali ia memotret kerumunan, lengkap dengan kilat lampu.
+- Di dalam game: tiga misi foto, sehingga misi berantai kini enam belas. Cecep meminta pemain membantu Aan. Aan meminjamkan kamera dan meminta lima foto untuk publikasi Aksara Peduli: kolam bioflok, kandang maggot, panel surya, masjid, dan lapangan layangan. Tiap sudut ditandai ikon kamera di dunia, peta besar, dan minimap. Di tanda kamera, kamera pindah ke mata tokoh, bingkai fokus mengecil, lalu pemain menjepret dengan F, spasi, atau ketuk layar. Hasilnya muncul sebagai foto polaroid, dan setelah lima foto terkumpul Aan membuka album dokumentasi berisi kelimanya. Foto disimpan kecil di browser pemain saja.
+- Di beranda: band Main Jelajah Desa kini memutar cuplikan permainan (WebM 0,9 MB dengan cadangan MP4), memuat tiga angka sorotan (16 misi, 2 minigame, 7 tokoh), dan tombol Main sekarang yang besar berwarna Pucuk. Cuplikan baru dimuat dan diputar saat terlihat di layar, berhenti saat digulir lewat, bisa dijeda dengan tombol bulat di pojok, dan tidak berputar sendiri kalau perangkat meminta gerak dikurangi.
+
+### Diubah
+- Di dalam game: misi Cecep kini lewat Aan dulu, baru ke Mbah Sumi dan Pak Salim. Progres lama yang sudah melewati misi Cecep otomatis digeser supaya tidak meloncat ke misi yang salah.
+- Di beranda: band Main Jelajah Desa diperbesar. Judulnya kini selebar layar, cuplikan mengisi sebagian besar lebar halaman, dan di HP cuplikan tampil penuh dari tepi ke tepi.
+
 ## [0.23.0] - 2026-12-11
 ### Ditambahkan
 - Di dalam game: Cecep, ketua KKN ITERA, memimpin sosialisasi di seberang jalan. Ia memakai rompi KKN coklat, kacamata, dan poni ke depan, dan tampil juga di potret obrolan.

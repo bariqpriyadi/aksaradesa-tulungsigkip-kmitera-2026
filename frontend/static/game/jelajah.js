@@ -21,10 +21,12 @@ const swatch=a=>a.map(([n,c])=>`<li><i style="background:${c}"></i><span>${n}<co
 for(const [id,l] of [['#sw1',SW1],['#sw2',SW2]]){const e=$(id);if(e)e.innerHTML=swatch(l)}
 
 /* Simpanan kecil di perangkat */
-const store={best:0,bestPilah:0,music:true,sfx:true,pixel:true,lele:0,koin:0,pakan:0,avatar:0,elus:0,quest:0};
+const store={best:0,bestPilah:0,music:true,sfx:true,pixel:true,lele:0,koin:0,pakan:0,avatar:0,elus:0,quest:0,foto:0,qv:0};
 /* Simpanan lama memakai satu saklar "muted" untuk semua suara */
 try{const s=JSON.parse(localStorage.getItem('jts-lele')||'{}');if(s.muted===true&&s.music==null){s.music=false;s.sfx=false}delete s.muted;Object.assign(store,s)}catch(e){}
-const save=()=>{try{localStorage.setItem('jts-lele',JSON.stringify({best:store.best,bestPilah:store.bestPilah,music:store.music,sfx:store.sfx,pixel:store.pixel,lele:store.lele,koin:store.koin,pakan:store.pakan,avatar:store.avatar,elus:store.elus,quest:store.quest}))}catch(e){}};
+/* v0.24 menyisipkan tiga misi Aan setelah misi Cecep: progres lama yang sudah melewati Cecep digeser */
+if((store.qv|0)<2){if(store.quest>=10)store.quest+=3;store.qv=2}
+const save=()=>{try{localStorage.setItem('jts-lele',JSON.stringify({best:store.best,bestPilah:store.bestPilah,music:store.music,sfx:store.sfx,pixel:store.pixel,lele:store.lele,koin:store.koin,pakan:store.pakan,avatar:store.avatar,elus:store.elus,quest:store.quest,foto:store.foto,qv:store.qv}))}catch(e){}};
 
 /* Suara chiptune: 2 pulse, 1 segitiga, 1 noise */
 const A={ac:null,on:false,step:0,next:0,iv:0,pw:{}};
@@ -97,6 +99,7 @@ const SFX={
   coin(){const t=A.ac.currentTime;[988,1319,1568].forEach((f,i)=>tone(f,t+i*.06,.1,A.pw[.25],.14))},
   start(){const t=A.ac.currentTime;[69,74,81].forEach((m,i)=>tone(mtof(m),t+i*.07,.1,A.pw[.25],.14))},
   end(){const t=A.ac.currentTime;[74,78,81,86].forEach((m,i)=>tone(mtof(m),t+i*.12,i===3?.5:.11,A.pw[.25],.15))},
+  jepret(){const t=A.ac.currentTime;tone(2400,t,.015,'square',.05);hiss(t,.035,.16,'highpass',3200);hiss(t+.08,.06,.12,'bandpass',1800,700)},
   hey(){const t=A.ac.currentTime;tone(587,t,.06,A.pw[.5],.045);tone(784,t+.07,.09,A.pw[.5],.045)},
   honk(){const t=A.ac.currentTime;for(const d of [0,.2]){tone(370,t+d,.15,'square',.045);tone(466,t+d,.15,'square',.035)}},
   tin(){const t=A.ac.currentTime;for(const d of [0,.14])tone(880,t+d,.09,'square',.04)},
@@ -171,9 +174,10 @@ const ADDR=['Mas','Mbak','Pak','Bu','Mas','Mbak','Mbak'],addr=()=>ADDR[store.ava
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const CALLS={kolam:a=>`${a}, bantu panen lele!`,sensor:()=>'Sini, cek air kolam!',hidro:a=>`${a}, bantu cek pipa!`,maggot:()=>'Tolong bantu pilah!',surya:()=>'Bantu bersihkan panel!',dapur:()=>'Mampir, cicipi abon!',lapak:a=>store.lele>0?'Bawa lelenya ke sini!':`Lelenya habis, ${a}!`,balai:a=>`${a}, mampir ke balai!`,raka:()=>'Kak, main yuk!',ani:a=>`Mari, ${a}.`,
   masjid:a=>`Mampir ke masjid, ${a}!`,kopdes:a=>store.lele>0?`Lelenya jual ke sini, ${a}!`:`Mampir ke Kopdes, ${a}!`,yati:()=>'Kopdes lagi ramai!',dimas:()=>'Kak, ke masjid yuk!',rudi:a=>`Duduk dulu, ${a}!`,kkn:a=>{const q=qCur();return q&&q.to.includes('kkn')?`${a}, sini sebentar!`:`${a}, mampir ke sosialisasi!`},layang:a=>`${a}, lihat layanganku!`,sumi:()=>'Mampir dulu, Nak!',
-  agung:a=>store.quest===0?`${a}, sini dulu!`:store.quest===QUEST.length-1?`${a}, bagaimana hasilnya?`:null,dodo:()=>{const q=qCur();return q&&q.to.includes('dodo')?'Tolong bantu Lek!':null}};
+  agung:a=>store.quest===0?`${a}, sini dulu!`:store.quest===QUEST.length-1?`${a}, bagaimana hasilnya?`:null,dodo:()=>{const q=qCur();return q&&q.to.includes('dodo')?'Tolong bantu Lek!':null},
+  aan:a=>{const q=qCur();return q&&q.to.includes('aan')?(q.k==='aan2'?`Mana fotonya, ${a}?`:`${a}, bantu aku, yuk!`):null}};
 const callText=t=>CALLS[t.id]?CALLS[t.id](addr()):null;
-const replyTo=t=>{const h=t.name.split(' ')[0];return t.id==='kkn'?'Iya, Kak!':t.id==='layang'?'Wah, tinggi sekali!':t.id==='sumi'?'Iya, Mbah!':t.id==='raka'||t.id==='dimas'?'Nanti, Dik!':t.id==='ani'?`Mari, ${h}!`:`Iya, ${h}!`};
+const replyTo=t=>{const h=t.name.split(' ')[0];return t.id==='kkn'?'Iya, Kak!':t.id==='layang'?'Wah, tinggi sekali!':t.id==='sumi'?'Iya, Mbah!':t.id==='aan'?'Siap, Kak!':t.id==='raka'||t.id==='dimas'?'Nanti, Dik!':t.id==='ani'?`Mari, ${h}!`:`Iya, ${h}!`};
 const GREET=['Mari, {a}!','Halo, {a}!','Duluan, {a}!','Permisi, {a}!'],REPLY=['Mari!','Hati-hati!','Halo!','Silakan!'];
 const WALKERS=[
   {id:'raka',name:'Raka',role:'anak desa',look:'raka',spd:1.3,path:[[-1.4,4.4],[-1.4,8.6]]},
@@ -191,7 +195,9 @@ const IDLERS=[
   /* Bang Agung, Menteri Sosial Masyarakat KM-ITERA: berdiri di depan gubuk dekat titik awal, memegang papan catatan misi */
   {id:'agung',name:'Bang Agung',role:'Menteri Sosial Masyarakat KM-ITERA',look:'agung',at:[-1.2,15.1],face:-1.1,clip:1},
   /* Lek Dodo: duduk di ember terbalik di tepi kolam bioflok, memancing lele */
-  {id:'dodo',name:'Lek Dodo',role:'warga, memancing lele',look:'dodo',at:[7.35,-6.2],face:-Math.PI/2,sit:1,rod:1}
+  {id:'dodo',name:'Lek Dodo',role:'warga, memancing lele',look:'dodo',at:[7.35,-6.2],face:-Math.PI/2,sit:1,rod:1},
+  /* Aan, kadiv PDD (publikasi, dekorasi, dan dokumentasi) KKN ITERA: berdiri di sisi timur sosialisasi, memotret kerumunan */
+  {id:'aan',name:'Aan',role:'kadiv PDD KKN ITERA',look:'aan',at:[55.6,27.4],face:-1.16,cam:1}
 ];
 /* Obrolan antarwarga: a bicara dulu, b menjawab. Hanya muncul kalau keduanya berdekatan (r) dan pemain ada di dekat mereka.
    Kunci c-... adalah orang di kerumunan sosialisasi KKN. */
@@ -220,14 +226,28 @@ const SOLO={
   dimas:['Botol bekas buat bank sampah!'],yati:['Tas kain lebih awet.'],ani:['Lele hari ini segar.'],rudi:['Sayur pagi ini segar.'],
   kadir:['Habis Isya rapat kolam.'],yusuf:['Botol plastik buat kas remaja.'],
   layang:['Tarik, tarik!','Anginnya kencang!','Layanganku paling tinggi!'],sumi:['Daun jangan dibakar, ya.','Komposnya hampir jadi.'],
-  agung:['Cek catatan misimu, ya!','KM-ITERA turun ke desa!'],dodo:['Sst, lagi mancing.','Umpannya dicuekin lagi...','Ayo, makan umpannya!']
+  agung:['Cek catatan misimu, ya!','KM-ITERA turun ke desa!'],aan:['Senyum, ya! Satu, dua...','Cahayanya pas!','Spanduknya masuk bingkai.'],dodo:['Sst, lagi mancing.','Umpannya dicuekin lagi...','Ayo, makan umpannya!']
 };
 /* Oyen, kucing kampung oranye: berkeliling di jalan setapak dekat titik awal, bisa dielus */
 const CAT={name:'Oyen',role:'kucing kampung',path:[[-8,15.9],[-3,15.9],[2.5,15.9],[-3,15.9],[-8,15.9],[-7,11],[-7,6],[-1,5],[-7,6],[-7,11]]};
+/* Misi foto dari Aan: lima sudut desa. x,z: tanda kamera tempat berdiri; at: titik yang dibidik kamera */
+const FOTO=[
+  {id:'kolam',name:'Kolam bioflok',x:-.5,z:-3.8,at:[-.5,.6,-13.5]},
+  {id:'maggot',name:'Kandang maggot',x:-17.6,z:-5.4,at:[-21,.9,-10]},
+  {id:'surya',name:'Panel surya',x:17.4,z:-2.2,at:[16,1.1,2]},
+  {id:'masjid',name:'Masjid',x:51.6,z:6.6,at:[43,3,-1]},
+  {id:'layang',name:'Lapangan layangan',x:10.5,z:25.6,at:[13,2.8,34]}
+];
+FOTO.forEach((f,i)=>{f.i=i;f.foto=1});
+const fotoDone=i=>(store.foto>>i)&1,fotoN=()=>FOTO.filter(f=>fotoDone(f.i)).length;
+/* Hasil jepretan disimpan kecil (192x144 JPEG) di perangkat, supaya album tetap ada setelah halaman dibuka lagi */
+const fotoImg=(()=>{try{return JSON.parse(localStorage.getItem('jts-foto')||'{}')}catch(e){return {}}})();
+const fotoSave=()=>{try{localStorage.setItem('jts-foto',JSON.stringify(fotoImg))}catch(e){}};
 /* Misi: Bang Agung, Menteri Sosial Masyarakat KM-ITERA, memberi arahan. Urutannya mengikuti siklus zero waste program:
    sowan ke Pak Kades, panen lele bersama Lek Dodo, pilah sampah jadi pakan maggot, air kolam ke hidroponik, listrik surya,
-   olahan KWT, sampai lele terjual. Setelah itu Cecep, ketua KKN, memberi tugas sosialisasi ke warga sebelum lapor ke Bang Agung. to: siapa yang dituju. ev: yang menyelesaikan misi (talk = selesai ngobrol,
-   lele = panen lele, pilah = selesai memilah, jual = lele terjual). where: petunjuk tempat. */
+   olahan KWT, sampai lele terjual. Setelah itu Cecep, ketua KKN, meminta pemain membantu Aan memotret desa dan menyapa warga sebelum lapor ke Bang Agung.
+   to: siapa yang dituju. ev: yang menyelesaikan misi (talk = selesai ngobrol, lele = panen lele, pilah = selesai memilah, jual = lele terjual,
+   foto = lima sudut desa sudah dipotret). where: petunjuk tempat. k: penanda untuk obrolan misi yang sama orangnya. */
 const QUEST=[
   {to:['agung'],ev:'talk',title:'Temui Bang Agung',where:'depan gubuk dekat titik awal'},
   {to:['balai'],ev:'talk',title:'Sowan ke Pak Kades',where:'balai desa di ujung timur jalan'},
@@ -239,6 +259,9 @@ const QUEST=[
   {to:['dapur'],ev:'talk',title:'Mampir ke dapur KWT Bu Siti',where:'dapur KWT'},
   {to:['lapak','kopdes'],ev:'jual',title:'Jual lele tanpa plastik',where:'lapak desa atau Kopdes'},
   {to:['kkn'],ev:'talk',title:'Temui Cecep, ketua KKN',where:'sosialisasi KKN di seberang jalan'},
+  {to:['aan'],ev:'talk',k:'aan1',title:'Bantu Aan, kadiv PDD KKN',where:'samping sosialisasi KKN, yang memegang kamera'},
+  {to:[],ev:'foto',title:'Foto lima sudut desa',where:'tanda kamera di peta dan minimap'},
+  {to:['aan'],ev:'talk',k:'aan2',title:'Serahkan foto ke Aan',where:'samping sosialisasi KKN'},
   {to:['sumi'],ev:'talk',title:'Cek kompos Mbah Sumi',where:'halaman rumah di sebelah sosialisasi KKN'},
   {to:['masjid'],ev:'talk',title:'Ajak Pak Salim pilah sisa makanan',where:'masjid'},
   {to:['agung'],ev:'talk',title:'Lapor ke Bang Agung',where:'depan gubuk dekat titik awal'}
@@ -251,14 +274,14 @@ function qCur(){const q=QUEST[store.quest];if(!q)return null;
 function qNote(head,txt,snd){qNotes.push({head,txt,snd,t:0})}
 function qEvent(ev,id){
   const q=QUEST[store.quest];if(!q||q.ev!==ev||(ev==='talk'&&!q.to.includes(id)))return false;
-  store.quest++;save();qFlash=1.2;
+  store.quest++;if(QUEST[store.quest]&&QUEST[store.quest].ev==='foto')store.foto=0;save();qFlash=1.2;
   qNotes=qNotes.filter(n=>n.t>0).slice(0,1);if(qNotes[0])qNotes[0].t=Math.max(qNotes[0].t,(qNotes[0].snd==='all'?5:3.2)-.4);
   qNote('Misi selesai',q.title,'done');
   const n=QUEST[store.quest];if(n)qNote('Misi baru',n.title,'new');else qNote('Semua misi selesai','Terima kasih sudah membantu desa!','all');
   live.textContent='Misi selesai: '+q.title+'.'+(n?' Misi baru: '+n.title+', di '+n.where+'.':' Semua misi selesai.');
   return true;
 }
-function qRestart(){store.quest=0;save();qNotes=[];resume();qNote('Misi baru',QUEST[0].title,'new')}
+function qRestart(){store.quest=0;store.foto=0;save();qNotes=[];resume();qNote('Misi baru',QUEST[0].title,'new')}
 function setPix(on){store.pixel=on;save();syncTog('pix',on);resize()}
 
 function ov(html,full,cls){
@@ -320,6 +343,7 @@ function questLines(t){
       [0,'Misimu tercatat di pojok kiri atas. Tanda seru menunjukkan orang yang dituju, di layar dan di minimap.']];
     if(store.quest===QUEST.length-1)return [[0,'Sudah kembali! Bagaimana keliling desanya?'],
       [1,'Lele dipanen, sampah dipilah jadi pakan maggot, air kolam menyiram sayur, dan lelenya terjual.'],
+      [1,'Aku juga bantu Aan, kadiv PDD KKN, memotret lima sudut desa buat publikasi Aksara Peduli.'],
       [1,'Mbah Sumi dan Pak Salim juga mau antar sisa makanan ke kandang maggot. Kata Cecep, tim KKN siap bantu.'],
       [0,'Itulah siklus zero waste Aksara Peduli. Sampah jadi pakan, pakan jadi lele, lele jadi rezeki warga.'],
       [0,'Terima kasih sudah membantu. Desa ini maju karena warga dan mahasiswa bergerak bersama.']];
@@ -328,6 +352,8 @@ function questLines(t){
   }
   if(t.id==='dodo'&&!is)return store.quest<2?[[0,'Sst, Lek lagi mancing. Pelan-pelan, nanti lelenya kabur.'],[0,'Umpannya pelet. Tapi lele kolam ini sudah kenyang makan maggot.'],[1,'Semoga dapat banyak, Lek.']]
     :[[0,'Makasih tadi sudah bantu panen. Sekarang Lek mancing buat santai saja.'],[0,'Kalau mau panen lagi, temui Bu Wati. Seroknya di sana.'],[1,'Siap, Lek.']];
+  if(t.id==='aan'&&q&&q.ev==='foto'){const n=fotoN(),left=FOTO.filter(f=>!fotoDone(f.i)).map(f=>f.name.toLowerCase());
+    return [[0,n?`Sudah ${n} foto, mantap! Tinggal ${left.join(', ')}.`:'Belum ada foto, ya? Kameranya sudah kamu pegang.'],[0,`Cari tanda kamera di tiap tempat, berdiri di situ, lalu tekan ${touchOn?'Aksi':'F'}. Peta juga menunjukkan tandanya.`]]}
   if(!is)return null;
   if(q.sub)return t.id==='dodo'?[[0,'Lelenya sudah habis? Kolamnya masih penuh. Ayo serok lagi.']]:null;
   switch(t.id){
@@ -353,9 +379,16 @@ function questLines(t){
       [0,'Kepala dan tulangnya direbus jadi kaldu. Sisanya kembali ke maggot. Tidak ada yang dibuang.'],[1,'Benar-benar tanpa sisa, Bu.'],
       [0,'Lele yang segar jual saja di lapak Mas Andi atau di Kopdes. Ingat, bungkusnya tanpa plastik!']];
     case 'kkn':return [[0,'Halo! Aku Cecep, ketua KKN ITERA. Bang Agung sudah cerita, kamu keliling bantu program dari kolam sampai lapak.'],
-      [0,'Siklusnya jalan kalau warga ikut memilah dari rumah. Tim KKN sedang sosialisasi, tapi butuh bantuan.'],[1,'Siap, Kak. Apa yang bisa saya bantu?'],
-      [0,'Mampir ke Mbah Sumi di sebelah. Lihat kompos daunnya, lalu ajak beliau antar sisa sayur ke kandang maggot.'],
-      [0,'Setelah itu ke masjid, ajak Pak Salim kirim sisa makanan pengajian ke Mbak Rina. Lalu lapor ke Bang Agung, bilang tim KKN siap bantu.']];
+      [0,'Tim KKN butuh bantuan. Aan, kadiv PDD kami, mau dokumentasi desa buat publikasi Aksara Peduli, tapi dia sendirian.'],[1,'Siap, Kak. Aan di mana?'],
+      [0,'Itu, yang pegang kamera di sisi timur spanduk. Bantu dia foto-foto desa, ya.'],
+      [0,'Habis itu mampir ke Mbah Sumi di sebelah dan Pak Salim di masjid. Lalu lapor ke Bang Agung, bilang tim KKN siap bantu.']];
+    case 'aan':return q.k==='aan2'?[[0,'Sudah lengkap lima? Coba lihat hasilnya!'],[1,'Ini, Kak. Kolam, kandang maggot, panel surya, masjid, sampai layangan.'],
+        [0,'Keren! Buat publikasi Aksara Peduli, biar orang tahu desa ini mengolah sampahnya sendiri.'],
+        [0,'Oh iya, Cecep titip pesan: mampir ke Mbah Sumi di sebelah. Komposnya mau ditunjukkan.']]
+      :[[0,'Halo! Aku Aan, kadiv PDD KKN: publikasi, dekorasi, dan dokumentasi. Disuruh Cecep, ya?'],
+        [0,'Aku lagi motret sosialisasi, padahal sudut desa yang perlu didokumentasikan banyak. Kameraku dua, pinjam satu, ya.'],[1,'Siap! Foto apa saja, Kak?'],
+        [0,'Lima sudut: kolam bioflok, kandang maggot, panel surya, masjid, dan lapangan layangan. Ada tanda kamera di tiap tempat, di minimap, dan di peta.'],
+        [0,`Berdiri di tanda kamera, tekan ${touchOn?'Aksi':'F'}, tunggu fokus, lalu jepret. Pastikan objeknya masuk bingkai!`]];
     case 'sumi':return [[0,'Eh, ada tamu lagi. Disuruh Nak Cecep, ya?'],[0,'Ini kompos daun Mbah. Sudah sebulan, baunya seperti tanah, tidak busuk.'],
       [1,'Mbah, sisa sayur dan nasi juga bisa diantar ke kandang maggot Mbak Rina. Jadi pakan lele.'],[0,'Oh, begitu. Besok Mbah titip ke cucu, sekalian dia main ke sana.']];
     case 'masjid':return [[1,'Assalamualaikum, Pak. Saya diutus Cecep dari tim KKN.'],[0,'Waalaikumsalam. Wah, soal sampah pengajian, ya?'],
@@ -386,6 +419,8 @@ function talkLines(t){
     case 'kkn':return [[0,'Halo! Aku Cecep, ketua KKN ITERA. Hari ini kami sosialisasi program Aksara Peduli di pinggir jalan.'],[0,'Di area program ada kolam lele bioflok, kandang maggot, rak hidroponik, dan panel surya. Semuanya dikelola bersama warga.'],[1,'Warga bisa ikut dari mana, Kak?'],[0,'Datangi pos-pos di area program dan ngobrol dengan pengelolanya. Nanti diajak praktik langsung.'],[0,'Dari rumah juga bisa: pilah sampah, dan bawa wadah sendiri kalau belanja.']];
     case 'layang':return [[0,'Kak, lihat! Layanganku paling tinggi di lapangan.'],[0,'Bikin sendiri, lho. Rangkanya bambu sisa pagar kolam, kertasnya koran bekas, lemnya nasi.'],[1,'Keren! Benangnya nanti dibawa pulang, ya?'],[0,'Iya, Kak. Benang putus yang nyangkut di pohon bisa melilit burung. Jadi kami gulung lagi.'],[0,'Mainnya juga di lapangan, jauh dari jalan dan kabel listrik.']];
     case 'sumi':return [[0,'Eh, ada tamu. Mbah lagi nyapu daun kering.'],[0,'Dulu daunnya Mbah bakar. Asapnya bikin batuk, cucu Mbah jadi sesak.'],[0,'Sekarang daunnya masuk keranjang bambu itu, dicampur sisa sayur. Sebulan jadi kompos buat pot cabai.'],[1,'Hemat pupuk, udaranya juga bersih ya, Mbah.'],[0,'Betul. Anak KKN di sebelah yang ngajari.']];
+    case 'aan':return store.quest>QUEST.findIndex(x=>x.k==='aan2')?[[0,'Makasih fotonya! Sudah kupakai buat publikasi Aksara Peduli.'],[0,'Kalau mau lihat lagi, albumnya ada di kameraku.'],[1,'Sama-sama, Kak.']]
+      :[[0,'Halo! Aku Aan, kadiv PDD KKN ITERA. Kerjaanku publikasi, dekorasi, dan dokumentasi.'],[0,'Spanduk sosialisasi itu juga tim PDD yang bikin.'],[1,'Pantas rapi, Kak.'],[0,'Senyum, ya! Satu, dua, tiga... Nah, kamu masuk dokumentasi KKN.']];
     case 'raka':return [[0,'Kak, jajan di warung sekarang boleh bawa wadah sendiri, lho.'],[1,'Bagus, jadi bungkus plastiknya berkurang.']];
     default:return [[0,'Mau ke lapak? Lele segar paling enak dibungkus daun pisang.']];
   }
@@ -394,6 +429,7 @@ function talkAfter(t){
   if(t.id==='kolam')return ()=>enterGame('lele');
   if(t.id==='dodo'){const q=qCur();return q&&q.to.includes('dodo')?()=>enterGame('lele'):null}
   if(t.id==='maggot')return ()=>enterGame('pilah');
+  if(t.id==='aan'){const q=qCur();return q&&q.k==='aan2'?showAlbum:store.quest>QUEST.findIndex(x=>x.k==='aan2')?showAlbum:null}
   if((t.id==='lapak'||t.id==='kopdes')&&store.lele>0)return openLapak;
   return null;
 }
@@ -449,8 +485,8 @@ function pilahTable(){
   return `<div class="pinfo">${BINS.map((b,i)=>`<div class="pcol"><div class="phead">${img(th.bins[i])}<strong>${b}</strong><small>${BIN_HINT[i]}</small></div>`+
     `<ul aria-label="Masuk ${b}">${ITEMS.map((it,j)=>it.b===i?`<li>${img(th.items[j])}<span>${it.n}</span></li>`:'').join('')}</ul></div>`).join('')}</div>`;
 }
-/* Kartu pembuka Pilah dikecilkan bertahap sampai muat di layar yang pendek, misalnya ponsel mendatar */
-function fitOv(){if(ovEl.hidden||!ovEl.classList.contains('pilah'))return;let k=1;ovEl.style.setProperty('--k',k);
+/* Kartu pembuka Pilah dan kartu foto dikecilkan bertahap sampai muat di layar yang pendek, misalnya ponsel mendatar */
+function fitOv(){if(ovEl.hidden||!(ovEl.classList.contains('pilah')||ovEl.classList.contains('foto')))return;let k=1;ovEl.style.setProperty('--k',k);
   while(ovEl.scrollHeight>ovEl.clientHeight+1&&k>.45){k-=.05;ovEl.style.setProperty('--k',k.toFixed(2))}}
 /* Mading desa: kamera mendekat ke papan, lalu posternya terbuka sebagai kertas tutorial Pilah Sampah */
 let madT=0;
@@ -460,6 +496,22 @@ function showMading(){
     `<p class="how"><strong>Cara main</strong> Ketuk lajur, atau panah kiri dan kanan lalu spasi. Salah wadah memunculkan kartu fakta singkat.</p></div>`+
     `<div class="row"><button data-act="tutup-mading">Tutup</button></div>`,true,'pilah mading');fitOv();focusScreen()}
 function closeMading(){if(rphase!=='mading')return;rphase='jalan';ov(null);sfx('swish');focusScreen()}
+/* Mode kamera misi Aan: kamera berpindah ke mata tokoh di tanda kamera, bingkai fokus mengecil, lalu jepret.
+   Gambar diambil dari layar 3D tepat setelah digambar, jadi HUD dan tanda misi tidak ikut terfoto. */
+let fotoS=null,fotoT=0,fotoShot=false,fotoFlash=0,snapReq=null;
+function openFoto(s){if(rphase!=='jalan'||!W)return;audioInit();rphase='foto';fotoS=s;fotoT=0;fotoShot=false;
+  ov('<button class="alt" data-act="foto-batal">Batal</button>',false,'skipi');sfx('open');
+  live.textContent=`Mode kamera: ${s.name}. Tunggu fokus, lalu tekan ${touchOn?'layar':'F'} untuk memotret. ${touchOn?'Batal':'Esc'} untuk kembali.`}
+function fotoCancel(){if(rphase!=='foto'||fotoShot)return;rphase='jalan';fotoS=null;ov(null);sfx('swish');focusScreen()}
+function fotoSnap(){if(rphase!=='foto'||fotoShot||fotoT<.6)return;fotoShot=true;ov(null);sfx('jepret');
+  snapReq=url=>{const s=fotoS;fotoImg[s.id]=url;fotoSave();store.foto|=1<<s.i;save();fotoFlash=1;if(fotoN()>=FOTO.length)qEvent('foto');setTimeout(()=>fotoCard(s,url),480)}}
+const polFig=(f,url)=>`<figure class="pol">${url?`<img src="${url}" alt="Foto ${f.name.toLowerCase()}" width="192" height="144">`:'<span class="ph"></span>'}<figcaption>${f.name}</figcaption></figure>`;
+function fotoCard(s,url){if(rphase!=='foto')return;rphase='kartu';fotoS=null;fotoShot=false;const n=fotoN(),all=n>=FOTO.length;
+  ov(`<div class="polo">${polFig(s,url)}</div><div class="side"><b>Jepret!</b><p>${all?'Lima foto lengkap! Bawa kameranya kembali ke Aan.':`Foto ${n} dari ${FOTO.length} tersimpan di kamera Aan.`}</p><div class="row"><button data-act="tutup">Lanjut</button></div></div>`,true,'foto satu');fitOv();
+  live.textContent=`Foto ${s.name} tersimpan, ${n} dari ${FOTO.length}.`+(all?' Bawa kameranya ke Aan.':'')}
+function showAlbum(){rphase='kartu';sfx('coin');
+  ov(`<b>Album dokumentasi KKN</b><div class="polo album">${FOTO.map(f=>polFig(f,fotoImg[f.id])).join('')}</div><p>Aan memakai foto-fotomu untuk publikasi Aksara Peduli.</p><div class="row"><button data-act="tutup">Lanjut jelajah</button></div>`,true,'foto');fitOv();
+  live.textContent='Album dokumentasi KKN: lima foto sudut desa.'}
 const BTN_GO='<div class="row"><button data-act="main">Mulai</button><button class="alt" data-act="kembali">Kembali</button></div>';
 const BTN_END='<div class="row"><button data-act="main">Main lagi</button><button class="alt" data-act="kembali">Kembali jelajah</button></div>';
 function enterGame(id){mode=id;gphase='ready';G().reset();setSong(id);ov(INTRO[id]()+BTN_GO,id==='pilah',id==='pilah'?'pilah':'');fitOv();focusScreen()}
@@ -531,14 +583,14 @@ ovEl.addEventListener('click',e=>{if(e.target.id==='bigmap'){e.stopPropagation()
   const b=e.target.closest('button');if(!b)return;e.stopPropagation();
   if(b.dataset.tg){toggle(b.dataset.tg);return}
   const a=b.dataset.act;
-  if(a==='buka'){if(introSeen)toTitle();else startIntro()}else if(a==='lewati-intro')endIntro();else if(a==='peta')openMap();else if(a==='tutup-peta')closeMap();else if(a==='tutup-mading')closeMading();
+  if(a==='buka'){if(introSeen)toTitle();else startIntro()}else if(a==='lewati-intro')endIntro();else if(a==='peta')openMap();else if(a==='tutup-peta')closeMap();else if(a==='tutup-mading')closeMading();else if(a==='foto-batal')fotoCancel();
   else if(a==='jalan')startWalk();else if(a==='prev')pickAvatar(store.avatar-1);else if(a==='next')pickAvatar(store.avatar+1);else if(a==='main')startGame();else if(a==='kembali')backToWalk();else if(a==='lanjut')resume();else if(a==='keluar')quitGame();else if(a==='keluar-game')exitGame();else if(a==='main-lagi')playAgain();else if(a==='menu')toTitle();else if(a==='tutup')closeCard();else if(a==='bungkus')bungkus(b.dataset.v);else if(a==='ulang-misi')qRestart();else if(a==='perkecil'){exitFull();resume()}});
 ovEl.addEventListener('pointerdown',e=>e.stopPropagation());
 
 for(const id of ['#mus','#sfxb','#pix'])$(id).addEventListener('click',e=>toggle(e.currentTarget.dataset.tg));
 function pressA(){
   if(mode!=='jelajah'){if(gphase==='play')G().a();else if(gphase==='pause')resume();else startGame();return}
-  if(rphase==='title')startWalk();else if(rphase==='jalan'){const t=W&&W.near();if(t){if(t.cat)W.pet();else if(t.mading)openMading();else talkTo(t)}}else if(rphase==='mading')closeMading();else if(rphase==='bicara')talkStep();else if(rphase==='kartu'){if(!lapak)closeCard()}else if(rphase==='jeda')resume();else if(rphase==='peta')closeMap();else if(rphase==='intro')endIntro();
+  if(rphase==='title')startWalk();else if(rphase==='jalan'){const t=W&&W.near();if(t){if(t.cat)W.pet();else if(t.mading)openMading();else if(t.foto)openFoto(t);else talkTo(t)}}else if(rphase==='mading')closeMading();else if(rphase==='foto')fotoSnap();else if(rphase==='bicara')talkStep();else if(rphase==='kartu'){if(!lapak)closeCard()}else if(rphase==='jeda')resume();else if(rphase==='peta')closeMap();else if(rphase==='intro')endIntro();
 }
 $('#bA').addEventListener('click',e=>{e.stopPropagation();pressA()});
 const pbEl=$('#pb');pbEl.addEventListener('click',e=>{e.stopPropagation();pause()});pbEl.addEventListener('pointerdown',e=>e.stopPropagation());
@@ -557,6 +609,7 @@ window.addEventListener('keydown',e=>{
   if(rphase==='peta'&&/^(KeyM|Escape|KeyP)$/.test(e.code)){closeMap();e.preventDefault();return}
   if(rphase==='intro'&&/^(Space|Enter|Escape)$/.test(e.code)){endIntro();e.preventDefault();return}
   if(rphase==='mading'&&/^(Space|Enter|Escape|KeyF|KeyP)$/.test(e.code)){closeMading();e.preventDefault();return}
+  if(rphase==='foto'){if(/^(Space|Enter|KeyF)$/.test(e.code)){fotoSnap();e.preventDefault()}else if(/^(Escape|KeyP)$/.test(e.code)){fotoCancel();e.preventDefault()}return}
   if(e.target.closest&&e.target.closest('button,a,input,select'))return;
   if(mode==='jelajah'&&rphase==='jalan'&&e.code==='KeyM'){openMap();e.preventDefault();return}
   if(mode==='jelajah'&&rphase==='title'&&/^(ArrowLeft|ArrowRight|KeyA|KeyD)$/.test(e.code)){pickAvatar(store.avatar+(/Left|KeyA/.test(e.code)?-1:1));e.preventDefault();return}
@@ -583,6 +636,7 @@ const ptrs=new Map();let pinch0=0;
 screen.addEventListener('pointerdown',e=>{
   focusScreen();
   if(mode!=='jelajah'){if(gphase==='play'&&G()){e.preventDefault();G().tap(e)}return}
+  if(rphase==='foto'){e.preventDefault();fotoSnap();return}
   if(rphase!=='jalan')return;
   {const b=screen.getBoundingClientRect(),m=mmGeo(),x=(e.clientX-b.left)/b.width*HW,y=(e.clientY-b.top)/b.height*HH;if(Math.hypot(x-m.cx,y-m.cy)<m.r+6){e.preventDefault();openMap();return}}
   e.preventDefault();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,moved:false});
@@ -602,7 +656,7 @@ const endPtr=e=>{const p=ptrs.get(e.pointerId);if(!p)return;ptrs.delete(e.pointe
 screen.addEventListener('pointerup',endPtr);screen.addEventListener('pointercancel',endPtr);
 screen.addEventListener('wheel',e=>{if(mode!=='jelajah'||rphase!=='jalan'||document.activeElement!==screen)return;e.preventDefault();camS.dist=clamp(camS.dist*(e.deltaY>0?1.1:.9),6,24)},{passive:false});
 
-const hotState=()=>({best:store.best,bestPilah:store.bestPilah,music:store.music,sfx:store.sfx,pixel:store.pixel,lele:store.lele,koin:store.koin,pakan:store.pakan,avatar:store.avatar,quest:store.quest,yaw:camS.yaw,pitch:camS.pitch,dist:camS.dist,px:W?W.pos().x:null,pz:W?W.pos().z:null});
+const hotState=()=>({best:store.best,bestPilah:store.bestPilah,music:store.music,sfx:store.sfx,pixel:store.pixel,lele:store.lele,koin:store.koin,pakan:store.pakan,avatar:store.avatar,quest:store.quest,foto:store.foto,yaw:camS.yaw,pitch:camS.pitch,dist:camS.dist,px:W?W.pos().x:null,pz:W?W.pos().z:null});
 
 /* Gambar: render kecil lalu dithering 4x4 */
 let post,pscene,pcam,T3;
@@ -618,6 +672,10 @@ function makeRenderer(){
   pscene=new T3.Scene();pscene.add(new T3.Mesh(new T3.PlaneGeometry(2,2),pmat));pcam=new T3.OrthographicCamera(-1,1,1,-1,0,1);
 }
 function resize(){if(!R)return;if(store.pixel)R.setSize(LW,LH,false);else{const b=glc.getBoundingClientRect(),d=Math.min(window.devicePixelRatio||1,2);R.setSize(Math.max(LW,Math.round(b.width*d)),Math.max(LH,Math.round(b.height*d)),false)}}
+/* Potongan 4:3 dari tengah layar 3D, dikecilkan ke 192x144 */
+function grabShot(){const c=document.createElement('canvas');c.width=192;c.height=144;const g=c.getContext('2d');g.imageSmoothingEnabled=false;
+  const sw=glc.width,sh=glc.height,cw=Math.min(sw,sh*4/3),ch=cw*3/4;g.drawImage(glc,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,192,144);
+  try{return c.toDataURL('image/jpeg',.82)}catch(e){return ''}}
 function draw3d(sc,cam){if(store.pixel){R.setRenderTarget(post);R.render(sc,cam);R.setRenderTarget(null);R.render(pscene,pcam)}else{R.setRenderTarget(null);R.render(sc,cam)}}
 function kit(seed0){
   const MC={};let seed=seed0;
@@ -667,6 +725,8 @@ const LOOK={
   kkni:{skin:0xd3a07a,shirt:0x8a96a0,vest:0x8a5a36,kkn:1,pants:0x2b2e33,hair:0x2a1f17,head:'long'},
   /* Cecep, ketua KKN ITERA: rompi KKN, kacamata, poni ke depan */
   cecep:{skin:0xc98e62,shirt:0xe8e4da,vest:0x8a5a36,kkn:1,pants:0x2b2e33,hair:0x1b1a17,head:'short',glasses:1,poni:1},
+  /* Aan, kadiv PDD KKN: rompi KKN, topi, kamera bertali di leher */
+  aan:{skin:0xc08a5e,shirt:0x3a4a3f,vest:0x8a5a36,kkn:1,pants:0x2b2e33,hair:0x1b1a17,head:'topi',hat:0x1d201e,camera:1},
   mhsj2:{skin:0xc98e62,shirt:0x1d201e,inner:0xf1efe6,badge:0xd8b56a,pants:0x2b2e33,hair:0x1b1a17,head:'hijab',hijab:0x2f5a3a,skirt:1},
   ojek1:{skin:0xc08a5e,shirt:0x2f4f6a,pants:0x2b2e33,hair:0x1b1a17,head:'helm',hat:0xb3352a},
   ojek2:{skin:0xc98e62,shirt:0x6f8f4e,pants:0x3a3328,hair:0x1b1a17,head:'helm',hat:0xe8e4da},
@@ -728,6 +788,7 @@ function portrait(c,o){
   const g=c.getContext('2d'),hex=n=>'#'+n.toString(16).padStart(6,'0'),r=(x,y,w,h,col)=>{g.fillStyle=col;g.fillRect(x,y,w,h)};
   g.clearRect(0,0,16,16);r(0,0,16,16,'#1E5B3A');
   r(2,12,12,4,hex(o.shirt));if(o.apron)r(6,13,4,3,hex(o.apron));if(o.inner)r(7,12,2,4,hex(o.inner));if(o.vest){r(2,12,4,4,hex(o.vest));r(10,12,4,4,hex(o.vest));r(11,13,2,1,'#e8a33a');r(7,13,2,2,'#f1efe6')}if(o.badge)r(10,13,1,1,hex(o.badge));
+  if(o.camera){r(5,12,6,4,'#1d201e');r(7,13,2,2,'#7d9a96');r(9,12,1,1,'#b3352a')}
   r(6,11,4,1,hex(o.skin));r(4,4,8,7,hex(o.skin));
   r(6,7,1,1,'#0E1411');r(9,7,1,1,'#0E1411');
   if(o.kumis){r(6,9,4,1,hex(o.hair));r(7,10,2,1,'#8a4a3a')}else r(7,9,2,1,'#8a4a3a');
@@ -1070,6 +1131,12 @@ function buildWorld(){
 
   /* Penanda pos di atas kepala warga */
   const markM=new T3.MeshBasicMaterial({color:0xB9DB8F});
+  /* Tanda kamera misi foto: ikon kamera berputar di atas lingkaran, hanya saat misi foto berjalan dan belum dipotret */
+  const fotoMk=FOTO.map(f=>{const g=new T3.Group();g.position.set(f.x,1.25,f.z);add(g);
+    g.add(mesh(box(.44,.28,.16),0x1d201e,0,0,0));g.add(mesh(box(.15,.07,.12),0x1d201e,-.1,.17,0));
+    for(const z of [-1,1]){g.add(mesh(new T3.CylinderGeometry(.1,.1,.06,10).rotateX(Math.PI/2),0xF5F4EF,0,-.01,z*.1));g.add(mesh(new T3.CylinderGeometry(.065,.065,.02,10).rotateX(Math.PI/2),0xB9DB8F,0,-.01,z*.135))}
+    const r=add(new T3.Mesh(new T3.RingGeometry(.7,.88,16).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({color:0xF5F4EF,transparent:true,opacity:.55,depthWrite:false})));r.position.set(f.x,.05,f.z);
+    g.visible=r.visible=false;return {g,r}});
   const marks=POSTS.map(p=>{const m=add(new T3.Mesh(new T3.OctahedronGeometry(.28,0),markM));m.position.set(p.x,2.4,p.z);
     const r=add(new T3.Mesh(new T3.RingGeometry(1.05,1.25,16).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({color:0xB9DB8F,transparent:true,opacity:.45,depthWrite:false})));r.position.set(p.x,.05,p.z);return {m,r}});
 
@@ -1131,7 +1198,13 @@ function buildWorld(){
     if(w.rod){const tk=talkers[talkers.length-1];add(mesh(new T3.CylinderGeometry(.19,.16,.4,8),0x2f6b3a,x,.2,z));
       add(mesh(new T3.CylinderGeometry(.17,.13,.27,8),0xb3352a,x+.1,.135,z+.62));add(mesh(new T3.CircleGeometry(.15,8).rotateX(-Math.PI/2),0x5c563f,x+.1,.25,z+.62));C(x+.1,z+.62,.22);
       const rod=new T3.Group();rod.position.set(.3,.65,.39);rod.rotation.x=.96;o.kid.add(rod);rod.add(mesh(new T3.CylinderGeometry(.012,.024,2.6,5).translate(0,1.3,0),0x6a4a2a,0,0,0));
-      o.kid.add(mesh(box(.008,1.3,.008),0xe8e4da,.3,1.49,2.52));tk.flo=mesh(new T3.SphereGeometry(.05,6,4),0xc8372d,.3,.84,2.52);o.kid.add(tk.flo)}}
+      o.kid.add(mesh(box(.008,1.3,.008),0xe8e4da,.3,1.49,2.52));tk.flo=mesh(new T3.SphereGeometry(.05,6,4),0xc8372d,.3,.84,2.52);o.kid.add(tk.flo)}
+    /* Aan: kamera bertali leher, diangkat ke depan muka saat memotret, turun ke dada kalau didekati. Lampu kilat menyala sesekali */
+    if(w.cam){const tk=talkers[talkers.length-1],cg=new T3.Group();cg.position.set(0,1.13,.34);o.kid.add(cg);
+      cg.add(mesh(box(.34,.2,.12),0x1d201e,0,0,0));cg.add(mesh(new T3.CylinderGeometry(.075,.085,.14,10).rotateX(Math.PI/2),0x2e3330,0,-.01,.12));
+      cg.add(mesh(new T3.CylinderGeometry(.056,.056,.02,10).rotateX(Math.PI/2),0x7d9a96,0,-.01,.195));cg.add(mesh(box(.1,.05,.08),0x1d201e,-.08,.12,0));cg.add(mesh(box(.04,.03,.04),0xb3352a,.11,.115,0));
+      const fl=new T3.Mesh(box(.1,.06,.02),new T3.MeshBasicMaterial({color:0xffffff}));fl.position.set(-.08,.12,.045);fl.visible=false;cg.add(fl);
+      for(const sx of [-.1,.1])o.kid.add(mesh(box(.03,.24,.02),0x1d201e,sx,1,.165));tk.camG=cg;tk.camF=fl;tk.shot=2+rnd()*3;tk.camT=0}}
   for(const t of talkers)if(t.kite)t.o.armL.add(mesh(new T3.CylinderGeometry(.09,.09,.1,8).rotateZ(Math.PI/2),0x8d9592,0,-.5,.08));
   /* Layangan: wajik dua warna dengan ekor berpita, benang dari tangan anak yang melengkung sedikit */
   const kites=[],kHand=new T3.Vector3(),kTail=new T3.Vector3();
@@ -1335,6 +1408,7 @@ function buildWorld(){
     nearT=null;let bd=9;const qt=qCur();for(const t of talkers){const d=Math.hypot(t.x-me.position.x,t.z-me.position.z),dd=d-(qt&&qt.to.includes(t.id)?.8:0);if(d<(t.post?2.6:1.8)&&dd<bd){bd=dd;nearT=t}}
     {const d=Math.hypot(cat.x-me.position.x,cat.z-me.position.z);if(d<1.5&&d<bd){bd=d;nearT=cat}}
     {const d=Math.hypot(MD.x-me.position.x,MD.z-me.position.z);if(d<2.1&&d<bd){bd=d;nearT=MD}}
+    if(qt&&qt.ev==='foto')for(const f of FOTO){if(fotoDone(f.i))continue;const d=Math.hypot(f.x-me.position.x,f.z-me.position.z);if(d<1.5&&d-.8<bd){bd=d-.8;nearT=f}}
     const talking=talk?talk.t:null,line=talk?talk.lines[talk.i]:null,typing=line&&talk.n<line[1].length;
     /* Warga memanggil minta bantuan: balon teks di atas kepala, paling banyak dua sekaligus */
     const calling=rphase==='jalan';let nb=0;
@@ -1370,6 +1444,8 @@ function buildWorld(){
       if(t.kite)t.o.armL.rotation.x=(t===nearT&&!talking)||(t.bub&&t.bub.call)?-2.5+Math.sin(clock*7)*.3:-.95;
       if(t.sweep){const a=Math.sin(clock*3.1+t.x);if(!focus&&!chat){t.o.armR.rotation.x=t.o.armL.rotation.x=-.7+a*.1;turn(k,t.face+a*.38,dt*8)}else t.o.armR.rotation.x=t.o.armL.rotation.x=-.55}
       if(t.clip)t.o.armL.rotation.x=-.75;
+      if(t.camG){const shoot=!focus&&!chat,kk=Math.min(1,dt*6);t.camG.position.y+=((shoot?1.13:.8)-t.camG.position.y)*kk;t.camG.position.z+=((shoot?.34:.25)-t.camG.position.z)*kk;
+        if(shoot){t.o.armL.rotation.x=t.o.armR.rotation.x=-1.85;if((t.shot-=dt)<=0){t.shot=3+rnd()*4;t.camT=.09}}t.camT-=dt;t.camF.visible=t.camT>0}
       /* pelampung bergoyang pelan, sesekali tenggelam sebentar seperti disambar lele */
       if(t.rod){t.o.armR.rotation.x=t.o.armL.rotation.x=-1;t.flo.position.y=.84+Math.sin(clock*2.1+t.x)*.012-(Math.sin(clock*.7)>.95?.05:0)}
     }
@@ -1410,7 +1486,12 @@ function buildWorld(){
      if(c.bub){c.bub.t-=dt;if(c.bub.t<=0||!walking)c.bub=null}
      for(let i=hearts.length-1;i>=0;i--){hearts[i].t+=dt;if(hearts[i].t>1.4)hearts.splice(i,1)}}
     if(talking){turn(me,Math.atan2(talking.x-me.position.x,talking.z-me.position.z),dt*8);if(line[0]===1&&typing)PL.armR.rotation.x=-.9+Math.sin(clock*9)*.35}
-    marks.forEach((k,i)=>{const n=nearT&&nearT.post===POSTS[i];k.m.position.y=2.4+Math.sin(clock*2.4+i)*.15;k.m.rotation.y=clock*1.6;k.m.scale.setScalar(n?1.3:1);k.m.visible=!(talking&&talking.post===POSTS[i]);k.r.material.opacity=n?.85:.4});
+    /* saat memotret, tanda pos dan tanda kamera disembunyikan supaya fotonya bersih */
+    const shooting=rphase==='foto';
+    marks.forEach((k,i)=>{const n=nearT&&nearT.post===POSTS[i];k.m.position.y=2.4+Math.sin(clock*2.4+i)*.15;k.m.rotation.y=clock*1.6;k.m.scale.setScalar(n?1.3:1);k.m.visible=!shooting&&!(talking&&talking.post===POSTS[i]);k.r.visible=!shooting;k.r.material.opacity=n?.85:.4});
+    {const fq=qCur(),fon=!!fq&&fq.ev==='foto'&&!shooting;fotoMk.forEach((k,i)=>{const v=fon&&!fotoDone(i);k.g.visible=k.r.visible=v;
+      if(v){k.g.position.y=1.25+Math.sin(clock*2.4+i)*.12;k.g.rotation.y=clock*1.6;k.r.material.opacity=nearT===FOTO[i]?.9:.5}})}
+    me.visible=!shooting;
     ledM.color.setHex(Math.sin(clock*4)>0?0xB9DB8F:0x3a4a2a);
     if(flagG){const a=flagG.attributes.position;for(let i=0;i<a.count;i++){const x=flag0[i*3];a.setZ(i,Math.sin(clock*5-x*3)*.13*x)}a.needsUpdate=true}
     netMat.opacity+=((inside()?.08:.45)-netMat.opacity)*Math.min(1,dt*6);
@@ -1420,6 +1501,8 @@ function buildWorld(){
     /* Mading: tokoh menepi ke sisi barat papan (menjauh dari Mbak Rina), kamera meluncur ke depan papan */
     else if(rphase==='mading'){const dx=MD.sx-p.x,dz=MD.sz-p.z,d=Math.hypot(dx,dz);if(d>.04){const st=Math.min(d,dt*3.2);p.x+=dx/d*st;p.z+=dz/d*st;walkPh+=dt*16}
       turn(me,Math.atan2(MD.x-p.x,MD.z-p.z),dt*8);camPos.set(MD.x+MD.nx*2.25,MD.y+.05,MD.z+MD.nz*2.25);look.set(MD.x,MD.y,MD.z)}
+    else if(rphase==='foto'&&fotoS){const f=fotoS,dx=f.x-f.at[0],dz=f.z-f.at[2],dl=Math.hypot(dx,dz)||1;
+      camPos.set(f.x+dx/dl*.4,1.6,f.z+dz/dl*.4);look.set(f.at[0]+Math.sin(clock*1.3)*.04,f.at[1]+Math.sin(clock*1.9)*.03,f.at[2]);turn(me,Math.atan2(-dx,-dz),dt*8)}
     /* Sosialisasi KKN: kamera dari sisi jalan di utara supaya muka spanduk dan kerumunan terlihat, tidak masuk ke tengah kerumunan */
     else if(talking&&talking.id==='kkn'){const mx=(p.x+talking.x)/2,mz=(p.z+talking.z)/2,a=Math.atan2(talking.x-p.x,talking.z-p.z);
       /* serong dari sisi jalan: tegak lurus garis tokoh dan Cecep, ditarik ke utara supaya keduanya dan muka spanduk terlihat */
@@ -1434,7 +1517,7 @@ function buildWorld(){
       let yw=y1;if(f1<1){ocB.set(mx+Math.sin(y2)*5.6,2.3,mz+Math.cos(y2)*5.6);if(clearFrac(ocA,ocB)>f1)yw=y2}
       camPos.set(mx+Math.sin(yw)*5.6,2.3,mz+Math.cos(yw)*5.6);look.set(mx,.45,mz);unblock(ocA,camPos)}
     else{const cp=Math.cos(camS.pitch);camPos.set(p.x+Math.sin(camS.yaw)*cp*camS.dist,Math.sin(camS.pitch)*camS.dist+.6,p.z+Math.cos(camS.yaw)*cp*camS.dist);look.set(p.x,1,p.z);ocA.set(p.x,1.1,p.z);unblock(ocA,camPos)}
-    const k=Math.min(1,dt*(rphase==='title'?3:rphase==='mading'?3.4:7));cam.position.lerp(camPos,k);lookCur.lerp(look,k);cam.lookAt(lookCur);
+    const k=Math.min(1,dt*(rphase==='title'?3:rphase==='mading'||rphase==='foto'?3.4:7));cam.position.lerp(camPos,k);lookCur.lerp(look,k);cam.lookAt(lookCur);
     sun.position.set(p.x-14,26,p.z+10);sun.target.position.set(p.x,0,p.z);
   }
   const pv=new T3.Vector3();
@@ -1958,9 +2041,9 @@ function drawBigMap(){
 }
 /* Tombol aksi di dekat objek, seperti game pada umumnya: kotak kecil di atas kepala (atau di atas papan mading),
    berisi nama dan tombolnya. Kalau titik itu di luar layar, kotaknya turun ke tengah bawah. */
-const topY=t=>t.cat?1.05:t.mading?2.5:t.post?2.85:(t.sit?1.6:2.1)*(LOOK[t.look].scale||1);
+const topY=t=>t.cat?1.05:t.foto?1.6:t.mading?2.5:t.post?2.85:(t.sit?1.6:2.1)*(LOOK[t.look].scale||1);
 function drawPrompt(t,P,draw){
-  const verb=t.cat?'Elus':t.mading?'Baca':'Ngobrol',key=touchOn?'Aksi':'F',kw=key.length*8+6,rw=kw+5+verb.length*8,w=Math.max(t.name.length*8,rw)+14,h=30;
+  const verb=t.cat?'Elus':t.mading?'Baca':t.foto?'Foto':'Ngobrol',key=touchOn?'Aksi':'F',kw=key.length*8+6,rw=kw+5+verb.length*8,w=Math.max(t.name.length*8,rw)+14,h=30;
   const p=W.proj(t.x,topY(t),t.z),ax=p?p[0]:HW/2,ay=p?p[1]:HH-8;
   const bx=Math.round(clamp(ax-w/2,2,HW-w-2)),by=Math.round(clamp(ay-h-6,2,HH-h-8)),G2='#B9DB8F',D='#0E1411';
   if(!draw){P.push({x:bx-1,y:by-1,w:w+2,h:h+6});return}
@@ -1974,7 +2057,7 @@ function drawPrompt(t,P,draw){
 }
 /* Misi di HUD: catatan di pojok kiri atas, pemberitahuan di tengah atas, tanda seru di atas kepala orang yang dituju */
 function wrapTxt(s,n){const o=[];let l='';for(const w of s.split(' ')){if(l&&(l+' '+w).length>n){o.push(l);l=w}else l=l?l+' '+w:w}if(l)o.push(l);return o}
-function qTargets(){const q=qCur();return q&&W?W.talkers.filter(t=>q.to.includes(t.id)):[]}
+function qTargets(){const q=qCur();if(!q||!W)return [];if(q.ev==='foto')return FOTO.filter(f=>!fotoDone(f.i));return W.talkers.filter(t=>q.to.includes(t.id))}
 function qTarget(){const q=W.pos();let b=null,bd=1e9;for(const t of qTargets()){const d=Math.hypot(t.x-q.x,t.z-q.z);if(d<bd){bd=d;b=t}}return b?{t:b,d:bd}:null}
 function qMark(near,P){
   const g=qTarget();if(!g||g.t===near)return;
@@ -1985,12 +2068,27 @@ function qMark(near,P){
 }
 function drawTracker(){
   const q=qCur();if(!q)return;
-  const pw=Math.min(Math.floor(HW*.36),196),lines=wrapTxt(q.title,Math.floor((pw-14)/8)).slice(0,3),x=4,y=46,h=19+lines.length*11+3,g=qTarget();
+  const title=q.ev==='foto'?`Foto sudut desa ${fotoN()}/${FOTO.length}`:q.title;
+  const pw=Math.min(Math.floor(HW*.36),196),lines=wrapTxt(title,Math.floor((pw-14)/8)).slice(0,3),x=4,y=46,h=19+lines.length*11+3,g=qTarget();
   hx.fillStyle='rgba(14,20,17,.8)';hx.fillRect(x,y,pw,h);
   hx.fillStyle=qFlash>0&&Math.sin(clock*20)>0?'#F5F4EF':'#B9DB8F';hx.fillRect(x,y,3,h);
   txt(`Misi ${store.quest+1}/${QUEST.length}`,x+8,y+5,8,'#B9DB8F');
   if(g)txt(Math.round(g.d)+' m',x+pw-5,y+5,8,'#F5F4EF','right');
   lines.forEach((l,i)=>txt(l,x+8,y+18+i*11,8,'#F5F4EF'));
+}
+/* Jendela bidik: sudut bingkai mengecil saat fokus, titik fokus di tengah, nama tempat, lalu tombol jepret. Kilat putih sesudah jepret */
+function drawFinder(){
+  const s=fotoS,W2='#F5F4EF',G2='#B9DB8F',D='#0E1411';
+  if(s){const m=Math.round(HH*.07),L=Math.round(HH*.1),o=Math.round(Math.max(0,1-fotoT/.6)*16),ok=fotoT>=.6,c=ok?G2:W2;hx.fillStyle=c;
+    for(const [sx,sy] of [[-1,-1],[1,-1],[-1,1],[1,1]]){const x=sx<0?m-o:HW-m+o,y=sy<0?m-o:HH-m+o;
+      hx.fillRect(sx<0?x:x-L,sy<0?y:y-2,L,2);hx.fillRect(sx<0?x:x-2,sy<0?y:y-L,2,L)}
+    const cx=HW>>1,cy=HH>>1;hx.fillRect(cx-7,cy,4,1);hx.fillRect(cx+4,cy,4,1);hx.fillRect(cx,cy-7,1,4);hx.fillRect(cx,cy+4,1,4);
+    txt(s.name,HW/2,m+6,8,W2,'center');txt(`${fotoN()+1}/${FOTO.length}`,m+6,m+6,8,G2);
+    if(ok&&!fotoShot){const key=touchOn?'Ketuk':'F',verb='Jepret',kw=key.length*8+6,w=kw+5+verb.length*8+14,h=18,bx=Math.round((HW-w)/2),by=HH-m-h-8;
+      hx.fillStyle=G2;hx.fillRect(bx-1,by-1,w+2,h+2);hx.fillStyle=D;hx.fillRect(bx,by,w,h);
+      hx.fillStyle=W2;hx.fillRect(bx+7,by+4,kw,10);hx.font='8px '+PX;hx.textAlign='center';hx.textBaseline='top';hx.fillStyle=D;hx.fillText(key,bx+7+kw/2+.5,by+5);
+      txt(verb,bx+7+kw+5,by+5,8,G2)}}
+  if(fotoFlash>0){hx.fillStyle=`rgba(255,255,255,${Math.min(1,fotoFlash*1.4).toFixed(2)})`;hx.fillRect(0,0,HW,HH)}
 }
 function drawNote(){
   const n=qNotes[0];if(!n||n.t<=0)return;
@@ -2007,6 +2105,7 @@ function drawHud(){
     if(rphase==='intro'){if(intro)drawIntro();return}
     if(rphase==='title'){txt('Jelajah',HW/2,12,16,'#F5F4EF','center');txt('Tulung Singkip',HW/2,32,16,'#F5F4EF','center');return}
     if(rphase==='bicara')return;
+    if(rphase==='foto'||fotoFlash>0){drawFinder();return}
     const nt=rphase==='jalan'?W.near():null;
     if(rphase==='jalan'){const P=[];qMark(nt,P);if(nt)drawPrompt(nt,P,false);W.bubbles().map(b=>[b,W.proj(b.x,b.y,b.z)]).filter(a=>a[1]).sort((a,b)=>b[1][1]-a[1][1]).forEach(([b,p])=>bubble(p[0],p[1],b.txt,b.me,Math.min(1,b.t*3),P))}
     if(rphase==='jalan')for(const h of W.hearts()){if(h.t<0)continue;const p=W.proj(h.x,.8+h.t*.75,h.z);if(p){hx.globalAlpha=Math.max(0,Math.min(1,(1.4-h.t)*2.5));heart(p[0]+Math.sin(h.t*6+h.x*9)*3,p[1]);hx.globalAlpha=1}}
@@ -2044,10 +2143,12 @@ function frame(now){
   if(qFlash>0)qFlash-=dt;
   if(intro){intro.t+=dt;if(intro.t>=INTRO_END)endIntro()}
   if(rphase==='mading'&&madT>=0){madT+=dt;if(madT>.75){madT=-1;showMading()}}
+  if(rphase==='foto')fotoT+=dt;if(fotoFlash>0)fotoFlash=Math.max(0,fotoFlash-dt*2.6);
   if(mode!=='jelajah'&&gphase==='play'){timeLeft-=dt;const s=Math.ceil(timeLeft);if(s<=5&&s!==lastSec&&s>0){lastSec=s;sfx('tick')}if(timeLeft<=0)endGame()}
   if(R&&W&&L&&P&&rphase==='intro'&&mode==='jelajah')hum(0);
   else if(R&&W&&L&&P){
     const S=G()||W;S.update(dt);draw3d(S.scene,S.cam);
+    if(snapReq&&S===W){const f=snapReq;snapReq=null;f(grabShot())}
     hum(mode==='jelajah'&&rphase!=='jeda'&&rphase!=='title'?W.hum():0);
     ema+=(raw-ema)*.05;
     if(ema>21){slow+=dt;if(slow>2&&W.sun.castShadow){for(const x of [W,L,P])x.sun.castShadow=false;slow=0}}else slow=0;
@@ -2085,7 +2186,7 @@ function setLoad(p,msg){const i=$('#lbar i');if(i)i.style.width=Math.round(p*100
 const nap=ms=>new Promise(r=>setTimeout(r,ms));
 async function start(data){
   data=data||{};
-  for(const k of ['best','bestPilah','lele','koin','pakan','quest'])if(typeof data[k]==='number'&&data[k]>store[k])store[k]=data[k];
+  for(const k of ['best','bestPilah','lele','koin','pakan','quest','foto'])if(typeof data[k]==='number'&&data[k]>store[k])store[k]=data[k];
   if(typeof data.avatar==='number'&&AVATARS[data.avatar])store.avatar=data.avatar;
   if(!AVATARS[store.avatar])store.avatar=0;
   for(const k of ['yaw','pitch','dist'])if(typeof data[k]==='number')camS[k]=data[k];
