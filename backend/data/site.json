@@ -1,0 +1,243 @@
+{
+  "name": "Aksara Peduli Kemdiktisaintek ITERA",
+  "shortName": "Aksara Peduli ITERA",
+  "description": "Program Aksara Peduli Kemdiktisaintek Institut Teknologi Sumatera di Desa Tulung Singkip: budidaya lele bioflok, hidroponik, ternak maggot, pemantauan IoT, dan energi surya bersama masyarakat desa.",
+  "village": "Desa Tulung Singkip",
+  "address": [
+    "Jl. Terusan Ryacudu, Way Huwi",
+    "Kec. Jati Agung, Kabupaten Lampung Selatan",
+    "Lampung 35365"
+  ],
+  "mapsUrl": "https://www.google.com/maps/search/?api=1&query=Institut+Teknologi+Sumatera",
+  "copyright": "© All Rights Reserved. Divisi Web Development Aksara Peduli Kemdiktisaintek Institut Teknologi Sumatera",
+  "navLogos": [
+    {
+      "src": "img/logo/kemdiktisaintek.webp",
+      "alt": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+      "width": 721,
+      "height": 160,
+      "compact": {
+        "src": "img/logo/kemdiktisaintek-emblem.webp",
+        "alt": "",
+        "width": 158,
+        "height": 160,
+        "whiteSrc": "img/logo/kemdiktisaintek-emblem-white.webp"
+      },
+      "whiteSrc": "img/logo/kemdiktisaintek-white.webp"
+    },
+    {
+      "src": "img/logo/itera-pulau.webp",
+      "alt": "Institut Teknologi Sumatera",
+      "width": 79,
+      "height": 79
+    },
+    {
+      "src": "img/logo/bina-desa.webp",
+      "alt": "Bina Desa",
+      "width": 144,
+      "height": 144
+    }
+  ],
+  "footerLogos": [
+    {
+      "tier": 1,
+      "src": "img/logo/kemdiktisaintek.webp",
+      "alt": "Kemendiktisaintek",
+      "width": 721,
+      "height": 160,
+      "compact": {
+        "src": "img/logo/kemdiktisaintek-emblem.webp",
+        "alt": "Kemendiktisaintek",
+        "width": 158,
+        "height": 160
+      }
+    },
+    {
+      "tier": 1,
+      "src": "img/footer/02-ditjen-risbang.webp",
+      "alt": "Ditjen Riset dan Pengembangan",
+      "width": 251,
+      "height": 160
+    },
+    {
+      "tier": 1,
+      "src": "img/footer/03-diktisaintek-berdampak.webp",
+      "alt": "Diktisaintek Berdampak",
+      "width": 542,
+      "height": 160,
+      "compact": {
+        "src": "img/footer/03-diktisaintek-berdampak-bulat.webp",
+        "alt": "Diktisaintek Berdampak",
+        "width": 160,
+        "height": 160
+      }
+    },
+    {
+      "tier": 1,
+      "src": "img/footer/04-mahasiswa-berdampak.webp",
+      "alt": "Mahasiswa Berdampak",
+      "width": 517,
+      "height": 160
+    },
+    {
+      "tier": 2,
+      "src": "img/logo/itera-pulau.webp",
+      "alt": "Institut Teknologi Sumatera",
+      "width": 79,
+      "height": 79
+    },
+    {
+      "tier": 2,
+      "src": "img/footer/06-lppm-itera.webp",
+      "alt": "LPPM ITERA",
+      "width": 120,
+      "height": 47
+    },
+    {
+      "tier": 2,
+      "src": "img/footer/07-kkn-itera.webp",
+      "alt": "KKN ITERA",
+      "width": 223,
+      "height": 160
+    },
+    {
+      "tier": 3,
+      "src": "img/footer/99-km-itera.webp",
+      "alt": "KM-ITERA",
+      "width": 97,
+      "height": 160
+    }
+  ],
+  "socials": [
+    {
+      "name": "Bina Desa",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/aksara.desa_tulungsingkip/",
+          "icon": "instagram"
+        },
+        {
+          "label": "TikTok",
+          "url": "https://www.tiktok.com/@binadesa.km_itera",
+          "icon": "tiktok"
+        },
+        {
+          "label": "YouTube",
+          "url": "#",
+          "icon": "youtube"
+        },
+        {
+          "label": "Email",
+          "url": "#",
+          "icon": "mail"
+        }
+      ]
+    },
+    {
+      "name": "ITERA",
+      "links": [
+        {
+          "label": "Laman",
+          "url": "https://www.itera.ac.id",
+          "icon": "globe"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/iteraofficial/",
+          "icon": "instagram"
+        },
+        {
+          "label": "TikTok",
+          "url": "#",
+          "icon": "tiktok"
+        },
+        {
+          "label": "YouTube",
+          "url": "#",
+          "icon": "youtube"
+        },
+        {
+          "label": "Email",
+          "url": "#",
+          "icon": "mail"
+        }
+      ]
+    },
+    {
+      "name": "LPPM ITERA",
+      "links": [
+        {
+          "label": "Laman",
+          "url": "https://lppm.itera.ac.id",
+          "icon": "globe"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/lppm.itera/",
+          "icon": "instagram"
+        },
+        {
+          "label": "Email",
+          "url": "#",
+          "icon": "mail"
+        }
+      ]
+    },
+    {
+      "name": "KKN ITERA",
+      "links": [
+        {
+          "label": "Laman",
+          "url": "#",
+          "icon": "globe"
+        },
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/kkn_itera/",
+          "icon": "instagram"
+        },
+        {
+          "label": "Email",
+          "url": "#",
+          "icon": "mail"
+        }
+      ]
+    },
+    {
+      "name": "KM-ITERA",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/km_itera/",
+          "icon": "instagram"
+        },
+        {
+          "label": "TikTok",
+          "url": "#",
+          "icon": "tiktok"
+        },
+        {
+          "label": "YouTube",
+          "url": "#",
+          "icon": "youtube"
+        },
+        {
+          "label": "Email",
+          "url": "#",
+          "icon": "mail"
+        }
+      ]
+    },
+    {
+      "name": "Sosmas KM-ITERA",
+      "links": [
+        {
+          "label": "Instagram",
+          "url": "https://www.instagram.com/sosmaskm.itera/",
+          "icon": "instagram"
+        }
+      ]
+    }
+  ]
+}

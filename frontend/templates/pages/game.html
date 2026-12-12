@@ -1,0 +1,49 @@
+{{define "head"}}
+<link rel="preload" href="{{src "game/fonts/press-start-2p-400.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "game/jelajah.css"}}">
+<script src="{{asset "game/three.min.js"}}" defer></script>
+<script src="{{asset "game/jelajah.js"}}" defer></script>
+{{end}}
+
+{{define "content"}}
+<section class="band band-green jts" aria-labelledby="judul-game">
+  <div class="jts-head">
+    <h1 id="judul-game">{{.Title}}</h1>
+    <p class="keys-line">Jalan <kbd>WASD</kbd>, lompat <kbd>spasi</kbd>, ngobrol dan elus kucing <kbd>F</kbd>, peta <kbd>M</kbd>, jeda <kbd>P</kbd></p>
+  </div>
+  <div class="stage" data-site="{{url (printf "/%d/" .Year)}}" data-shop="{{url (printf "/%d/belanja/" .Year)}}">
+    <div class="screen" id="screen" tabindex="0" aria-label="Layar game Jelajah Tulung Singkip. Ketuk tanah untuk berjalan, seret untuk memutar kamera, ketuk warga di dekatmu untuk ngobrol.">
+      <canvas id="gl" width="400" height="240"></canvas>
+      <canvas id="hud" width="400" height="240"></canvas>
+      <button type="button" class="pb" id="pb" aria-label="Jeda dan pengaturan" title="Jeda (P)"><i></i><i></i></button>
+      <div class="touch" id="touch">
+        <div class="stick" id="stick" aria-hidden="true"><i></i></div>
+        <div class="tb"><button id="bA" aria-label="Aksi: ngobrol, mulai, atau serok">Aksi</button><button id="bJ" aria-label="Lompat">Lompat</button></div>
+      </div>
+      <div class="talk" id="talk" hidden>
+        <canvas id="face" width="16" height="16" aria-hidden="true"></canvas>
+        <div><b id="who"></b><p id="say"></p></div>
+        <button class="skip" data-act="lewati">Lewati</button>
+      </div>
+      <div class="ov full load" id="ov">
+        <b>Jelajah Tulung Singkip</b>
+        <div class="lbar wait" id="lbar" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100"><i></i></div>
+        <p id="lmsg" aria-live="polite">Mengunduh mesin 3D</p>
+      </div>
+    </div>
+    <p class="bar"><span class="where" id="where"><i></i><span>Area program</span></span><span class="bar-r"><span id="fps"></span><button type="button" class="fsb" id="fsb" aria-pressed="false">Layar penuh</button></span></p>
+  </div>
+  <div class="opts">
+    <div class="tog">
+      <button id="mus" data-tg="mus" aria-pressed="true" aria-label="Musik" title="Musik nyala"></button>
+      <button id="sfxb" data-tg="sfx" aria-pressed="true" aria-label="Efek suara" title="Efek suara nyala"></button>
+      <button id="pix" data-tg="pix" aria-pressed="true" aria-label="Efek piksel" title="Efek piksel nyala"></button>
+    </div>
+    <div class="credit">
+      <p>Game ini karya ilustrasi. Bentuk desa, bangunan, dan tokohnya tidak sama dengan Desa Tulung Singkip yang asli, dan denahnya bukan peta resmi.</p>
+      <p>Peta intro: Natural Earth; batas kabupaten dari BPS, WFP, dan OCHA ROAP lewat geoBoundaries (CC BY 3.0 IGO). Mesin 3D: three.js (MIT).</p>
+    </div>
+  </div>
+  <p class="vh" aria-live="polite" id="live"></p>
+</section>
+{{end}}

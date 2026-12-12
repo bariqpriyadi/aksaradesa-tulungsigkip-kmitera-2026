@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.mod
+      - name: Vet and test
+        working-directory: backend
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -l .; echo "Jalankan gofmt -w ."; exit 1; }
+          go vet ./...
+          go test ./...
+      - name: Export without Google News
+        working-directory: backend
+        run: go run ./cmd/export -out ../dist -no-news

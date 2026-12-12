@@ -1,1 +1,121 @@
-# aksaradesa-tulungsigkip-kmitera-2026
+# Aksara Peduli Kemdiktisaintek ITERA
+
+Website informasi Program Aksara Peduli Kemdiktisaintek Institut Teknologi Sumatera di Desa Tulung Singkip. Halaman dirender di server dengan Go, jadi HTML-nya utuh untuk mesin pencari dan ringan di semua perangkat. Tidak ada framework JavaScript.
+
+## Preview
+
+https://bariqpriyadi.github.io/aksaradesa-tulungsigkip-kmitera-2026/
+
+GitHub Pages tidak bisa menjalankan Go, jadi preview memakai hasil ekspor statis dari server yang sama. Saat sudah ada VPS atau server ITERA, jalankan `backend/cmd/server` di sana. Lihat bagian Deploy.
+
+Aktifkan sekali di GitHub: Settings > Pages > Source: **GitHub Actions**.
+
+## Menjalankan
+
+Butuh Go 1.22 atau lebih baru.
+
+```bash
+make dev      # http://localhost:8080, template dan data dimuat ulang tiap request
+make test     # gofmt, go vet, go test
+make pages    # ekspor statis seperti di GitHub Pages ke dist/
+make watermark IN=foto-asli/pelatihan   # watermark foto dokumentasi, butuh Python 3 + Pillow (+ pillow-heif untuk HEIC)
+```
+
+## Struktur
+
+```
+backend/                Go (tanpa dependensi luar)
+  cmd/server/           server HTTP: halaman, file statis, API JSON
+  cmd/export/           ekspor semua halaman ke HTML statis (GitHub Pages)
+  internal/content/     model konten dan pemuat JSON
+  internal/news/        pencarian Google News lewat RSS, dengan cache
+  internal/web/         router, render template, SEO (sitemap, JSON-LD)
+  data/site.json        identitas, logo navbar dan footer, alamat, media sosial
+  data/2026/*.json      konten per tahun: beranda, tentang, program, belanja, panduan, berita, dokumentasi
+frontend/
+  templates/            base.html, partials/, pages/ (html/template)
+  icons/                ikon SVG garis, disisipkan langsung ke HTML
+  static/               css/, js/, fonts/ (Poppins), img/, video/
+  static/game/          game Jelajah Desa: jelajah.js, jelajah.css, three.min.js (r128, MIT), font piksel (OFL)
+tools/watermark/        watermark foto dokumentasi (Python + Pillow) dan pengaturannya
+VERSION                 versi situs
+```
+
+## Route
+
+| Halaman | Route |
+|---|---|
+| Beranda | `/2026/` (`/` dialihkan ke tahun terbaru) |
+| Tentang | `/2026/tentang/` |
+| Rincian tentang | `/2026/tentang/{latar-belakang, itera, aksara-peduli, lokasi, masyarakat, program-2026, km-itera, lppm-itera, personalia, mitra}/` |
+| Program | `/2026/program/` |
+| Game Jelajah Desa | `/2026/program/jelajah-desa/` |
+| Belanja | `/2026/belanja/`, produk `/2026/belanja/{slug}/` |
+| Panduan & FAQ | `/2026/panduan/` |
+| Berita | `/2026/berita/`, artikel `/2026/berita/{slug}/` |
+| Dokumentasi | `/2026/dokumentasi/` |
+| API | `/api/site`, `/api/2026`, `/api/2026/berita` (hanya di server Go) |
+
+Tahun baru cukup dengan folder baru, misalnya `backend/data/2027/`, berisi enam file JSON yang sama. `belanja.json` boleh tidak ada; tanpa file itu tahun tersebut tidak punya halaman Belanja.
+
+## Mengubah konten
+
+Semua isi ada di `backend/data/`. Hal-hal yang perlu diketahui:
+
+- **Gambar:** `{"src": "img/...", "alt": "..."}`, path relatif ke `frontend/static/`. Tanpa `src`, yang tampil adalah placeholder berwarna berlabel `alt`; `tone` mengatur warnanya (`green`, `ink`, `paper`, `sand`, `leaf`). Untuk gambar teknik atau foto produk yang tidak boleh terpotong, tambahkan `"fit": "contain"`.
+- **Isi halaman rincian** (`body`) berupa blok: `p`, `h2`, `h3`, `ul`, `ol`, `table`, `figure`, `quote`, dan `link` (tombol ke situs luar: `text` sebagai label, `url` sebagai tujuan, dibuka di tab baru).
+- **Berita:** halaman berita menggabungkan artikel di `berita.json` dengan hasil Google News untuk `keyword`, diurutkan dari yang terbaru. Artikel dummy bisa dihapus setelah pemberitaan nyata muncul.
+- **Logo footer:** tambahkan entri di `footerLogos` pada `site.json`. Bina Desa selalu tampil paling kanan. Isi `compact` untuk versi ringkas di layar kecil, misalnya lambang Kemendiktisaintek tanpa tulisan. `tier` mengelompokkan logo menjadi baris rata tengah (1 kementerian, 2 ITERA, 3 organisasi mahasiswa) sampai layar cukup lebar untuk satu baris (86em, sekitar 1376 px); Bina Desa ikut tingkat terakhir. Kalau menambah logo, cek lagi lebar satu barisnya.
+- **Produk** (`beranda.json`, bagian `products`): satu daftar untuk beranda, section Belanja halaman Program, dan halaman Belanja. `slug` memberi produk halamannya sendiri di `/2026/belanja/{slug}/` (tombol Belanja di kartu mengarah ke sana), `category` mengacu ke kategori di `belanja.json`, `summary` penjelasan singkat saat kartu disorot, `description` teks panjang di halaman produk (satu paragraf per entri; tanpa ini yang tampil `summary`), `price` dan `unit` harga beserta satuannya, `status` misalnya "Tersedia", `facts` pasangan `label` dan `value` di halaman produk, `image` foto utama, dan `images` foto tambahan.
+- **Halaman Belanja** (`belanja.json`): judul, `lead`, foto `hero`, `categories` untuk tombol saring (etalase juga punya kotak cari dan pilihan urutan: unggulan, harga, nama; pilihan tersimpan di alamat, misalnya `?cari=abon&kategori=olahan-lele&urut=harga-naik`), langkah `order.steps`, dan section `origin`. Tombol Pesan membuka WhatsApp kalau `order.via` berisi `"whatsapp"` atau `order.whatsapp` terisi, dengan pesan awal dari `order.message` (`{produk}` diganti nama produk); selain itu `order.instagram` (nama akun, membuka DM), lalu `url` produk. Tanpa semuanya tombol Pesan tidak tampil. Karena repo ini publik, nomor WhatsApp sebaiknya tidak ditulis di `belanja.json`: isi secret repo `AKSARA_WA` (Settings, Secrets and variables, Actions) dengan nomor 08... atau 628..., dan workflow Pages memakainya saat ekspor. Untuk server sendiri, jalankan dengan variabel lingkungan `AKSARA_WA`. Tanpa nomor, tautan `wa.me/?text=...` membuka WhatsApp dengan pesan yang sudah terisi dan pembeli memilih sendiri chat tujuannya. Nomornya tetap terlihat di halaman situs, jadi pakai nomor khusus pesanan. Kalau `shop.url` di `program.json` berisi tautan luar, tombol di halaman Program mengarah ke sana; selain itu ke halaman Belanja.
+- **Latar belakang di beranda** (`beranda.json`, bagian `background`): `short` adalah versi singkat yang menggantikan `text` di layar kecil.
+- **Ajakan main game di beranda** (`beranda.json`, bagian `game`): pita gelap di antara foto kolam dan Produk hasil desa, dengan `title`, `text` satu kalimat, dan `image` gambar game. Tombolnya selalu ke `/2026/program/jelajah-desa/`. Kosongkan `title` untuk menyembunyikannya.
+- **Personalia** (`tentang.json`, bagian `personalia`): `group` menentukan kelompok, misalnya `Dosen` atau `Mahasiswa`. Tiap kelompok tampil sebagai section sendiri, berurutan sesuai kemunculan pertamanya di daftar. Beri `"lead": true` pada ketua atau koordinator: ia tampil di tengah barisan tiga orang, atau di baris sendiri di atas anggota lain.
+- **Game Jelajah Desa** (`program.json`, bagian `game`): `title` dan `text` tampil di section Program beserta cuplikan game dan tombol Main sekarang; halaman `/2026/program/jelajah-desa/` hanya berisi layar game. Kode game ada di `frontend/static/game/jelajah.js`, sama dengan artifact minigame; elemen `.stage` membawa `data-site` dan `data-shop` supaya tautan Keluar dan Belanja tetap di situs. Mesin 3D dan font piksel disimpan di repo, jadi halaman ini tidak memuat apa pun dari luar.
+- **Dropdown navigasi** dibuat otomatis: Tentang dari `sections`, Program dari `programs` (plus Belanja dan Jelajah Desa), Dokumentasi dari kategori yang punya item.
+- **Media sosial** (`site.json`, `socials`): ikon yang tersedia `globe`, `instagram`, `tiktok`, `youtube`, `mail`. Untuk email, isi `url` dengan `mailto:alamat@contoh`. Tautan dengan `url` kosong atau `#` belum tampil, dan organisasi tanpa tautan aktif ikut disembunyikan.
+
+## Watermark dokumentasi
+
+Setiap foto dokumentasi diberi logo ITERA dan Bina Desa berwarna putih di kiri atas, serta akun Instagram dan TikTok Bina Desa beserta ikonnya di kiri bawah, satu akun per baris. Semua tanda putih diberi bayangan tipis agar tetap terbaca di foto yang terang. Watermark menyatu dengan file, jadi ikut terbawa saat foto diunduh.
+
+1. Taruh foto asli di `foto-asli/` (diabaikan git), boleh dalam subfolder per kategori.
+2. Jalankan dari akar repo: `make watermark IN=foto-asli/pelatihan OUT=frontend/static/img/dokumentasi/pelatihan`.
+3. Hasilnya WebP dengan sisi terpanjang 1600 px, sudah diputar sesuai kamera, dan tanpa metadata (lokasi GPS ikut terhapus), ditambah thumbnail 800x450 di subfolder `thumb/` untuk grid galeri. Thumbnail foto tegak dipotong sedikit di atas tengah.
+4. Di `dokumentasi.json`, isi `image.src` dengan thumbnail dan `full` dengan foto utuhnya:
+
+```json
+{ "kind": "foto", "title": "Pengisian air kolam bioflok", "category": "pemasangan-alat", "date": "2026-11-15",
+  "image": { "src": "img/dokumentasi/pemasangan-alat/thumb/pengisian-air.webp", "alt": "Air dialirkan ke kolam bioflok", "width": 800, "height": 450 },
+  "full": "img/dokumentasi/pemasangan-alat/pengisian-air.webp" }
+```
+
+Dua foto pertama tiap kategori juga tampil di etalase beranda, jadi pilih foto mendatar untuk posisi itu.
+
+Logo, nama akun, font, ukuran maksimum, kualitas foto, dan kualitas thumbnail (`thumbQuality`) diatur di `tools/watermark/watermark.json`. `layout` bernilai `stack` (satu akun per baris, akun pertama paling atas) atau `row` (semua akun dalam satu baris). Untuk video, buat lapisan watermark seukuran video lalu tempelkan dengan ffmpeg sebelum diunggah:
+
+```bash
+python3 tools/watermark/watermark.py --overlay 1920x1080 -o overlay.png
+ffmpeg -i video.mp4 -i overlay.png -filter_complex overlay -c:a copy video-wm.mp4
+```
+
+## Deploy ke server
+
+```bash
+cd backend
+go build -o ../bin/server ./cmd/server
+../bin/server -addr :8080 -site-url https://binadesa.itera.ac.id
+```
+
+Jalankan dari folder `backend/` (atau atur `-frontend` dan `-data`). Kalau situs berada di sub-folder, tambahkan `-base /sub-folder`. Di server, Google News diambil saat halaman dibuka dan disimpan 30 menit.
+
+## Desain
+
+- Tema terang. Font Poppins (dihosting sendiri).
+- Warna utama Hijau Daun `#1E5B3A` dari logo Bina Desa, Tinta `#0E1411`, Kertas `#F5F4EF`, dan aksen Pucuk `#B9DB8F` khusus di latar gelap. Biru Kemdiktisaintek dan emas ITERA sengaja tidak dipakai supaya ketiga logo tetap terpisah.
+- Pergantian section memakai gambar selebar layar dan blok warna, bukan kartu mengambang.
+- Tanpa emoji sebagai ikon, tanpa teks abu-abu di bawah judul, dan tanpa em dash.
+
+## Versi
+
+Setiap commit adalah satu versi (SemVer). Nomornya ada di `VERSION`, catatannya di [`CHANGELOG.md`](CHANGELOG.md), dan tag `vX.Y.Z` dibuat otomatis oleh workflow "Tag versi". Versi yang berjalan tampil di footer.

@@ -1,0 +1,165 @@
+/* Jelajah Desa Tulung Singkip: gaya layar game di website.
+   Sumber yang sama dengan artifact minigame; hanya bagian layar game, tanpa dokumen rancangan. */
+@font-face { font-family: "Press Start 2P"; font-style: normal; font-weight: 400; font-display: swap; src: url("fonts/press-start-2p-400.woff2") format("woff2"); }
+@font-face { font-family: "Pixelify Sans"; font-style: normal; font-weight: 500; font-display: swap; src: url("fonts/pixelify-sans-500.woff2") format("woff2"); }
+@font-face { font-family: "Pixelify Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("fonts/pixelify-sans-700.woff2") format("woff2"); }
+.jts{--leaf:#1E5B3A;--tinta:#0E1411;--kertas:#F5F4EF;--pucuk:#B9DB8F;padding-top:clamp(20px,3vw,40px)}
+.jts *{box-sizing:border-box;min-width:0}
+.jts button{font:inherit;color:inherit;cursor:pointer}
+.jts button:focus-visible,.jts .screen:focus-visible,.jts a:focus-visible{outline:3px solid var(--pucuk);outline-offset:3px}
+.jts canvas{max-width:none}
+.jts .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.jts .jts-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 32px;margin-bottom:clamp(16px,2.4vw,28px)}
+.jts h1{margin:0;font-weight:700;font-size:clamp(1.75rem,1.2rem + 2.4vw,2.75rem);line-height:1.1}
+.jts .keys-line{margin:0;font-size:.9375rem}
+.jts .credit{margin:0;align-self:center;font-size:.8125rem;max-width:70ch}
+.jts .credit p{margin:0}
+.jts .credit p+p{margin-top:.5rem}
+.jts kbd{font:600 .8125rem/1 Poppins,sans-serif;padding:3px 6px;border:1px solid var(--pucuk);border-radius:4px}
+.jts{padding-inline:max(5vw,16px)}
+.jts .jts-head{max-width:1100px;margin-inline:auto}
+.jts .stage{max-width:1100px;width:min(100%,calc((100svh - 110px) * 16 / 9));margin:0 auto}
+.jts .screen{position:relative;aspect-ratio:16/9;width:100%;background:#2d3a25;overflow:hidden;border-radius:12px;box-shadow:0 0 0 3px var(--tinta),0 10px 0 rgba(14,20,17,.35);container-type:inline-size;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.jts .screen:active{cursor:grabbing}
+.jts .screen>canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated}
+.jts .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:14px 2px 0;font:10px/1.2 "Press Start 2P",monospace;color:var(--pucuk)}
+.jts .where{display:flex;align-items:center;gap:8px;min-width:0}
+.jts .bar-r{display:flex;align-items:center;gap:12px;flex:none}
+.jts .fsb{font:inherit;color:var(--pucuk);background:transparent;border:0;box-shadow:inset 0 0 0 2px var(--pucuk);border-radius:6px;padding:8px 10px;min-height:32px;cursor:pointer}
+.jts .fsb:hover{background:rgba(185,219,143,.14)}
+html.fsdoc,html.fsdoc body{overflow:hidden}
+.jts .stage.fs{position:fixed;inset:0;z-index:100;max-width:none;width:auto;margin:0;padding:8px;background:var(--tinta);display:flex;flex-direction:column;align-items:center;justify-content:center}
+.jts .stage.fs .screen{aspect-ratio:auto;flex:none}
+.jts .stage.fs .bar{margin:8px 0 0}
+/* Layar penuh ringkas di HP dan layar pendek: tanpa bingkai dan bilah bawah, layar game mengisi lebar ponsel */
+.jts .stage.fs.fsc{padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+.jts .stage.fs.fsc .bar{display:none}
+.jts .stage.fs.fsc .screen{border-radius:0;box-shadow:none}
+.jts .where span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.jts .where i{flex:none;width:8px;height:8px;border-radius:50%;background:#6b7a3e}
+.jts .where.on i{background:var(--pucuk);box-shadow:0 0 0 2px rgba(185,219,143,.25)}
+.jts #fps{flex:none;color:var(--kertas);font-variant-numeric:tabular-nums}
+.jts .touch{position:absolute;inset:0;pointer-events:none;display:none}
+.jts .screen.tc[data-ui=walk] .touch,.jts .screen.tc[data-ui=game] .touch{display:block}
+.jts .screen[data-ui=game] .stick,.jts .screen[data-ui=game] #bJ{display:none}
+.jts .stick{position:absolute;left:3%;bottom:5%;width:clamp(76px,16cqw,104px);aspect-ratio:1;border-radius:50%;background:rgba(14,20,17,.35);box-shadow:inset 0 0 0 2px rgba(245,244,239,.55);pointer-events:auto;touch-action:none}
+.jts .stick i{position:absolute;left:30%;top:30%;width:40%;height:40%;border-radius:50%;background:rgba(245,244,239,.88)}
+.jts .tb{position:absolute;right:3%;bottom:5%;display:flex;gap:10px;align-items:flex-end;pointer-events:auto}
+.jts .tb button{width:clamp(44px,9.5cqw,56px);aspect-ratio:1;border-radius:50%;border:0;background:var(--leaf);color:var(--kertas);font:600 clamp(11px,2.3cqw,13px) Poppins,sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.3),0 0 0 2px rgba(245,244,239,.65);touch-action:manipulation}
+.jts .tb #bA,.jts .tb #bJ{width:clamp(50px,11cqw,62px)}
+.jts .tb button:active{transform:translateY(2px)}
+.jts .talk{position:absolute;left:3%;right:3%;bottom:4%;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2.6cqw;align-items:start;padding:2.4cqw 3cqw 3cqw;background:rgba(14,20,17,.9);color:var(--kertas);border-radius:8px;box-shadow:inset 0 0 0 2px var(--pucuk);cursor:pointer}
+.jts .talk[hidden]{display:none}
+.jts .talk.me{box-shadow:inset 0 0 0 2px var(--kertas)}
+.jts .talk canvas{width:clamp(44px,11cqw,72px);height:auto;aspect-ratio:1;image-rendering:pixelated;border-radius:4px}
+.jts .talk b{display:block;font:400 clamp(10px,2.2cqw,13px)/1.4 "Press Start 2P",monospace;color:var(--pucuk);margin-bottom:.8cqw}
+.jts .talk.me b{color:var(--kertas)}
+.jts .talk b span{font:500 clamp(13px,2.6cqw,16px)/1 "Pixelify Sans",Poppins,sans-serif;color:var(--kertas);margin-left:.6em}
+.jts .talk p{margin:0;font:clamp(15px,3.2cqw,21px)/1.35 "Pixelify Sans",Poppins,sans-serif;min-height:2.7em}
+.jts .talk.done::after{content:"";position:absolute;right:2.4cqw;bottom:2cqw;border:6px solid transparent;border-top:8px solid var(--pucuk);border-bottom:0;animation:nudge 1s steps(2) infinite}
+@keyframes nudge{50%{transform:translateY(3px)}}
+.jts .talk .skip{position:absolute;right:0;bottom:calc(100% + 8px);min-height:44px;padding:0 16px;border:0;border-radius:6px;background:rgba(14,20,17,.85);color:var(--kertas);font:500 15px "Pixelify Sans",Poppins,sans-serif;box-shadow:inset 0 0 0 2px var(--pucuk)}
+@media (prefers-reduced-motion:reduce){.jts .talk.done::after{animation:none}}
+.jts .opts{max-width:1100px;margin:24px auto 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 32px;align-items:start}
+.jts .tog{display:flex;gap:10px;flex-wrap:wrap}
+.jts .tog button{width:48px;height:48px;padding:0;display:grid;place-items:center;border-radius:8px;border:2px solid var(--pucuk);background:transparent;color:var(--kertas)}
+.jts .tog svg{width:26px;height:26px}
+.jts .tog button[aria-pressed=true]{background:var(--pucuk);color:var(--tinta)}
+
+.jts .ov{position:absolute;inset:auto 0 0 0;padding:4cqw 4cqw 4.5cqw;background:rgba(14,20,17,.82);color:var(--kertas);display:flex;align-items:center;justify-content:space-between;gap:3cqw;font:clamp(11px,3.3cqw,17px)/1.35 "Pixelify Sans",Poppins,sans-serif}
+.jts .ov[hidden]{display:none}
+.jts .ov.full{inset:0;flex-direction:column;justify-content:center;text-align:center;gap:2.5cqw}
+.jts .ov p{margin:0}
+.jts .ov .note{max-width:30em;font-size:clamp(12px,2.4cqw,14px)}
+.jts .ov.title{flex-wrap:wrap}
+.jts .ov.title p{flex-basis:100%}
+.jts .ov .pick{align-items:center;gap:0;flex-wrap:nowrap}
+.jts .ov .pick button{width:44px;padding:0;font-size:clamp(14px,3cqw,18px);background:transparent;color:var(--kertas);box-shadow:inset 0 0 0 2px var(--pucuk)}
+.jts .ov .pick span{min-width:6.6em;text-align:center;font:500 clamp(15px,3cqw,19px)/1 "Pixelify Sans",Poppins,sans-serif}
+.jts .ov b{font-family:"Press Start 2P",monospace;font-weight:400;font-size:clamp(11px,3.6cqw,18px);color:var(--pucuk);display:block;margin-bottom:1.5cqw}
+.jts .ov ul{list-style:none;padding:0;margin:0;display:grid;gap:1cqw}
+.jts .ov .row{display:flex;gap:2.4cqw;flex-wrap:wrap;justify-content:center}
+.jts .ov.pilah{overflow:auto;gap:calc(2cqw*var(--k,1));justify-content:safe center}
+.jts .ov.pilah b{margin-bottom:0}
+.jts .ov .pinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,60em)}
+.jts .ov .pcol{display:flex;flex-direction:column;align-items:center;gap:calc(1.2cqw*var(--k,1));padding:0 calc(1.2cqw*var(--k,1))}
+.jts .ov .pcol+.pcol{border-left:1px solid rgba(185,219,143,.35)}
+.jts .ov .phead{display:flex;flex-direction:column;align-items:center;gap:calc(.4cqw*var(--k,1));width:100%;padding-bottom:calc(1cqw*var(--k,1));border-bottom:2px solid var(--pucuk);line-height:1.15}
+.jts .ov .phead img{width:calc(clamp(34px,9cqw,76px)*var(--k,1));height:auto;image-rendering:pixelated}
+.jts .ov .phead strong{color:var(--pucuk);font:400 calc(clamp(8px,2cqw,14px)*var(--k,1))/1.3 "Press Start 2P",monospace}
+.jts .ov .phead small{font-size:calc(clamp(9px,2.2cqw,15px)*var(--k,1))}
+.jts .ov .pcol ul{grid-template-columns:1fr 1fr;gap:calc(.8cqw*var(--k,1)) calc(.6cqw*var(--k,1));width:100%}
+.jts .ov .pcol li{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:calc(clamp(9px,2.3cqw,15px)*var(--k,1));line-height:1.15}
+.jts .ov .pcol li img{width:calc(clamp(26px,7cqw,60px)*var(--k,1));height:auto;image-rendering:pixelated}
+.jts .ov.mading{background:rgba(14,20,17,.5)}
+.jts .ov.mading .paper{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(1.3cqw*var(--k,1));max-width:min(100%,64em);padding:calc(2.2cqw*var(--k,1)) calc(2.8cqw*var(--k,1));background:var(--kertas);color:var(--tinta);border-radius:3px;box-shadow:0 0 0 calc(1cqw*var(--k,1)) #7a5530,0 calc(1.4cqw*var(--k,1)) 0 calc(1cqw*var(--k,1)) rgba(14,20,17,.35)}
+.jts .ov.mading .paper::before,.jts .ov.mading .paper::after{content:"";position:absolute;top:calc(1cqw*var(--k,1));width:calc(1.4cqw*var(--k,1));height:calc(1.4cqw*var(--k,1));border-radius:50%;background:#b3352a;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25)}
+.jts .ov.mading .paper::before{left:calc(1.2cqw*var(--k,1))}.jts .ov.mading .paper::after{right:calc(1.2cqw*var(--k,1))}
+.jts .ov.mading .paper b,.jts .ov.mading .phead strong,.jts .ov.mading .how strong{color:#1E5B3A}
+.jts .ov.mading .paper b{margin:0;font-size:calc(clamp(11px,3.6cqw,18px)*var(--k,1))}
+.jts .ov.mading .row button{padding-top:calc(1.6cqw*var(--k,1));padding-bottom:calc(1.6cqw*var(--k,1))}
+.jts .ov.mading .phead{border-bottom-color:#1E5B3A}
+.jts .ov.mading .pcol+.pcol{border-left-color:rgba(30,91,58,.3)}
+.jts .ov.mading .lead,.jts .ov.mading .how{max-width:46em;font-size:calc(clamp(9px,2.2cqw,15px)*var(--k,1));line-height:1.3}
+.jts .ov.mading .how strong{margin-right:.5em;font:400 calc(clamp(8px,1.9cqw,13px)*var(--k,1)) "Press Start 2P",monospace}
+/* Kartu foto misi Aan */
+.jts .ov.foto{overflow:auto;gap:calc(2.2cqw*var(--k,1));justify-content:safe center}
+.jts .ov.foto b{margin-bottom:0}
+.jts .ov.foto.satu{flex-direction:row;gap:4cqw}
+.jts .ov.foto .side{display:flex;flex-direction:column;align-items:center;gap:2cqw;max-width:40cqw}
+.jts .ov .polo{display:flex;flex-wrap:wrap;justify-content:center;gap:calc(2cqw*var(--k,1));max-width:100%}
+.jts .ov .pol{margin:0;padding:calc(1cqw*var(--k,1)) calc(1cqw*var(--k,1)) calc(.4cqw*var(--k,1));background:var(--kertas);color:var(--tinta);box-shadow:0 .7cqw 0 rgba(0,0,0,.35);transform:rotate(-2deg)}
+.jts .ov .pol:nth-child(even){transform:rotate(2deg)}
+.jts .ov .pol img,.jts .ov .pol .ph{display:block;width:calc(clamp(120px,34cqw,280px)*var(--k,1));height:auto;aspect-ratio:4/3;image-rendering:pixelated;background:#2d3a25}
+.jts .ov .album .pol img,.jts .ov .album .pol .ph{width:calc(clamp(60px,13cqw,150px)*var(--k,1))}
+.jts .ov .pol figcaption{padding-top:calc(.4cqw*var(--k,1));font:calc(clamp(9px,2.1cqw,14px)*var(--k,1))/1.3 "Pixelify Sans",Poppins,sans-serif;text-align:center}
+.jts .ov a{color:var(--pucuk)}
+.jts .ov button,.jts .ov a.alt{flex:none;min-height:44px;padding:2.4cqw 3.6cqw;border:0;border-radius:6px;background:var(--pucuk);color:var(--tinta);font:clamp(10px,2.6cqw,14px) "Press Start 2P",monospace;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.jts .ov .alt,.jts .ov a.alt{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:transparent;color:var(--kertas);box-shadow:inset 0 0 0 2px var(--pucuk)}
+.jts .nogl{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;color:var(--kertas);font-size:15px}
+/* Layar muat */
+.jts .ov.load{background:var(--tinta)}
+.jts .lbar{width:min(70%,22em);height:14px;padding:2px;box-shadow:inset 0 0 0 2px var(--pucuk);border-radius:3px}
+.jts .lbar i{display:block;height:100%;width:6%;background:var(--pucuk);transition:width .2s steps(4)}
+.jts .lbar.wait i{width:30%;animation:lwait 1.2s steps(6) infinite alternate}
+@keyframes lwait{to{margin-left:70%}}
+.jts #lmsg{font-size:clamp(11px,2.4cqw,15px)}
+/* Tombol jeda di layar */
+.jts .pb{position:absolute;left:1.4%;top:2.2%;width:clamp(34px,5.5cqw,46px);height:clamp(34px,5.5cqw,46px);display:none;place-content:center;grid-auto-flow:column;gap:clamp(4px,.9cqw,6px);padding:0;border:0;border-radius:6px;background:rgba(14,20,17,.72);box-shadow:inset 0 0 0 2px var(--pucuk);cursor:pointer;z-index:2}
+.jts .pb i{display:block;width:clamp(5px,1cqw,7px);height:clamp(14px,2.4cqw,20px);background:var(--kertas);border-radius:1px}
+.jts .pb:hover{background:rgba(30,91,58,.9)}
+.jts .screen[data-ui=walk] .pb,.jts .screen[data-ui=game] .pb{display:grid}
+/* Menu jeda: baris pengaturan */
+.jts .ov .set{gap:1.6cqw}
+.jts .ov .set button{width:clamp(44px,8cqw,60px);height:clamp(44px,8cqw,60px);min-height:0;padding:0;display:grid;place-items:center;background:transparent;color:var(--kertas);box-shadow:inset 0 0 0 2px var(--pucuk)}
+.jts .ov .set svg{width:56%;height:56%}
+.jts .ov .set button[aria-pressed=true]{background:var(--pucuk);color:var(--tinta)}
+/* Lewati intro */
+.jts .ov.skipi{inset:auto 2.5% 5% auto;padding:0;background:transparent}
+/* Peta besar dan keterangan */
+.jts .ov.peta{inset:0;flex-direction:row;align-items:stretch;justify-content:stretch;gap:2.4cqw;padding:2.4cqw;background:var(--tinta);text-align:left}
+.jts .mapw{flex:1 1 auto;min-width:0;display:flex}
+.jts .mapw canvas{flex:1;width:100%;height:100%;min-height:0;image-rendering:pixelated;border-radius:4px;cursor:zoom-out}
+.jts .leg{flex:0 0 33%;display:flex;flex-direction:column;gap:.9cqw;overflow:auto;min-height:0;padding-right:.6cqw}
+.jts .ov .leg b{margin:0}
+.jts .leg .lh{font:400 clamp(9px,1.7cqw,11px)/1.4 "Press Start 2P",monospace;color:var(--pucuk);margin-top:.6cqw}
+.jts .leg ol{list-style:none;padding:0;margin:0;display:grid;gap:.7cqw}
+.jts .leg li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1.2cqw;align-items:start;font:clamp(12px,2.1cqw,15px)/1.25 "Pixelify Sans",Poppins,sans-serif}
+.jts .leg li i{font:normal 400 clamp(8px,1.5cqw,10px)/1 "Press Start 2P",monospace;width:2.2em;height:2.2em;display:grid;place-items:center;border-radius:50%;background:var(--leaf);color:var(--kertas);box-shadow:0 0 0 2px var(--tinta)}
+.jts .leg li.lmg i{background:var(--kertas);color:var(--tinta);box-shadow:0 0 0 2px var(--tinta),0 0 0 4px var(--pucuk)}
+.jts .leg strong{font-weight:700;color:var(--kertas)}
+.jts .leg .keys{display:flex;flex-wrap:wrap;gap:.6cqw 1.6cqw;font:clamp(11px,1.9cqw,14px) "Pixelify Sans",Poppins,sans-serif}
+.jts .leg .keys li{display:flex;align-items:center;gap:6px}
+.jts .leg .keys i{width:18px;height:8px;border-radius:0;box-shadow:none}
+.jts .leg .keys .k-me{width:0;height:0;border:6px solid transparent;border-bottom:10px solid var(--kertas);border-top:0;background:none}
+.jts .leg .keys i.k-road{background:#5d5f5c}.jts .leg .keys i.k-rabat{background:#a9a69c}.jts .leg .keys i.k-ditch{background:#3b5f73}.jts .leg .keys i.k-fence{background:#cdb27a}
+.jts .leg .hint{font:clamp(11px,1.8cqw,13px)/1.3 "Pixelify Sans",Poppins,sans-serif;color:var(--pucuk)}
+.jts .leg .lt b{font-size:clamp(12px,2.6cqw,22px);white-space:nowrap}
+.jts .leg .lt{display:flex;align-items:center;justify-content:space-between;gap:1.2cqw}
+.jts .ov .leg .lt button{margin:0;padding:.9cqw 1.8cqw;font-size:clamp(9px,1.6cqw,12px)}
+.jts .ov.peta.tall{flex-direction:column}.jts .ov.peta.tall .mapw{flex:0 0 auto;height:min(52%,calc(95.2cqw*56/136))}.jts .ov.peta.tall .leg{flex:1 1 auto}
+@media (max-width:699px){.jts .screen{aspect-ratio:4/3}.jts .stage{width:100%}}
+.jts .stage{width:min(100%,calc((100svh - 250px) * 16 / 9))}
+@media (max-width:699px){.jts .stage{width:100%}}
+@media (max-height:560px){.jts .stage{width:min(100%,calc((100svh - 64px) * 16 / 9))}}
+@media (max-width:899px){.jts .opts{grid-template-columns:minmax(0,1fr)}}

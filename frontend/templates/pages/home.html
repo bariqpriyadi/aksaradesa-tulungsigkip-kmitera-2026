@@ -1,0 +1,119 @@
+{{define "content"}}{{$h := .Y.Home}}{{$base := printf "/%d/" .Year}}
+<section class="hero" aria-labelledby="hero-title">
+  <video class="hero-media" autoplay muted loop playsinline preload="auto" poster="{{src $h.Hero.Poster}}" data-hero-video aria-hidden="true">
+    {{if $h.Hero.VideoWebM}}<source src="{{src $h.Hero.VideoWebM}}" type="video/webm">{{end}}
+    <source src="{{src $h.Hero.Video}}" type="video/mp4">
+  </video>
+  <div class="scrim"></div>
+  <div class="wrap hero-content">
+    <h1 id="hero-title">{{$h.Hero.Title}}</h1>
+    <p class="hero-lead">{{$h.Hero.Lead}}</p>
+    <a class="btn btn-light" href="{{url $h.Hero.CTA.URL}}">{{$h.Hero.CTA.Label}}{{icon "arrow-right"}}</a>
+  </div>
+  <button class="hero-toggle" type="button" data-video-toggle aria-label="Jeda video" aria-pressed="false">
+    <span class="when-playing">{{icon "pause"}}</span><span class="when-paused">{{icon "play"}}</span>
+  </button>
+</section>
+
+<section class="band band-white" aria-labelledby="latar-title">
+  <div class="wrap split-text">
+    <h2 id="latar-title" class="display">{{$h.Background.Title}}</h2>
+    <div class="prose">
+      {{if $h.Background.Short}}<p class="text-short">{{$h.Background.Short}}</p>{{end}}
+      {{range $h.Background.Text}}<p{{if $h.Background.Short}} class="text-full"{{end}}>{{.}}</p>{{end}}
+      <a class="btn btn-primary" href="{{url (printf "%stentang/" $base)}}">Selengkapnya{{icon "arrow-right"}}</a>
+    </div>
+  </div>
+</section>
+<figure class="bleed">{{template "img" $h.Background.Image}}</figure>
+
+{{with $h.Game}}{{if .Title}}{{$play := printf "%sprogram/jelajah-desa/" $base}}
+<section class="band band-ink game-band" aria-labelledby="main-title">
+  <div class="wrap">
+    <div class="game-band-head">
+      <h2 id="main-title" class="display">{{.Title}}</h2>
+      <p class="game-band-lead">{{.Text}}</p>
+    </div>
+    <div class="game-band-body">
+      <div class="game-band-media">
+        {{if .Video}}<video muted loop playsinline preload="none" poster="{{src .Poster}}" data-loop-video aria-hidden="true">
+          {{if .VideoWebM}}<source src="{{src .VideoWebM}}" type="video/webm">{{end}}
+          <source src="{{src .Video}}" type="video/mp4">
+        </video>
+        <button class="video-toggle" type="button" data-loop-toggle aria-label="Putar cuplikan permainan" aria-pressed="true">
+          <span class="when-playing">{{icon "pause"}}</span><span class="when-paused">{{icon "play"}}</span>
+        </button>{{else}}{{template "img" .Image}}{{end}}
+      </div>
+      <div class="game-band-side">
+        {{if .Points}}<ul class="game-points">
+          {{range .Points}}<li><strong>{{.Num}}</strong><span>{{.Label}}</span></li>
+          {{end}}</ul>{{end}}
+        <a class="btn btn-leaf btn-lg" href="{{url $play}}">{{icon "play"}}Main sekarang</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{end}}{{end}}
+
+<section class="band band-green" aria-labelledby="produk-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="produk-title" class="display">{{$h.Products.Title}}</h2>
+    </div>
+    {{template "product-cards" (dict "Items" $h.Products.Items "Base" $base)}}
+    <div class="band-foot product-foot">
+      <a class="btn btn-light-outline" href="{{url (printf "%sbelanja/" $base)}}">Belanja produk desa{{icon "arrow-right"}}</a>
+    </div>
+  </div>
+  <div class="product-dim" data-product-dim hidden></div>
+</section>
+
+<section class="band band-white" aria-labelledby="berita-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="berita-title" class="display">Berita terkini</h2>
+    </div>
+    <div class="news-grid">
+      {{range .Data.News}}{{template "newscard" .}}{{end}}
+    </div>
+    <div class="band-foot">
+      <a class="btn btn-outline" href="{{url (printf "%sberita/" $base)}}">Lihat berita selengkapnya{{icon "arrow-right"}}</a>
+    </div>
+  </div>
+</section>
+
+<section class="showcase" aria-labelledby="dok-title" data-showcase>
+  <div class="showcase-stage" aria-hidden="true">
+    {{range $i, $d := .Data.Docs}}<div class="showcase-bg{{if eq $i 0}} is-active{{end}}" data-bg="{{$i}}">{{template "img" $d.Large}}</div>
+    {{end}}
+  </div>
+  <div class="scrim showcase-scrim"></div>
+  <div class="wrap showcase-inner">
+    <div class="showcase-head">
+      <h2 id="dok-title" class="display">Dokumentasi</h2>
+      <a class="link-arrow" href="{{url (printf "%sdokumentasi/" $base)}}">Lihat semua dokumentasi{{icon "arrow-right"}}</a>
+    </div>
+    <div class="showcase-info" aria-live="polite">
+      {{range $i, $d := .Data.Docs}}
+      <div class="showcase-caption" data-caption="{{$i}}"{{if ne $i 0}} hidden{{end}}>
+        <p class="showcase-cat">{{$d.CategoryName}}</p>
+        <p class="showcase-title">{{$d.Title}}</p>
+        <p class="showcase-date"><time datetime="{{$d.Date}}">{{date $d.Date}}</time></p>
+      </div>
+      {{end}}
+    </div>
+    <ul class="showcase-roster" role="list" data-roster>
+      {{range $i, $d := .Data.Docs}}
+      <li><button type="button" class="roster-item{{if eq $i 0}} is-active{{end}}" data-select="{{$i}}" aria-pressed="{{if eq $i 0}}true{{else}}false{{end}}" aria-label="{{$d.Title}}">{{template "img" $d.Image}}</button></li>
+      {{end}}
+    </ul>
+    <div class="showcase-controls">
+      <button type="button" class="showcase-arrow" data-step="-1" aria-label="Foto sebelumnya">{{icon "arrow-left"}}</button>
+      <div class="dots" role="group" aria-label="Pilih foto">
+        {{range $i, $d := .Data.Docs}}<button type="button" class="dot{{if eq $i 0}} is-active{{end}}" data-select="{{$i}}" aria-label="Foto {{add $i 1}} dari {{len $.Data.Docs}}"></button>{{end}}
+      </div>
+      <button type="button" class="showcase-arrow" data-step="1" aria-label="Foto berikutnya">{{icon "arrow-right"}}</button>
+    </div>
+  </div>
+</section>
+{{end}}

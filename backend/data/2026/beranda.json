@@ -1,0 +1,150 @@
+{
+  "hero": {
+    "title": "Aksara Peduli Kemdiktisaintek ITERA",
+    "lead": "Tumbuh bersama Desa Tulung Singkip: dari kolam, kebun, dan cahaya matahari menuju desa yang mandiri.",
+    "video": "video/profil-placeholder.mp4",
+    "videoWebm": "video/profil-placeholder.webm",
+    "poster": "video/profil-poster.webp",
+    "cta": {
+      "label": "Lihat program",
+      "url": "/2026/program/"
+    }
+  },
+  "background": {
+    "title": "Latar belakang",
+    "short": "Desa Tulung Singkip memiliki potensi pertanian dan perikanan air tawar yang besar, tetapi budidayanya masih konvensional dan bergantung pada pengamatan visual. Teknologi tepat guna dapat membuatnya lebih efisien dan produktif.",
+    "text": [
+      "Desa Tulung Singkip memiliki potensi pengembangan sektor pertanian dan perikanan air tawar sebagai sumber pangan dan kegiatan ekonomi masyarakat. Potensi ini didukung oleh ketersediaan lahan dan aktivitas budidaya yang dapat dikembangkan lebih produktif melalui teknologi tepat guna.",
+      "Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
+    ],
+    "image": {
+      "src": "img/foto/kolam-bioflok.webp",
+      "alt": "Deretan kolam lele bioflok berpagar bambu di Desa Tulung Singkip",
+      "width": 1920,
+      "height": 1080
+    }
+  },
+  "game": {
+    "title": "Main Jelajah Desa",
+    "text": "Keliling area program Aksara Peduli langsung di browser. Ngobrol dengan warga, bantu tim KKN memotret desa, tangkap lele, dan pilah sampah. Tanpa instal, bisa di HP.",
+    "image": {
+      "src": "img/program/jelajah-desa.webp",
+      "alt": "",
+      "width": 1200,
+      "height": 900
+    },
+    "video": "video/jelajah-desa.mp4",
+    "videoWebm": "video/jelajah-desa.webm",
+    "poster": "video/jelajah-desa-poster.webp",
+    "points": [
+      {
+        "num": "16",
+        "label": "misi berantai bersama warga dan tim KKN"
+      },
+      {
+        "num": "2",
+        "label": "minigame: Tangkap Lele dan Pilah Sampah"
+      },
+      {
+        "num": "7",
+        "label": "tokoh warga dan mahasiswa ITERA"
+      }
+    ]
+  },
+  "products": {
+    "title": "Produk hasil desa",
+    "items": [
+      {
+        "slug": "lele-segar",
+        "name": "Lele segar",
+        "category": "ikan-segar",
+        "source": "Kolam lele bioflok",
+        "summary": "Lele dari kolam bioflok KWT. Pakan terjadwal dan flok dari probiotik membuat budidaya lebih efisien, dengan air yang jarang diganti.",
+        "url": "#",
+        "image": {
+          "alt": "Foto lele segar",
+          "tone": "leaf"
+        },
+        "images": [
+          {
+            "alt": "Foto lele segar 2",
+            "tone": "green"
+          },
+          {
+            "alt": "Foto lele segar 3",
+            "tone": "sand"
+          }
+        ]
+      },
+      {
+        "slug": "abon-lele",
+        "name": "Abon lele",
+        "category": "olahan-lele",
+        "source": "Olahan lele",
+        "summary": "Produk turunan lele yang dikembangkan KWT lewat pelatihan pengolahan pascapanen, untuk menambah nilai jual hasil panen.",
+        "price": "Rp 35.000",
+        "url": "#",
+        "image": {
+          "alt": "Foto abon lele",
+          "tone": "sand"
+        },
+        "images": [
+          {
+            "alt": "Foto abon lele 2",
+            "tone": "ink"
+          },
+          {
+            "alt": "Foto abon lele 3",
+            "tone": "leaf"
+          }
+        ]
+      },
+      {
+        "slug": "nugget-lele",
+        "name": "Nugget lele",
+        "category": "olahan-lele",
+        "source": "Olahan lele",
+        "summary": "Olahan lele dari pelatihan diversifikasi produk KWT, dikemas dan diberi harga jual bersama kelompok.",
+        "price": "Rp 28.000",
+        "url": "#",
+        "image": {
+          "alt": "Foto nugget lele",
+          "tone": "paper"
+        },
+        "images": [
+          {
+            "alt": "Foto nugget lele 2",
+            "tone": "leaf"
+          },
+          {
+            "alt": "Foto nugget lele 3",
+            "tone": "green"
+          }
+        ]
+      },
+      {
+        "slug": "sayur-hidroponik",
+        "name": "Sayur hidroponik",
+        "category": "sayur",
+        "source": "Kelompok Wanita Tani",
+        "summary": "Sayuran NFT yang tumbuh dengan air buangan kolam lele sebagai sumber nutrisi, tanpa tanah.",
+        "price": "Rp 10.000",
+        "url": "#",
+        "image": {
+          "alt": "Foto sayur hidroponik",
+          "tone": "leaf"
+        },
+        "images": [
+          {
+            "alt": "Foto sayur hidroponik 2",
+            "tone": "sand"
+          },
+          {
+            "alt": "Foto sayur hidroponik 3",
+            "tone": "ink"
+          }
+        ]
+      }
+    ]
+  }
+}
