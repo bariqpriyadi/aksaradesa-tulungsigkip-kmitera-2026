@@ -6,6 +6,22 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.25.0] - 2026-12-13
+### Ditambahkan
+- Di dalam game: SMP di sisi utara jalan desa, sebelum Kopdes dan kantor desa, lengkap dengan halaman upacara, tiang bendera, dan papan nama "SMP NEGERI" di tepi jalan.
+- Di dalam game: simpang jalan di samping kantor desa. Satu jalan bercabang ke utara, dan jalan rabat ke selatan menuju lapangan bola di seberang kantor desa. Lapangan bola punya garis kapur, dua gawang berjaring, dan bola.
+- Di peta besar: label SMP dan Lapangan bola.
+
+### Diubah
+- Di dalam game: tata letak desa disesuaikan dengan peta Google Maps yang dikirim tim. Jalan desa yang aslinya membujur utara ke selatan tetap dibuat membentang barat ke timur, jadi sebelah utara toko di peta asli menjadi sebelah barat warung di game.
+- Di dalam game: masjid dipindah ke sebelah barat warung, di sisi jalan yang sama, dengan serambi menghadap timur, menara, dan jalan setapak ke jalan desa. Pak Kadir, Mas Yusuf, dan Dimas ikut pindah ke dekat masjid, dan titik foto masjid untuk misi Aan digeser supaya masjid dan menaranya terlihat utuh.
+- Di dalam game: dapur KWT Bu Siti pindah ke sebelah timur warung untuk memberi tempat bagi masjid.
+- Di dalam game: Balai Desa kini bernama Kantor Desa, dengan papan nama baru. Letaknya tetap di ujung timur jalan, sesudah SMP. Petunjuk misi dan obrolan warga ikut disesuaikan.
+- Selokan, jembatan kecil, pohon, dan semak di sekitar bangunan yang pindah ditata ulang supaya jalan masuknya tidak terhalang.
+
+### Dihapus
+- Di dalam game: dua rumah warga yang tertimpa SMP dan lapangan bola.
+
 ## [0.24.1] - 2026-12-13
 ### Ditambahkan
 - Di halaman game: catatan perangkat yang disarankan, yaitu iPhone XR atau yang lebih baru, atau HP Android dengan RAM 3 GB ke atas, memakai Safari atau Chrome versi terbaru.
