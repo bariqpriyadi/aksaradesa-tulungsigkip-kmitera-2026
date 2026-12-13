@@ -148,6 +148,19 @@ let LW=400,LH=240,HW=400,HH=240;const ROUND=45,KG=10,HARGA=10,PAKAN=4;
 const CFG=(document.querySelector('.stage')||{dataset:{}}).dataset,ONSITE=!!CFG.site;
 const SITE=CFG.site||'https://bariqpriyadi.github.io/aksaradesa-tulungsigkip-kmitera-2026/2026/',SHOP=CFG.shop||SITE+'belanja/',NEWTAB=ONSITE?'':' target="_blank" rel="noopener"';
 const siteLink=t=>`<a class="alt" href="${SITE}"${NEWTAB}>${t}</a>`;
+/* Safari di bawah 16 (misalnya iPhone 7, yang mentok di iOS 15) belum mengenal satuan cqw, jadi deklarasi ukuran
+   di layar game dibuang dan menu tampil berantakan. Di browser itu CSS game disalin sekali dengan cqw diganti
+   calc(n * var(--cqw)), dan --cqw diisi seperseratus lebar layar game. Browser baru tidak menjalankan ini. */
+(function cqwCadangan(){
+  if(!window.CSS||!CSS.supports||CSS.supports('width','1cqw'))return;
+  const ubah=t=>':root{--cqw:1vw}\n'+t.replace(/(-?(?:\d+\.?\d*|\.\d+))cqw\b/g,'calc($1 * var(--cqw))');
+  const pasang=t=>{const el=document.createElement('style');el.textContent=ubah(t);document.head.appendChild(el)};
+  const link=document.querySelector('link[rel="stylesheet"][href*="jelajah"]');
+  if(link)fetch(link.href).then(r=>r.ok?r.text():'').then(t=>{if(t)pasang(t)}).catch(()=>{});
+  else for(const el of document.querySelectorAll('style'))if(el.textContent.includes('cqw'))pasang(el.textContent);
+  const isi=()=>screen.style.setProperty('--cqw',screen.clientWidth/100+'px');
+  isi();new ResizeObserver(isi).observe(screen);
+})();
 hx.imageSmoothingEnabled=false;
 let W=null,L=null,P=null,R=null;
 let mode='jelajah',rphase='muat',gphase='ready',lapak=null,talk=null,intro=null,introSeen=false,padL=8;
@@ -2203,16 +2216,18 @@ async function start(data){
     try{W.madingArt(P.thumbs())}catch(e){}
   }catch(e){R=W=L=P=null;console.error(e)}}
   else setPix(store.pixel);
-  if(!W){ov(null);const d=document.createElement('div');d.className='nogl';d.textContent='Grafis 3D tidak bisa dimuat di perangkat ini. Rancangan minigame tetap bisa dibaca di bawah.';screen.appendChild(d);return}
+  if(!W){screen.dataset.boot='siap';ov(null);const d=document.createElement('div');d.className='nogl';d.textContent='Grafis 3D tidak bisa dimuat di perangkat ini. Rancangan minigame tetap bisa dibaca di bawah.';screen.appendChild(d);return}
   if(typeof data.px==='number'&&typeof data.pz==='number')W.place(data.px,data.pz);
   setLoad(.95,'Memuat huruf piksel');
   if(document.fonts&&document.fonts.load)await Promise.race([document.fonts.load('8px "Press Start 2P"').catch(()=>{}),nap(1500)]);
   /* data peta dibuka dan intro digambar sekali selagi layar muat tampil, supaya frame pertama intro tidak tersendat */
   setLoad(.98,'Menyiapkan peta');await nap(0);
   try{geoData();for(const t of [0,5,11]){intro={t,k:introView(t).seg};drawIntro()}}catch(e){}intro=null;hx.clearRect(0,0,HW,HH);
-  setLoad(1,'Siap');await nap(120);
+  setLoad(1,'Siap');screen.dataset.boot='siap';await nap(120);
   ov('<b>Jelajah Tulung Singkip</b><div class="lbar" role="progressbar" aria-label="Memuat" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><i style="width:100%"></i></div><p>Siap. Main membuka layar penuh, menyalakan suara, lalu melacak lokasi desa dari luar angkasa.</p><p class="note">Game ini karya ilustrasi. Bentuk desa, bangunan, dan tokohnya tidak sama dengan Desa Tulung Singkip yang asli.</p><div class="row"><button data-act="buka">Main</button>'+(ONSITE?'':siteLink('Situs Aksara Peduli'))+'</div>',true,'load');
 }
+/* Tanda untuk penjaga layar muat (jaga.js): skrip game sudah jalan sampai akhir */
+screen.dataset.boot='1';
 try{window.claude?.hot?.snapshot?.(hotState)}catch(e){}
 const hot=window.claude?.hot;
 if(hot&&hot.ready)hot.ready(start);else start(hot?.data??{});

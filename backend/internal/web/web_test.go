@@ -224,11 +224,15 @@ func TestGamePage(t *testing.T) {
 	for _, want := range []string{
 		`id="screen"`, `id="ov"`, `/repo/static/game/three.min.js`, `/repo/static/game/jelajah.js`,
 		`/repo/static/game/jelajah.css`, `data-site="/repo/2026/"`, `data-shop="/repo/2026/belanja/"`,
-		"Game ini karya ilustrasi",
+		"Game ini karya ilustrasi", "Perangkat yang disarankan: iPhone XR",
 	} {
 		if !strings.Contains(body, want) {
 			t.Errorf("missing %q", want)
 		}
+	}
+	// Penjaga layar muat harus dimuat sebelum mesin 3D dan skrip game, supaya tetap jalan kalau keduanya gagal
+	if g, th := strings.Index(body, "/repo/static/game/jaga.js"), strings.Index(body, "/repo/static/game/three.min.js"); g < 0 || g > th {
+		t.Errorf("jaga.js must load before three.min.js (jaga at %d, three at %d)", g, th)
 	}
 	for _, notWant := range []string{"Perlu dicek", "Tujuh alat", "fonts.googleapis.com", "cdnjs.cloudflare.com"} {
 		if strings.Contains(body, notWant) {

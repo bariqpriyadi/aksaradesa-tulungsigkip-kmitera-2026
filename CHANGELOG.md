@@ -6,6 +6,16 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.24.1] - 2026-12-13
+### Ditambahkan
+- Di halaman game: catatan perangkat yang disarankan, yaitu iPhone XR atau yang lebih baru, atau HP Android dengan RAM 3 GB ke atas, memakai Safari atau Chrome versi terbaru.
+- Di halaman game: penjaga layar muat (`game/jaga.js`), ditulis dengan JavaScript lama supaya tetap jalan di browser yang tidak sanggup menjalankan game. Browser yang terlalu lama langsung diberi pesan untuk memperbarui sistem HP. Kalau skrip game gagal dimuat atau error, layar muat menampilkan "Game gagal dimuat" dengan keterangan teknis dan tombol Muat ulang. Kalau tab sebelumnya mogok, misalnya karena memori HP habis, muncul saran menutup aplikasi lain. Kalau 25 detik masih memuat, muncul catatan bahwa HP mungkin terlalu berat.
+
+### Diperbaiki
+- Di halaman game: layar muat tidak lagi diam selamanya di "Mengunduh mesin 3D" saat skrip game tidak bisa jalan, seperti yang dilaporkan dari iPhone 7.
+- Di dalam game: menu, kotak obrolan, dan tombol tidak lagi berantakan di Safari lama (iOS 15 ke bawah, misalnya iPhone 7). Safari itu belum mengenal satuan ukuran cqw, jadi CSS game kini disalin dengan cadangan yang menghitung ukurannya dari lebar layar game. Browser baru tidak terpengaruh.
+- Di halaman game: pesan di layar muat bisa digulir kalau lebih tinggi dari layar game di HP tegak.
+
 ## [0.24.0] - 2026-12-12
 ### Ditambahkan
 - Di dalam game: Aan, kadiv PDD KKN ITERA, berdiri di samping sosialisasi KKN dengan rompi KKN, topi hitam, dan kamera. Sesekali ia memotret kerumunan, lengkap dengan kilat lampu.

@@ -118,7 +118,7 @@ html.fsdoc,html.fsdoc body{overflow:hidden}
 .jts .ov .alt,.jts .ov a.alt{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:transparent;color:var(--kertas);box-shadow:inset 0 0 0 2px var(--pucuk)}
 .jts .nogl{position:absolute;inset:0;display:grid;place-items:center;padding:8%;text-align:center;color:var(--kertas);font-size:15px}
 /* Layar muat */
-.jts .ov.load{background:var(--tinta)}
+.jts .ov.load{background:var(--tinta);justify-content:flex-start;overflow-y:auto}.jts .ov.load>:first-child{margin-top:auto}.jts .ov.load>:last-child{margin-bottom:auto}
 .jts .lbar{width:min(70%,22em);height:14px;padding:2px;box-shadow:inset 0 0 0 2px var(--pucuk);border-radius:3px}
 .jts .lbar i{display:block;height:100%;width:6%;background:var(--pucuk);transition:width .2s steps(4)}
 .jts .lbar.wait i{width:30%;animation:lwait 1.2s steps(6) infinite alternate}
