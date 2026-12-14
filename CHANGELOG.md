@@ -6,6 +6,23 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.26.0] - 2026-12-14
+### Ditambahkan
+- Di dalam game: posko KKN ITERA di seberang masjid, menghadap jalan. Rumahnya dua lantai bertembok semen dicat biru, dengan balkon di lantai dua, spanduk "Posko KKN ITERA" di pagar balkon, dan empat pilar merah dari tanah sampai atap. Di teras ada meja dengan laptop dan logbook, di halaman ada tong pilah sampah tiga warna dan dua motor anak KKN.
+- Di dalam game: warga baru di posko. Dewi, sekretaris KKN, menulis logbook di meja teras; Bayu, sie perlengkapan KKN, menata tong pilah sampah; seorang mahasiswi KKN bersandar di pagar balkon. Mereka punya obrolan sendiri, termasuk dengan Aan.
+- Di peta besar: label Posko KKN.
+- Di README: penjelasan isian cuplikan video dan angka sorotan pada band Main Jelajah Desa di beranda, serta penjaga layar muat `game/jaga.js`.
+
+### Diubah
+- Di dalam game: Aan pindah dari samping sosialisasi ke halaman posko KKN dan kini memotret posko serta teman-temannya. Petunjuk misi, obrolan Cecep, dan obrolan Aan ikut disesuaikan.
+- Di dalam game: kalau posko menutupi tokoh dari kamera, lantai dua, balkon, dan atapnya memudar (lantai bawah juga, kalau ikut menutupi), jadi kamera tidak perlu maju ke bawah balkon.
+- Di dalam game: jalur Dimas digeser supaya tidak lewat tepat di depan Pak Salim, sehingga Pak Salim mudah diajak ngobrol.
+
+### Diperbaiki
+- Di dalam game: pohon yang tumbuh di atas jalan di ujung barat desa dihapus.
+- Di dalam game: kamera yang terhalang tidak lagi naik menembus penghalang di atasnya.
+- Di dalam game: panggilan Pak Kades kini menyebut kantor desa, bukan balai.
+
 ## [0.25.0] - 2026-12-13
 ### Ditambahkan
 - Di dalam game: SMP di sisi utara jalan desa, sebelum Kopdes dan kantor desa, lengkap dengan halaman upacara, tiang bendera, dan papan nama "SMP NEGERI" di tepi jalan.
