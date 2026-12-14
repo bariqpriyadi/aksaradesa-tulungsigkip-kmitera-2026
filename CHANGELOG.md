@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.28.2] - 2026-12-14
+### Ditambahkan
+- Di footer: tautan kanal YouTube Aksara Peduli KM-ITERA Desa Tulung Singkip pada kelompok Bina Desa, menggantikan tempat YouTube yang sebelumnya belum tampil.
+
+### Diubah
+- Di dalam game: papan nama SMP memuat kedua nama yang tercatat di Google Maps untuk sekolah itu, "SMP N01 Tulung Singkip" dan "SMP Negeri 2 Blambangan Pagar". Papan di gedung memuat keduanya dalam dua baris, papan di tepi jalan dalam empat baris.
+
 ## [0.28.1] - 2026-12-14
 ### Diubah
 - Di dalam game: papan nama SMP di gedung dan di tepi jalan kini bertuliskan "SMP Negeri 2 Blambangan Pagar", sesuai nama di peta desa yang dikirim tim.
