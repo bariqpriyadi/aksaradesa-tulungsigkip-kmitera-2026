@@ -117,18 +117,21 @@
   }
 
   // Hero video from YouTube (youtube-nocookie.com): muted, looping and without controls behind the
-  // title, loaded after the page so the poster comes first. The poster stays until the video really
-  // plays and returns while it is paused; the video pauses off screen and never starts by itself for
-  // reduced motion. The frame is a little larger than the hero so YouTube's title bar is cut off.
+  // title. The player script loads once the page has loaded (or after 2.5 s at the latest) so the
+  // poster comes first. The poster stays until the video really plays and returns while it is
+  // paused or off screen. YouTube's state messages do not always arrive, so the player is also
+  // watched twice a second: a running clock counts as playing, and a video that has not started is
+  // asked to play again. It plays by itself even for reduced motion, as the team asked; the round
+  // button pauses it. The frame is a little larger than the hero so YouTube's title bar is cut off.
   const yt = document.querySelector("[data-hero-yt]");
   if (yt && vbtn) {
     const id = yt.dataset.heroYt;
-    let player = null, state = -1, want = !reduceMotion, seen = true;
-    const playing = () => state === 1 || state === 3;
+    let player = null, want = true, seen = true, live = false, last = -1, idle = 0, started = false;
     const sync = () => {
-      vbtn.setAttribute("aria-pressed", String(!playing()));
-      vbtn.setAttribute("aria-label", playing() ? "Jeda video" : "Putar video");
+      vbtn.setAttribute("aria-pressed", String(!live));
+      vbtn.setAttribute("aria-label", live ? "Jeda video" : "Putar video");
     };
+    const show = (on) => { live = on; yt.classList.toggle("is-on", on); sync(); };
     const fit = () => {
       const f = yt.querySelector("iframe");
       if (!f) return;
@@ -136,18 +139,31 @@
       f.style.width = Math.max(w, h * 16 / 9) * k + "px";
       f.style.height = Math.max(h, w * 9 / 16) * k + "px";
     };
+    const play = () => { player.mute(); player.playVideo(); idle = 0; };
     const apply = () => {
       if (!player || !player.playVideo) return;
-      if (want && seen) player.playVideo(); else player.pauseVideo();
+      if (want && seen) play(); else { player.pauseVideo(); show(false); }
+    };
+    const watch = () => {
+      if (!player || !player.getCurrentTime) return;
+      const t = player.getCurrentTime() || 0, s = player.getPlayerState ? player.getPlayerState() : -1;
+      const moving = t > 0 && Math.abs(t - last) > 0.05;
+      last = t;
+      if (s === 0) { player.seekTo(0); play(); return; }
+      if (!want || !seen || s === 2) { if (live) show(false); return; }
+      if (s === 1 || moving) { if (!live) show(true); idle = 0; return; }
+      if (s !== 3 && ++idle >= 6) play();
     };
     const start = () => {
+      if (started) return;
+      started = true;
       const box = document.createElement("div");
       yt.appendChild(box);
       window.onYouTubeIframeAPIReady = () => {
         player = new window.YT.Player(box, {
           host: "https://www.youtube-nocookie.com",
           videoId: id,
-          playerVars: { autoplay: want ? 1 : 0, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
+          playerVars: { autoplay: 1, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
             loop: 1, playlist: id, playsinline: 1, rel: 0, origin: location.origin },
           events: {
             onReady: (e) => {
@@ -155,16 +171,10 @@
               f.tabIndex = -1;
               f.title = "Video profil Desa Tulung Singkip";
               fit();
-              e.target.mute();
               apply();
+              setInterval(watch, 500);
             },
-            onStateChange: (e) => {
-              state = e.data;
-              if (state === 0) { e.target.seekTo(0); e.target.playVideo(); }
-              if (state === 1) yt.classList.add("is-on");
-              else if (state !== 3) yt.classList.remove("is-on");
-              sync();
-            },
+            onStateChange: watch,
           },
         });
         const f = yt.querySelector("iframe");
@@ -177,13 +187,14 @@
       document.head.appendChild(s);
       window.addEventListener("resize", fit);
     };
-    if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+    if (document.readyState === "complete") start();
+    else { window.addEventListener("load", start, { once: true }); setTimeout(start, 2500); }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         for (const e of entries) { seen = e.isIntersecting; apply(); }
       }, { threshold: 0.1 }).observe(yt);
     }
-    vbtn.addEventListener("click", () => { want = !playing(); apply(); if (!want) yt.classList.remove("is-on"); });
+    vbtn.addEventListener("click", () => { want = !live; apply(); });
     sync();
   }
 

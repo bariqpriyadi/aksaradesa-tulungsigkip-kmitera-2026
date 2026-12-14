@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.29.2] - 2026-12-14
+### Diperbaiki
+- Di hero beranda: video YouTube dilaporkan tidak berputar. Pemutarnya kini diperkuat: video tetap berputar sendiri walau perangkat pengunjung memilih gerak dikurangi (tombol bulat tetap bisa menjedanya), gambar video ditampilkan begitu waktunya berjalan walau pesan status dari YouTube tidak sampai, video yang belum mulai diminta berputar lagi tiap tiga detik, dan pemutar dimuat paling lambat 2,5 detik setelah halaman dibuka walau ada berkas lain yang lambat.
+
 ## [0.29.1] - 2026-12-14
 ### Ditambahkan
 - Di hero beranda: tautan kecil "Tonton dengan suara" di samping tombol Lihat program, membuka video profil di YouTube pada tab baru, karena video di latar hero diputar tanpa suara.
