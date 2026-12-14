@@ -269,3 +269,32 @@ func TestGamePage(t *testing.T) {
 		t.Error("program page should link to the game instead of saying it is coming soon")
 	}
 }
+
+// Coverage by other media shows on the news page and on the home page as a card that opens the
+// original in a new tab.
+func TestNewsCoverage(t *testing.T) {
+	h := newApp(t, "/repo")
+	for _, path := range []string{"/repo/2026/berita/", "/repo/2026/"} {
+		body := get(h, path).Body.String()
+		for _, want := range []string{
+			`href="https://rri.co.id/regional/2978192/mahasiswa-kembangkan-pertanian-terpadu-berbasis-plts-di-lampung-utara" target="_blank" rel="noopener"`,
+			"Mahasiswa Kembangkan Pertanian Terpadu Berbasis PLTS di Lampung Utara", "<span>RRI</span>",
+		} {
+			if !strings.Contains(body, want) {
+				t.Errorf("%s missing %q", path, want)
+			}
+		}
+	}
+}
+
+func TestSameTitle(t *testing.T) {
+	c := "Mahasiswa Kembangkan Pertanian Terpadu Berbasis PLTS di Lampung Utara"
+	for _, s := range []string{c, "mahasiswa kembangkan  pertanian terpadu berbasis PLTS di Lampung Utara", c + " - RRI"} {
+		if !sameTitle(s, c) {
+			t.Errorf("sameTitle(%q) = false", s)
+		}
+	}
+	if sameTitle("Mahasiswa Kembangkan Pertanian Terpadu", c) {
+		t.Error("a shorter headline is not the same story")
+	}
+}

@@ -6,6 +6,11 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.32.0] - 2026-12-14
+### Ditambahkan
+- Di halaman Berita dan beranda: liputan media lain. `berita.json` mendapat daftar `coverage` (judul, alamat, sumber, tanggal, ringkasan); kartunya membuka situs aslinya di tab baru. Isi pertama: liputan RRI "Mahasiswa Kembangkan Pertanian Terpadu Berbasis PLTS di Lampung Utara" (14 Desember 2026).
+- Hasil Google News yang sama dengan liputan di `coverage` tidak ditampilkan dua kali.
+
 ## [0.31.0] - 2026-12-14
 ### Ditambahkan
 - Di hero beranda: video profil kini disimpan di situs sendiri (`static/video/profil-360p.mp4` dan `profil-480p.mp4`, tanpa suara dan metadata), jadi tidak lagi bergantung pada pemutar YouTube. Video mulai dari 360p, lalu setelah 10 detik berputar tanpa tersendat, bila perangkat dan sinyal cukup kuat, berkas 480p dimuat diam-diam dan menggantikannya tepat di detik yang sama. Tautan "Tonton dengan suara" tetap mengarah ke YouTube.

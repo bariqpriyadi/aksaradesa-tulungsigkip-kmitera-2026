@@ -572,6 +572,17 @@ type News struct {
 	// Keyword for the Google News search shown on the news page.
 	Keyword  string    `json:"keyword"`
 	Articles []Article `json:"articles"`
+	// Coverage lists stories about the program published by other media, shown next to the
+	// team's own articles and linking out to the original.
+	Coverage []Coverage `json:"coverage,omitempty"`
+}
+
+type Coverage struct {
+	Title   string `json:"title"`
+	URL     string `json:"url"`
+	Source  string `json:"source"`
+	Date    string `json:"date"` // YYYY-MM-DD
+	Summary string `json:"summary,omitempty"`
 }
 
 func (n News) Article(slug string) (Article, bool) {
