@@ -6,6 +6,14 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.30.0] - 2026-12-14
+### Ditambahkan
+- Di hero beranda: mutu video bertahap. Video YouTube mulai dari sekitar 360p supaya cepat tampil, lalu naik ke HD (720p di HP, 1080p di layar lebar) setelah 10 detik berputar tanpa tersendat, bila perangkat dan sinyal cukup kuat. Dalam mode hemat data, di jaringan 3G atau lebih lambat, dan di perangkat bermemori kecil, video tetap di mutu awal.
+
+### Diubah
+- Di hero beranda: gambar video baru ditampilkan setelah video berputar 2,5 detik, dan poster kembali tampil saat video tersendat, menggantikan lingkaran muat YouTube. Video diulang dengan melompat ke awal sesaat sebelum selesai, sehingga layar akhir YouTube tidak muncul.
+- Di hero beranda: mutu tertinggi kini dibatasi 720p di HP dan 1080p di layar lebar (sebelumnya mengikuti ukuran layar, bisa lebih dari 1080p di HP berlayar rapat).
+
 ## [0.29.2] - 2026-12-14
 ### Diperbaiki
 - Di hero beranda: video YouTube dilaporkan tidak berputar. Pemutarnya kini diperkuat: video tetap berputar sendiri walau perangkat pengunjung memilih gerak dikurangi (tombol bulat tetap bisa menjedanya), gambar video ditampilkan begitu waktunya berjalan walau pesan status dari YouTube tidak sampai, video yang belum mulai diminta berputar lagi tiap tiga detik, dan pemutar dimuat paling lambat 2,5 detik setelah halaman dibuka walau ada berkas lain yang lambat.
