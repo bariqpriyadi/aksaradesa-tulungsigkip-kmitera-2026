@@ -11,7 +11,10 @@
   <div class="wrap hero-content">
     <h1 id="hero-title">{{$h.Hero.Title}}</h1>
     <p class="hero-lead">{{$h.Hero.Lead}}</p>
-    <a class="btn btn-light" href="{{url $h.Hero.CTA.URL}}">{{$h.Hero.CTA.Label}}{{icon "arrow-right"}}</a>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="{{url $h.Hero.CTA.URL}}">{{$h.Hero.CTA.Label}}{{icon "arrow-right"}}</a>
+      {{if $h.Hero.YouTube}}<a class="link-arrow hero-watch" href="https://www.youtube.com/watch?v={{$h.Hero.YouTube}}" target="_blank" rel="noopener" aria-label="Tonton video profil dengan suara di YouTube (tab baru)">{{icon "youtube"}}Tonton dengan suara</a>{{end}}
+    </div>
   </div>
   <button class="hero-toggle" type="button" data-video-toggle aria-label="Jeda video" aria-pressed="false">
     <span class="when-playing">{{icon "pause"}}</span><span class="when-paused">{{icon "play"}}</span>

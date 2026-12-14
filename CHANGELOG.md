@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.29.1] - 2026-12-14
+### Ditambahkan
+- Di hero beranda: tautan kecil "Tonton dengan suara" di samping tombol Lihat program, membuka video profil di YouTube pada tab baru, karena video di latar hero diputar tanpa suara.
+
 ## [0.29.0] - 2026-12-14
 ### Ditambahkan
 - Di beranda: hero kini memutar video YouTube tim, "Desa Tulung Singkip - Aksara Mahasiswa", tanpa suara dan berulang di belakang judul, lewat youtube-nocookie.com. Videonya dimuat setelah halaman siap, berhenti saat hero digulir keluar layar, tidak berputar sendiri bagi pengunjung yang memilih gerak dikurangi, dan tombol jeda yang sudah ada kini mengendalikannya.

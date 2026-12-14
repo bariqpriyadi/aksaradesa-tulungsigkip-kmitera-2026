@@ -223,7 +223,8 @@ func TestHomeHeroYouTube(t *testing.T) {
 		t.Fatal("home page has no hero section")
 	}
 	section := body[hero:end]
-	for _, want := range []string{`data-hero-yt="rjVrhvGNbLA"`, `src="/repo/static/video/profil-youtube-poster.webp"`, `data-video-toggle`} {
+	for _, want := range []string{`data-hero-yt="rjVrhvGNbLA"`, `src="/repo/static/video/profil-youtube-poster.webp"`, `data-video-toggle`,
+		`href="https://www.youtube.com/watch?v=rjVrhvGNbLA"`, "Tonton dengan suara"} {
 		if !strings.Contains(section, want) {
 			t.Errorf("hero missing %q", want)
 		}
