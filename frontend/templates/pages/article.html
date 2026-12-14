@@ -1,0 +1,19 @@
+{{define "content"}}{{$a := .Data}}
+<article>
+  <header class="page-head">
+    <div class="wrap">
+      {{template "crumbs" .}}
+      <h1>{{$a.Title}}</h1>
+      <p class="article-meta"><time datetime="{{$a.Date}}">{{date $a.Date}}</time><span>{{$a.Author}}</span></p>
+    </div>
+  </header>
+  <figure class="bleed">{{template "img-eager" $a.Image}}</figure>
+  <div class="band band-white">
+    <div class="wrap article-layout">
+      <p class="article-lead">{{$a.Summary}}</p>
+      <div class="prose">{{template "blocks" $a.Body}}</div>
+      <a class="link-arrow back" href="{{url (printf "/%d/berita/" .Year)}}">{{icon "arrow-left"}}Semua berita</a>
+    </div>
+  </div>
+</article>
+{{end}}

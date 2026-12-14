@@ -1,0 +1,9 @@
+{{define "content"}}
+<section class="band band-white notfound">
+  <div class="wrap">
+    <p class="notfound-code">404</p>
+    <h1 class="display">Halaman tidak ditemukan</h1>
+    <a class="btn btn-primary" href="{{url (printf "/%d/" .Year)}}">Kembali ke beranda{{icon "arrow-right"}}</a>
+  </div>
+</section>
+{{end}}

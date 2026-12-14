@@ -1,0 +1,101 @@
+{
+  "hero": {
+    "src": "img/foto/tim-di-kolam.webp",
+    "alt": "Tim program, dosen, dan mahasiswa berfoto di belakang kolam bioflok Desa Tulung Singkip",
+    "width": 1920,
+    "height": 1080
+  },
+  "programs": [
+    {
+      "slug": "kolam-lele-bioflok",
+      "title": "Kolam lele bioflok",
+      "summary": "Empat kolam terpal bundar berdiameter 3 m dengan aerator dan probiotik bioflok, diberi pakan oleh auto-feeder bertenaga surya.",
+      "points": [
+        "Target FCR turun dari sekitar 1,8 menjadi sekitar 1,2.",
+        "Otomasi pakan: tabung pengadukan, dua tabung fermentasi, dan box control.",
+        "Kualitas air dipantau dengan sensor dan ESP32."
+      ],
+      "image": {
+        "src": "img/program/alat-pakan.webp",
+        "alt": "Sistem otomasi pakan berbasis bioflok dengan tabung pengadukan, dua tabung fermentasi, dan box control",
+        "width": 615,
+        "height": 806,
+        "fit": "contain",
+        "caption": "Sistem otomasi pakan berbasis bioflok, 51 cm x 150 cm."
+      }
+    },
+    {
+      "slug": "hidroponik",
+      "title": "Hidroponik terintegrasi",
+      "summary": "Hidroponik NFT bertingkat yang memakai air buangan kolam lele sebagai sumber nutrisi tanaman.",
+      "points": [
+        "Air kolam yang kaya nutrien dialirkan ke pipa tanam.",
+        "Pompa sirkulasi memakai listrik panel surya.",
+        "Sayuran untuk konsumsi rumah tangga dan dijual kelompok."
+      ],
+      "image": {
+        "src": "img/program/rancang-kiri.webp",
+        "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
+        "width": 1022,
+        "height": 668,
+        "fit": "contain",
+        "caption": "Rancang bangun sistem integrasi, tampak kiri."
+      }
+    },
+    {
+      "slug": "ternak-maggot",
+      "title": "Ternak maggot",
+      "summary": "Biopond maggot BSF bertingkat yang dikelola Karang Taruna untuk mengolah sampah organik rumah tangga menjadi pakan lele.",
+      "points": [
+        "Kapasitas olah 15 sampai 20 kg sampah organik per hari.",
+        "Target 120 sampai 140 kg maggot segar per bulan, dipanen pada hari ke-14 sampai ke-18.",
+        "Sisa media (kasgot) menjadi kompos."
+      ],
+      "image": {
+        "alt": "Foto ternak maggot",
+        "tone": "sand"
+      }
+    },
+    {
+      "slug": "iot-panel-surya",
+      "title": "IoT dan panel surya",
+      "summary": "Website monitoring ramah ponsel untuk memantau dan mengatur alat, dengan panel surya 550 Wp untuk aerator, auto-feeder, dan pompa.",
+      "points": [
+        "Aplikasi IoT Bina Desa untuk bioflok, kualitas air, hidroponik, dan panel surya.",
+        "Kontrol alat diamankan dengan PIN."
+      ],
+      "image": {
+        "src": "img/program/rancang-depan.webp",
+        "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan",
+        "width": 1599,
+        "height": 788,
+        "fit": "contain",
+        "caption": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan."
+      }
+    },
+    {
+      "slug": "program-kkn",
+      "title": "KKN ITERA",
+      "summary": "Kuliah Kerja Nyata ITERA mengirim mahasiswa tinggal dan bekerja bersama warga desa di Lampung sejak 2018, lewat skema KKN Tematik dan KKN Pembelajaran dan Pemberdayaan Masyarakat (PPM) yang dikelola LPPM.",
+      "points": [
+        "KKN periode 16 berlangsung 6 Januari sampai 8 Februari 2026 dan menerjunkan 3.307 mahasiswa ke 223 desa di Provinsi Lampung.",
+        "Program mahasiswa dekat dengan kebutuhan desa, misalnya pupuk organik, bank sampah, biopori, dan budi daya maggot.",
+        "Seperti KKN, mahasiswa Aksara Peduli tinggal di desa dan mendampingi warga secara langsung."
+      ],
+      "image": {
+        "src": "img/foto/warga-dan-mahasiswa.webp",
+        "alt": "Warga dan mahasiswa memasang tiang bambu di samping kolam bioflok",
+        "width": 1600,
+        "height": 1200
+      }
+    }
+  ],
+  "shop": {
+    "title": "Belanja produk desa",
+    "url": "#"
+  },
+  "game": {
+    "title": "Jelajah Desa Tulung Singkip",
+    "text": "Jelajahi area program dari kolam bioflok sampai kandang maggot, ngobrol dengan warga, lalu main Tangkap Lele dan Pilah Sampah untuk belajar alur zero waste."
+  }
+}

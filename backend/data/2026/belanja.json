@@ -1,0 +1,52 @@
+{
+  "title": "Belanja produk desa",
+  "lead": "Lele segar, olahan lele, dan sayur hidroponik dari kolam dan kebun Desa Tulung Singkip, dibudidayakan dan diolah oleh warga.",
+  "hero": {
+    "src": "img/foto/deretan-kolam.webp",
+    "alt": "Deretan kolam bioflok terpal biru di bawah paranet, Desa Tulung Singkip",
+    "width": 1920,
+    "height": 1080
+  },
+  "categories": [
+    { "slug": "ikan-segar", "name": "Ikan segar" },
+    { "slug": "olahan-lele", "name": "Olahan lele" },
+    { "slug": "sayur", "name": "Sayur" }
+  ],
+  "order": {
+    "title": "Cara memesan",
+    "steps": [
+      {
+        "title": "Pilih produk",
+        "text": "Buka halaman produk untuk melihat harga, foto, dan keterangannya."
+      },
+      {
+        "title": "Kirim pesanan",
+        "text": "Tekan tombol pesan, lalu sebutkan produk dan jumlah yang kamu inginkan."
+      },
+      {
+        "title": "Tunggu konfirmasi",
+        "text": "Pengelola mengabari ketersediaan, total harga, dan cara pengambilan pesanan."
+      }
+    ],
+    "whatsapp": "",
+    "via": "whatsapp",
+    "instagram": "aksara.desa_tulungsingkip",
+    "message": "Halo, saya ingin memesan {produk} dari Desa Tulung Singkip."
+  },
+  "origin": {
+    "title": "Dari kolam dan kebun desa",
+    "text": [
+      "Lele dibudidayakan di kolam bioflok yang dibangun bersama warga Desa Tulung Singkip, dengan kualitas air yang dipantau lewat sensor IoT.",
+      "Sebagian hasil panen diolah menjadi abon dan nugget lele. Air kolam yang kaya nutrien dipakai untuk menanam sayur hidroponik bersama Kelompok Wanita Tani."
+    ],
+    "image": {
+      "src": "img/foto/pengisian-air-kolam.webp",
+      "alt": "Air dialirkan melalui pipa ke dalam kolam bioflok terpal biru",
+      "width": 1600,
+      "height": 1200
+    }
+  },
+  "notes": [
+    "Harga dapat berubah mengikuti hasil panen."
+  ]
+}

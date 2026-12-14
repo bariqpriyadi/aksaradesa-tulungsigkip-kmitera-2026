@@ -1,0 +1,49 @@
+{{define "content"}}{{$v := .Data}}{{$p := $v.Product}}{{$photos := $p.Photos}}{{$base := printf "/%d/belanja/" .Year}}
+<div class="band band-paper pd-band">
+  <div class="wrap">
+    {{template "crumbs" .}}
+    <article class="pd">
+      <div class="pd-gallery" data-pd-gallery>
+        <div class="pd-main">
+          {{range $i, $im := $photos}}<div class="pd-slide" data-pd-slide{{if $i}} hidden{{end}}>{{template "img" $im}}</div>
+          {{end}}
+        </div>
+        {{if gt (len $photos) 1}}<ul class="pd-thumbs" role="list">
+          {{range $i, $im := $photos}}<li><button type="button" aria-pressed="{{if eq $i 0}}true{{else}}false{{end}}" data-pd-thumb="{{$i}}"><span class="visually-hidden">Tampilkan foto {{add $i 1}}</span>{{template "img" $im}}</button></li>
+          {{end}}
+        </ul>{{end}}
+      </div>
+      <div class="pd-info">
+        {{if $v.Category}}<p class="pd-cat">{{$v.Category}}</p>{{end}}
+        <h1>{{$p.Name}}</h1>
+        <p class="pd-price">{{if $p.Price}}{{$p.Price}}{{if $p.Unit}} <span>{{$p.Unit}}</span>{{end}}{{else}}Tanya harga{{end}}</p>
+        {{if $p.Status}}<p class="pd-status">{{$p.Status}}</p>{{end}}
+        <div class="pd-text">{{if $p.Description}}{{range $p.Description}}<p>{{.}}</p>{{end}}{{else if $p.Summary}}<p>{{$p.Summary}}</p>{{end}}</div>
+        <dl class="pd-facts">
+          <div><dt>Asal</dt><dd>{{$p.Source}}</dd></div>
+          {{range $p.Facts}}<div><dt>{{.Label}}</dt><dd>{{.Value}}</dd></div>
+          {{end}}
+        </dl>
+        <div class="pd-actions">
+          {{if $v.Order.URL}}<a class="btn btn-primary" href="{{$v.Order.URL}}" target="_blank" rel="noopener">{{icon $v.Order.Icon}}{{$v.Order.Label}}</a>{{end}}
+          <a class="btn btn-outline" href="{{url $base}}">{{icon "arrow-left"}}Kembali ke etalase</a>
+        </div>
+        {{range .Y.Shop.Notes}}<p class="shop-note">{{.}}</p>{{end}}
+      </div>
+    </article>
+  </div>
+</div>
+
+{{if $v.Others}}
+<section class="band band-white" aria-labelledby="lainnya-title">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 id="lainnya-title" class="display">Produk lainnya</h2>
+    </div>
+    <ul class="shop-grid" role="list">
+      {{range $v.Others}}{{template "shop-item" (dict "P" . "Shop" $.Y.Shop "Base" $base)}}{{end}}
+    </ul>
+  </div>
+</section>
+{{end}}
+{{end}}

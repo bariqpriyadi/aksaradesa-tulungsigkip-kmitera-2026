@@ -1,0 +1,118 @@
+{
+  "docs": [
+    {
+      "title": "Panduan Smart Bioflok",
+      "device": "Bioflok",
+      "summary": "Menyiapkan kolam bioflok, probiotik, dan media pakan, mengisi auto-feeder, serta mencatat FCR.",
+      "format": "PDF",
+      "size": "0 MB",
+      "url": "#"
+    },
+    {
+      "title": "Panduan pemantauan air dan pH",
+      "device": "Air & pH",
+      "summary": "Membaca pH, suhu, dan kualitas air di dashboard, dan tindakan saat angka keluar batas.",
+      "format": "PDF",
+      "size": "0 MB",
+      "url": "#"
+    },
+    {
+      "title": "Panduan hidroponik terintegrasi",
+      "device": "Hidroponik",
+      "summary": "Merakit dan merawat hidroponik NFT yang memakai air buangan kolam, dari semai sampai panen.",
+      "format": "PDF",
+      "size": "0 MB",
+      "url": "#"
+    },
+    {
+      "title": "Panduan panel surya",
+      "device": "Panel surya",
+      "summary": "Merawat panel surya 550 Wp agar aerator, auto-feeder, dan pompa sirkulasi tetap menyala.",
+      "format": "PDF",
+      "size": "0 MB",
+      "url": "#"
+    },
+    {
+      "title": "Panduan aplikasi IoT Bina Desa",
+      "device": "Aplikasi",
+      "summary": "Membuka aplikasi lewat hotspot alat, membaca dashboard, mengatur jadwal pakan, dan memakai PIN kontrol.",
+      "format": "PDF",
+      "size": "0 MB",
+      "url": "#"
+    },
+    {
+      "title": "Panduan budidaya maggot BSF",
+      "device": "Maggot",
+      "summary": "Siklus BSF dari peneluran sampai panen, mengolah sampah organik, piket harian, dan pencatatan produksi.",
+      "format": "PDF",
+      "size": "0 MB",
+      "url": "#"
+    }
+  ],
+  "apps": [
+    {
+      "label": "Coba demo aplikasi IoT Bina Desa",
+      "url": "https://bariqpriyadi.github.io/iot-aksaradesats2026/"
+    }
+  ],
+  "videos": [
+    {
+      "title": "Menyalakan dan menyambungkan alat",
+      "duration": "00:00",
+      "url": "#",
+      "image": {
+        "alt": "Cuplikan video tutorial",
+        "tone": "ink"
+      }
+    },
+    {
+      "title": "Membaca dashboard kualitas air",
+      "duration": "00:00",
+      "url": "#",
+      "image": {
+        "alt": "Cuplikan video tutorial",
+        "tone": "green"
+      }
+    },
+    {
+      "title": "Mengatur jadwal pakan bioflok",
+      "duration": "00:00",
+      "url": "#",
+      "image": {
+        "alt": "Cuplikan video tutorial",
+        "tone": "green"
+      }
+    },
+    {
+      "title": "Merawat panel surya",
+      "duration": "00:00",
+      "url": "#",
+      "image": {
+        "alt": "Cuplikan video tutorial",
+        "tone": "ink"
+      }
+    }
+  ],
+  "faq": [
+    {
+      "q": "Bagaimana cara membuka aplikasi IoT Bina Desa?",
+      "a": "Sambungkan ponsel ke hotspot alat, lalu buka http://192.168.4.1 di browser. Jika alat sudah tersambung ke WiFi rumah, buka http://bioflok.local."
+    },
+    {
+      "q": "Apa yang harus dilakukan jika alat tidak terjangkau?",
+      "a": "Pastikan alat menyala dan ponsel tersambung ke hotspot alat atau ke WiFi yang sama dengan alat. Jika aplikasi tetap menulis alat tidak terjangkau, periksa daya alat dan koneksi router, lalu muat ulang halaman."
+    },
+    {
+      "q": "Bagaimana cara mengganti PIN?",
+      "a": "Buka Pengaturan, buka kunci dengan PIN yang sekarang, lalu ganti PIN kontrol. Masukkan PIN baru 4 angka dua kali. PIN yang mudah ditebak seperti 1234 ditolak, dan setelah PIN berganti semua sesi lain otomatis keluar."
+    },
+    {
+      "q": "Berapa kali pakan bioflok perlu disiapkan?",
+      "a": "Jadwal dan takaran pakan dikalibrasi bersama anggota KWT sesuai waktu makan lele, lalu dijalankan auto-feeder. Anggota cukup menyiapkan media pakan, mengisi tabung, dan memeriksa log pakan harian."
+    },
+    {
+      "q": "Siapa yang dapat dihubungi jika alat rusak?",
+      "a": "Hubungi kader lokal KWT yang sudah dilatih mengoperasikan alat. Jika masalah belum selesai, kader menghubungi tim Aksara Peduli ITERA."
+    }
+  ]
+}

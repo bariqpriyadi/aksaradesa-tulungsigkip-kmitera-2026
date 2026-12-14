@@ -1,0 +1,15 @@
+{
+  "logos": [
+    "frontend/static/img/logo/itera-pulau.webp",
+    "frontend/static/img/logo/bina-desa.webp"
+  ],
+  "layout": "stack",
+  "handles": [
+    { "icons": ["instagram"], "text": "@aksara.desa_tulungsingkip" },
+    { "icons": ["tiktok"], "text": "@binadesa.km_itera" }
+  ],
+  "font": "frontend/static/fonts/poppins-500.woff2",
+  "maxSide": 1600,
+  "quality": 78,
+  "thumbQuality": 72
+}
