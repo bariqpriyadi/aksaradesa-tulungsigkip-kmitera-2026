@@ -6,6 +6,15 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.29.0] - 2026-12-14
+### Ditambahkan
+- Di beranda: hero kini memutar video YouTube tim, "Desa Tulung Singkip - Aksara Mahasiswa", tanpa suara dan berulang di belakang judul, lewat youtube-nocookie.com. Videonya dimuat setelah halaman siap, berhenti saat hero digulir keluar layar, tidak berputar sendiri bagi pengunjung yang memilih gerak dikurangi, dan tombol jeda yang sudah ada kini mengendalikannya.
+- Poster hero baru dari cuplikan video itu (kolam bioflok dari udara), tampil sampai video berputar dan saat dijeda.
+- Isian `youtube` di bagian `hero` pada `beranda.json`, dengan penjelasannya di README.
+
+### Dihapus
+- Video placeholder profil di `static/video/` yang tidak dipakai lagi.
+
 ## [0.28.2] - 2026-12-14
 ### Ditambahkan
 - Di footer: tautan kanal YouTube Aksara Peduli KM-ITERA Desa Tulung Singkip pada kelompok Bina Desa, menggantikan tempat YouTube yang sebelumnya belum tampil.

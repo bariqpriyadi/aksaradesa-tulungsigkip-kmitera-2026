@@ -116,6 +116,77 @@
     sync();
   }
 
+  // Hero video from YouTube (youtube-nocookie.com): muted, looping and without controls behind the
+  // title, loaded after the page so the poster comes first. The poster stays until the video really
+  // plays and returns while it is paused; the video pauses off screen and never starts by itself for
+  // reduced motion. The frame is a little larger than the hero so YouTube's title bar is cut off.
+  const yt = document.querySelector("[data-hero-yt]");
+  if (yt && vbtn) {
+    const id = yt.dataset.heroYt;
+    let player = null, state = -1, want = !reduceMotion, seen = true;
+    const playing = () => state === 1 || state === 3;
+    const sync = () => {
+      vbtn.setAttribute("aria-pressed", String(!playing()));
+      vbtn.setAttribute("aria-label", playing() ? "Jeda video" : "Putar video");
+    };
+    const fit = () => {
+      const f = yt.querySelector("iframe");
+      if (!f) return;
+      const w = yt.clientWidth, h = yt.clientHeight, k = 1.18;
+      f.style.width = Math.max(w, h * 16 / 9) * k + "px";
+      f.style.height = Math.max(h, w * 9 / 16) * k + "px";
+    };
+    const apply = () => {
+      if (!player || !player.playVideo) return;
+      if (want && seen) player.playVideo(); else player.pauseVideo();
+    };
+    const start = () => {
+      const box = document.createElement("div");
+      yt.appendChild(box);
+      window.onYouTubeIframeAPIReady = () => {
+        player = new window.YT.Player(box, {
+          host: "https://www.youtube-nocookie.com",
+          videoId: id,
+          playerVars: { autoplay: want ? 1 : 0, mute: 1, controls: 0, disablekb: 1, fs: 0, iv_load_policy: 3,
+            loop: 1, playlist: id, playsinline: 1, rel: 0, origin: location.origin },
+          events: {
+            onReady: (e) => {
+              const f = e.target.getIframe();
+              f.tabIndex = -1;
+              f.title = "Video profil Desa Tulung Singkip";
+              fit();
+              e.target.mute();
+              apply();
+            },
+            onStateChange: (e) => {
+              state = e.data;
+              if (state === 0) { e.target.seekTo(0); e.target.playVideo(); }
+              if (state === 1) yt.classList.add("is-on");
+              else if (state !== 3) yt.classList.remove("is-on");
+              sync();
+            },
+          },
+        });
+        const f = yt.querySelector("iframe");
+        if (f) f.tabIndex = -1;
+        fit();
+      };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      s.async = true;
+      document.head.appendChild(s);
+      window.addEventListener("resize", fit);
+    };
+    if (document.readyState === "complete") start(); else window.addEventListener("load", start, { once: true });
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        for (const e of entries) { seen = e.isIntersecting; apply(); }
+      }, { threshold: 0.1 }).observe(yt);
+    }
+    vbtn.addEventListener("click", () => { want = !playing(); apply(); if (!want) yt.classList.remove("is-on"); });
+    sync();
+  }
+
   // Game band clip: plays only while on screen and never by itself for reduced motion;
   // the round button pauses or plays it, and a pause by the visitor sticks while scrolling.
   document.querySelectorAll("[data-loop-video]").forEach((clip) => {

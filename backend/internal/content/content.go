@@ -132,10 +132,13 @@ func (s Site) FooterTiers() []FooterTier {
 // ---- Beranda ----
 
 type Hero struct {
-	Title     string `json:"title"`
-	Lead      string `json:"lead"`
-	Video     string `json:"video"`     // MP4 (H.264)
-	VideoWebM string `json:"videoWebm"` // optional WebM, tried first
+	Title string `json:"title"`
+	Lead  string `json:"lead"`
+	// YouTube is a video ID; when set the hero plays that video muted and looping behind the
+	// title instead of Video. Poster shows until it really plays, and again while it is paused.
+	YouTube   string `json:"youtube,omitempty"`
+	Video     string `json:"video,omitempty"`     // MP4 (H.264)
+	VideoWebM string `json:"videoWebm,omitempty"` // optional WebM, tried first
 	Poster    string `json:"poster"`
 	CTA       Link   `json:"cta"`
 }

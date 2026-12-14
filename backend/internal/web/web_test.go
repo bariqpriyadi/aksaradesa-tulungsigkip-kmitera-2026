@@ -212,6 +212,27 @@ func TestHomeGameBand(t *testing.T) {
 	}
 }
 
+// The hero plays the team's YouTube video behind the title: the page carries its ID and a poster
+// from the video for the script to start, and no local placeholder video.
+func TestHomeHeroYouTube(t *testing.T) {
+	h := newApp(t, "/repo")
+	body := get(h, "/repo/2026/").Body.String()
+	hero := strings.Index(body, `<section class="hero"`)
+	end := strings.Index(body, `id="latar-title"`)
+	if hero < 0 || end < hero {
+		t.Fatal("home page has no hero section")
+	}
+	section := body[hero:end]
+	for _, want := range []string{`data-hero-yt="rjVrhvGNbLA"`, `src="/repo/static/video/profil-youtube-poster.webp"`, `data-video-toggle`} {
+		if !strings.Contains(section, want) {
+			t.Errorf("hero missing %q", want)
+		}
+	}
+	if strings.Contains(section, "<video") || strings.Contains(body, "profil-placeholder") {
+		t.Error("hero should not render the local placeholder video when a YouTube video is set")
+	}
+}
+
 // The game page carries only the game: the 3D screen, its own scripts and links that stay on the
 // site (base path included), and none of the design notes from the minigame prototype.
 func TestGamePage(t *testing.T) {
