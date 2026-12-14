@@ -6,6 +6,19 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.28.0] - 2026-12-14
+### Diubah
+- Di dalam game: SMP pindah ke sisi selatan jalan, berseberangan sisi dengan kantor desa dan sebelum simpang ke lapangan bola, mengikuti letaknya di peta desa yang dikirim tim. Gedung tiga kelas, selasar, halaman upacara, tiang bendera, dan papan nama "SMP NEGERI" kini menghadap jalan dari selatan, dan Kopdes ada di seberangnya.
+- Di dalam game: sosialisasi KKN dan rumah Mbah Sumi bergeser ke barat untuk memberi tempat bagi SMP. Jembatan kecil di selokan selatan dan patoknya ikut menyesuaikan.
+- Di dalam game: kalau gedung SMP menutupi tokoh dari kamera, gedung dan selasarnya memudar dan atapnya hilang, seperti posko KKN, jadi kamera tidak menempel ke tokoh saat berada di halaman sekolah.
+- Di peta besar: label SMP pindah ke selatan jalan.
+
+### Ditambahkan
+- Di dalam game: dua rumah warga dan beberapa pohon di bekas lahan SMP di utara jalan, seperti bangunan di seberang SMP pada peta desa.
+
+### Dihapus
+- Di dalam game: satu rumah warga di selatan jalan yang tertimpa SMP.
+
 ## [0.27.0] - 2026-12-14
 ### Ditambahkan
 - Di dalam game: selokan berair kini ada di kedua tepi jalan. Selokan baru di sisi selatan bisa diseberangi seperti selokan utara, dengan jembatan kecil di depan lapangan, sosialisasi, dan halaman warga, serta plat beton selebar halaman di depan posko KKN.
