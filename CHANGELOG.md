@@ -6,6 +6,15 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.27.0] - 2026-12-14
+### Ditambahkan
+- Di dalam game: selokan berair kini ada di kedua tepi jalan. Selokan baru di sisi selatan bisa diseberangi seperti selokan utara, dengan jembatan kecil di depan lapangan, sosialisasi, dan halaman warga, serta plat beton selebar halaman di depan posko KKN.
+
+### Diubah
+- Di dalam game: sekretaris KKN kini bernama Nova. Ia tidak berkerudung, rambutnya diikat ke belakang dan dijepit jedai. Obrolan dan potretnya ikut disesuaikan.
+- Di dalam game: masjid digeser ke barat sehingga berdiri tepat di seberang jalan dari posko KKN. Pak Salim, Pak Kadir, Mas Yusuf, jalur Dimas, jembatan selokan utara, dan titik foto masjid untuk misi Aan ikut pindah. Petunjuk misi Pak Salim kini menyebut masjid di seberang posko KKN.
+- Di dalam game: Mbah Sumi dan tumpukan daunnya mundur sedikit dari tepi jalan supaya tidak berdiri di atas selokan baru.
+
 ## [0.26.0] - 2026-12-14
 ### Ditambahkan
 - Di dalam game: posko KKN ITERA di seberang masjid, menghadap jalan. Rumahnya dua lantai bertembok semen dicat biru, dengan balkon di lantai dua, spanduk "Posko KKN ITERA" di pagar balkon, dan empat pilar merah dari tanah sampai atap. Di teras ada meja dengan laptop dan logbook, di halaman ada tong pilah sampah tiga warna dan dua motor anak KKN.
