@@ -1177,23 +1177,24 @@ function buildWorld(){
    mr(71,12.4,89,17.6,'#b8b2a2');mr(73,9,87,12.4,'#cfc9b8');mr(73,2,87,9,'#efe9d8')}
   /* SMP: sekolah satu lantai di selatan jalan, di seberang Kopdes dan sebelum jalan rabat ke lapangan bola, berseberangan dengan
      kantor desa yang di utara jalan, seperti letaknya di desa aslinya (di peta asli di barat jalan, di utara simpang).
-     Tiga kelas, selasar bertiang menghadap halaman upacara dan jalan desa, tiang bendera, papan nama di tepi jalan, gerbang di jembatan selokan.
+     Tiga kelas, selasar bertiang menghadap halaman upacara dan jalan desa, tiang bendera, papan nama SMP Negeri 2 Blambangan Pagar
+     (nama di peta desa) di gedung dan di tepi jalan, gerbang di jembatan selokan.
      Gedungnya bukan penghalang kamera: kalau menutupi tokoh di halaman, gedung dan selasarnya memudar dan atapnya hilang (poskoFx). */
   const smpFx={mats:[],f:1,to:.25,roof:null,box:[new T3.Box3(new T3.Vector3(48,0,32.4),new T3.Vector3(63,5,40.2))]};
-  {const x=55.5,zf=35,z=zf+2.2,Wc=0xf1ece0,smpT=signTex(96,16,['SMP NEGERI'],'#2d5fa8'),gS=new T3.Group(),SF={name:'smpF'},
+  {const x=55.5,zf=35,z=zf+2.2,Wc=0xf1ece0,smpT=signTex(144,24,['SMP NEGERI 2','BLAMBANGAN PAGAR'],'#2d5fa8'),gS=new T3.Group(),SF={name:'smpF'},
      sm=(geo,c,px,py,pz,o)=>{const m=mesh(geo,c,px,py,pz,Object.assign({},o||{},SF));gS.add(m);return m};
    sm(box(15,.3,7),0x9a958a,x,.15,z-1.1);sm(box(14,3,4.4),Wc,x,1.8,z);
    smpFx.roof=sm(hipRoof(15.6,7.8,1.6),0x8a3b2a,x,3.3,z-1,{side:T3.DoubleSide});
    for(let i=0;i<6;i++){const cx=x-6.6+i*2.66;sm(box(.24,3,.24),0xf5f4ef,cx,1.8,zf-2.05);C(cx,zf-2.05,.18)}
    for(const dx of [-4.4,0,4.4]){sm(box(1,2,.06),0x5a3d27,x+dx,1.3,zf-.03);for(const w of [-1.5,1.5])sm(box(1.2,.9,.06),0x37403c,x+dx+w,1.75,zf-.03)}
-   const sg=new T3.Mesh(new T3.PlaneGeometry(3,.5),new T3.MeshBasicMaterial({map:smpT}));sg.position.set(x,2.75,zf-.06);sg.rotation.y=Math.PI;gS.add(sg);
+   const sg=new T3.Mesh(new T3.PlaneGeometry(4.2,.7),new T3.MeshBasicMaterial({map:smpT}));sg.position.set(x,2.72,zf-.06);sg.rotation.y=Math.PI;gS.add(sg);
    add(gS);gS.traverse(o=>{if(o.material&&!smpFx.mats.includes(o.material))smpFx.mats.push(o.material)});
    flat(14,4.3,0xcfc9b8,x,30.45,.03);flat(4.8,1,0xcfc9b8,x,28,.035);
    add(mesh(box(.8,.3,.8),0x9a958a,x,.15,30.6));add(mesh(new T3.CylinderGeometry(.05,.07,6.4,6),0xf5f4ef,x,3.2,30.6));C(x,30.6,.45);
    if(flagM){const f2=add(flagM.clone());f2.position.set(x,5.85,30.6)}
-   const bx=x-5;for(const dx of [-1.4,1.4])add(mesh(box(.1,1.9,.1),0x6f7775,bx+dx,.95,28.6));
-   const bd=add(new T3.Mesh(new T3.PlaneGeometry(3,.5),new T3.MeshBasicMaterial({map:smpT})));bd.position.set(bx,1.6,28.54);bd.rotation.y=Math.PI;
-   add(mesh(box(3.1,.6,.06),0x2b2f2c,bx,1.6,28.6));B(bx-1.6,28.5,bx+1.6,28.7);
+   const bx=x-5;for(const dx of [-1.9,1.9])add(mesh(box(.1,2.1,.1),0x6f7775,bx+dx,1.05,28.6));
+   const bd=add(new T3.Mesh(new T3.PlaneGeometry(3.9,.65),new T3.MeshBasicMaterial({map:smpT})));bd.position.set(bx,1.7,28.54);bd.rotation.y=Math.PI;
+   add(mesh(box(4,.75,.06),0x2b2f2c,bx,1.7,28.6));B(bx-2.05,28.5,bx+2.05,28.7);
    B(x-7,zf,x+7,zf+4.4);
    mr(x-7,zf,x+7,zf+4.4,'#f1ece0');mr(x-7.5,zf-2.4,x+7.5,zf,'#b8b2a2');mr(x-7,28.3,x+7,zf-2.4,'#cfc9b8')}
   /* Simpang di timur kantor desa: jalan ke utara menuju kampung sebelah, dan jalan rabat ke selatan menuju lapangan bola,

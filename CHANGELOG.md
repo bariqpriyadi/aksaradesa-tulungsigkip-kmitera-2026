@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.28.1] - 2026-12-14
+### Diubah
+- Di dalam game: papan nama SMP di gedung dan di tepi jalan kini bertuliskan "SMP Negeri 2 Blambangan Pagar", sesuai nama di peta desa yang dikirim tim.
+
 ## [0.28.0] - 2026-12-14
 ### Diubah
 - Di dalam game: SMP pindah ke sisi selatan jalan, berseberangan sisi dengan kantor desa dan sebelum simpang ke lapangan bola, mengikuti letaknya di peta desa yang dikirim tim. Gedung tiga kelas, selasar, halaman upacara, tiang bendera, dan papan nama "SMP NEGERI" kini menghadap jalan dari selatan, dan Kopdes ada di seberangnya.
