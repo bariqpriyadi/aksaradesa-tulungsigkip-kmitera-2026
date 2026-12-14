@@ -501,13 +501,19 @@ func (a *App) docs(w http.ResponseWriter, r *http.Request, y *content.Year) (str
 	return "docs", p, nil
 }
 
-// newsCards merges in-house articles with Google News results, newest first.
+// newsCards merges in-house articles, media coverage listed in the data and Google News results,
+// newest first. A Google News result for a story already listed as coverage is left out.
 func (a *App) newsCards(ctx context.Context, y *content.Year) []NewsCard {
 	var cards []NewsCard
 	for _, art := range y.News.Articles {
 		cards = append(cards, NewsCard{
 			Title: art.Title, Summary: art.Summary, Source: art.Author, Image: art.Image,
 			URL: fmt.Sprintf("/%d/berita/%s/", y.Year, art.Slug), Date: parseDate(art.Date),
+		})
+	}
+	for _, c := range y.News.Coverage {
+		cards = append(cards, NewsCard{
+			Title: c.Title, Summary: c.Summary, Source: c.Source, URL: c.URL, Date: parseDate(c.Date), External: true,
 		})
 	}
 	if a.opt.News != nil && y.News.Keyword != "" {
@@ -517,12 +523,26 @@ func (a *App) newsCards(ctx context.Context, y *content.Year) []NewsCard {
 		if err != nil {
 			log.Printf("google news: %v", err)
 		}
+	items:
 		for _, it := range items {
+			for _, c := range y.News.Coverage {
+				if it.URL == c.URL || sameTitle(it.Title, c.Title) {
+					continue items
+				}
+			}
 			cards = append(cards, NewsCard{Title: it.Title, URL: it.URL, Source: it.Source, Date: it.Date, External: true})
 		}
 	}
 	sort.SliceStable(cards, func(i, j int) bool { return cards[i].Date.After(cards[j].Date) })
 	return cards
+}
+
+// sameTitle reports whether two headlines are the same story: Google News adds " - Source" to the
+// end, and case and spacing may differ.
+func sameTitle(a, b string) bool {
+	norm := func(s string) string { return strings.ToLower(strings.Join(strings.Fields(s), " ")) }
+	a, b = norm(a), norm(b)
+	return a == b || strings.HasPrefix(a, b+" - ") || strings.HasPrefix(b, a+" - ")
 }
 
 // ---- API ----

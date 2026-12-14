@@ -134,13 +134,17 @@ func (s Site) FooterTiers() []FooterTier {
 type Hero struct {
 	Title string `json:"title"`
 	Lead  string `json:"lead"`
-	// YouTube is a video ID; when set the hero plays that video muted and looping behind the
-	// title instead of Video. Poster shows until it really plays, and again while it is paused.
-	YouTube   string `json:"youtube,omitempty"`
-	Video     string `json:"video,omitempty"`     // MP4 (H.264)
+	// Video is an MP4 (H.264) stored on the site, played muted and looping behind the title.
+	// VideoHigh is the same video in a sharper size, with the same frames; it replaces Video
+	// once playback is steady on a strong enough device and connection.
+	Video     string `json:"video,omitempty"`
+	VideoHigh string `json:"videoHigh,omitempty"`
 	VideoWebM string `json:"videoWebm,omitempty"` // optional WebM, tried first
-	Poster    string `json:"poster"`
-	CTA       Link   `json:"cta"`
+	// YouTube is a video ID. It gives the "watch with sound" link and, when Video is empty, the
+	// hero plays it from YouTube instead. Poster shows until the video really plays.
+	YouTube string `json:"youtube,omitempty"`
+	Poster  string `json:"poster"`
+	CTA     Link   `json:"cta"`
 }
 
 type Product struct {
@@ -568,6 +572,17 @@ type News struct {
 	// Keyword for the Google News search shown on the news page.
 	Keyword  string    `json:"keyword"`
 	Articles []Article `json:"articles"`
+	// Coverage lists stories about the program published by other media, shown next to the
+	// team's own articles and linking out to the original.
+	Coverage []Coverage `json:"coverage,omitempty"`
+}
+
+type Coverage struct {
+	Title   string `json:"title"`
+	URL     string `json:"url"`
+	Source  string `json:"source"`
+	Date    string `json:"date"` // YYYY-MM-DD
+	Summary string `json:"summary,omitempty"`
 }
 
 func (n News) Article(slug string) (Article, bool) {

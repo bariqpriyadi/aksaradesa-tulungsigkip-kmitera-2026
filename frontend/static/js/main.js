@@ -100,33 +100,105 @@
     });
   }
 
-  // Hero video: muted autoplay with a pause button; paused for reduced motion.
-  const video = document.querySelector("[data-hero-video]");
+  // Hero video stored on the site: muted and looping behind the title, also for reduced motion
+  // (the team asked); the round button pauses it, and it pauses while the hero is off screen.
+  // It starts with the light file. After 10 s of playback without a stall, on a device and
+  // connection that look strong enough, the sharper file (same frames) loads in a second video
+  // underneath; once it can play through, it is put at the same moment and takes over.
   const vbtn = document.querySelector("[data-video-toggle]");
+  const strong = () => {
+    const c = navigator.connection || {}, mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
+    if (c.saveData || (c.effectiveType && c.effectiveType !== "4g") || (c.downlink && c.downlink < 2)) return false;
+    return !(mem && mem < 2) && !(cores && cores < 4);
+  };
+  let video = document.querySelector("[data-hero-video]");
   if (video && vbtn) {
+    const high = video.dataset.srcHigh;
+    let want = true, seen = true, run = 0, last = -1, upgrading = false;
     const sync = () => {
       const paused = video.paused;
       vbtn.setAttribute("aria-pressed", String(paused));
       vbtn.setAttribute("aria-label", paused ? "Putar video" : "Jeda video");
     };
-    video.addEventListener("play", sync);
-    video.addEventListener("pause", sync);
-    if (reduceMotion) { video.removeAttribute("autoplay"); video.pause(); }
-    vbtn.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+    const apply = () => {
+      if (want && seen) { const p = video.play(); if (p) p.catch(sync); } else video.pause();
+    };
+    const bind = (v) => {
+      v.addEventListener("play", sync);
+      v.addEventListener("pause", sync);
+      v.addEventListener("waiting", () => { run = 0; });
+    };
+    const upgrade = () => {
+      upgrading = true;
+      const hi = document.createElement("video");
+      hi.className = video.className;
+      hi.muted = true; hi.loop = true; hi.playsInline = true; hi.preload = "auto";
+      hi.setAttribute("aria-hidden", "true");
+      hi.style.opacity = "0";
+      hi.src = high;
+      video.after(hi);
+      let target = -1;
+      // Seek the sharp video a little ahead of the light one, then start it when the light one
+      // reaches that moment, so the frames line up.
+      const aim = () => {
+        const d = video.duration || 0;
+        if (video.paused || !d || video.currentTime > d - 2) { setTimeout(aim, 500); return; }
+        target = video.currentTime + 0.6;
+        hi.currentTime = target;
+      };
+      const take = () => {
+        if (video.paused) { setTimeout(aim, 500); return; }
+        if (video.currentTime < target - 0.02 && video.currentTime > target - 1.5) { requestAnimationFrame(take); return; }
+        if (video.currentTime < target - 1.5 || video.currentTime > target + 0.2) { aim(); return; }
+        const old = video;
+        video = hi;
+        bind(hi);
+        const p = hi.play();
+        if (p) p.catch(() => {});
+        hi.style.opacity = "";
+        old.pause();
+        old.remove();
+        sync();
+      };
+      hi.addEventListener("canplaythrough", aim, { once: true });
+      hi.addEventListener("seeked", () => { if (target >= 0 && video !== hi) take(); });
+      hi.addEventListener("error", () => hi.remove(), { once: true });
+    };
+    bind(video);
+    setInterval(() => {
+      if (video.paused || video.readyState < 3) { run = 0; return; }
+      const t = video.currentTime;
+      run = t !== last ? run + 0.5 : 0;
+      last = t;
+      if (high && !upgrading && run >= 10 && strong()) upgrade();
+    }, 500);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        for (const e of entries) { seen = e.isIntersecting; apply(); }
+      }, { threshold: 0.1 }).observe(video.parentElement);
+    }
+    vbtn.addEventListener("click", () => { want = video.paused; apply(); });
+    apply();
     sync();
   }
 
   // Hero video from YouTube (youtube-nocookie.com): muted, looping and without controls behind the
   // title. The player script loads once the page has loaded (or after 2.5 s at the latest) so the
-  // poster comes first. The poster stays until the video really plays and returns while it is
-  // paused or off screen. YouTube's state messages do not always arrive, so the player is also
-  // watched twice a second: a running clock counts as playing, and a video that has not started is
-  // asked to play again. It plays by itself even for reduced motion, as the team asked; the round
-  // button pauses it. The frame is a little larger than the hero so YouTube's title bar is cut off.
+  // poster comes first. The poster stays until the video has run for 2.5 s and returns while it is
+  // paused, buffering or off screen. YouTube's state messages do not always arrive, so the player is
+  // also watched twice a second: a running clock counts as playing, and a video that has not
+  // started is asked to play again. It plays by itself even for reduced motion, as the team asked;
+  // the round button pauses it.
+  // Quality: YouTube picks it from the player's size in screen pixels, so the player starts at
+  // 640 x 360 (360p) and is scaled up with CSS to cover the hero. After 10 s of playback without a
+  // stall, on a device and connection that look strong enough, it grows to 1280 x 720 on phones or
+  // 1920 x 1080 on wider screens and YouTube can step up to HD. YouTube still lowers the quality
+  // itself if the signal drops. The cover is 18% larger than the hero to cut off YouTube's title bar.
   const yt = document.querySelector("[data-hero-yt]");
   if (yt && vbtn) {
     const id = yt.dataset.heroYt;
-    let player = null, want = true, seen = true, live = false, last = -1, idle = 0, started = false;
+    let player = null, want = true, seen = true, live = false, shown = false, hd = false, started = false;
+    let last = -1, idle = 0, run = 0, stall = 0;
     const sync = () => {
       vbtn.setAttribute("aria-pressed", String(!live));
       vbtn.setAttribute("aria-label", live ? "Jeda video" : "Putar video");
@@ -135,24 +207,40 @@
     const fit = () => {
       const f = yt.querySelector("iframe");
       if (!f) return;
-      const w = yt.clientWidth, h = yt.clientHeight, k = 1.18;
-      f.style.width = Math.max(w, h * 16 / 9) * k + "px";
-      f.style.height = Math.max(h, w * 9 / 16) * k + "px";
+      const cover = Math.max(yt.clientWidth, yt.clientHeight * 16 / 9) * 1.18;
+      const px = (hd ? (innerWidth < 768 ? 1280 : 1920) : 640) / (window.devicePixelRatio || 1);
+      // YouTube asks for a player at least 200 px tall.
+      const w = Math.min(cover, Math.max(px, 356));
+      f.style.width = w + "px";
+      f.style.height = w * 9 / 16 + "px";
+      f.style.transform = "translate(-50%, -50%) scale(" + cover / w + ")";
     };
     const play = () => { player.mute(); player.playVideo(); idle = 0; };
     const apply = () => {
       if (!player || !player.playVideo) return;
       if (want && seen) play(); else { player.pauseVideo(); show(false); }
     };
-    const watch = () => {
+    // dt is the time since the last check: 0.5 for the timer, 0 for a state message.
+    const watch = (dt) => {
       if (!player || !player.getCurrentTime) return;
       const t = player.getCurrentTime() || 0, s = player.getPlayerState ? player.getPlayerState() : -1;
+      const d = player.getDuration ? player.getDuration() || 0 : 0;
+      if (s === 0) { player.seekTo(0, true); play(); return; }
+      if (!want || !seen || s === 2) { run = 0; if (live) show(false); return; }
+      if (!dt) return;
       const moving = t > 0 && Math.abs(t - last) > 0.05;
       last = t;
-      if (s === 0) { player.seekTo(0); play(); return; }
-      if (!want || !seen || s === 2) { if (live) show(false); return; }
-      if (s === 1 || moving) { if (!live) show(true); idle = 0; return; }
-      if (s !== 3 && ++idle >= 6) play();
+      if (moving) {
+        // Loop by seeking just before the end, so YouTube never shows its end screen.
+        if (d > 5 && t > d - 0.8) player.seekTo(0, true);
+        idle = 0; stall = 0; run += dt;
+        if (!live && run >= (shown ? 0.5 : 2.5)) { shown = true; show(true); }
+        if (!hd && run >= 10 && strong()) { hd = true; fit(); }
+        return;
+      }
+      run = 0;
+      if (s === 3) { if (live && ++stall >= 2) show(false); return; }
+      if (++idle >= 6) play();
     };
     const start = () => {
       if (started) return;
@@ -172,9 +260,9 @@
               f.title = "Video profil Desa Tulung Singkip";
               fit();
               apply();
-              setInterval(watch, 500);
+              setInterval(() => watch(0.5), 500);
             },
-            onStateChange: watch,
+            onStateChange: () => watch(0),
           },
         });
         const f = yt.querySelector("iframe");
