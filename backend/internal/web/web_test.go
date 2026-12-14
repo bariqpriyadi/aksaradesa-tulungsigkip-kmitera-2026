@@ -212,9 +212,10 @@ func TestHomeGameBand(t *testing.T) {
 	}
 }
 
-// The hero plays the team's YouTube video behind the title: the page carries its ID and a poster
-// from the video for the script to start, and no local placeholder video.
-func TestHomeHeroYouTube(t *testing.T) {
+// The hero plays the team's video from the site itself: the light file first, the sharper one for
+// the script to swap in, a poster from the video, and a link to the full video with sound on
+// YouTube. The YouTube player is not loaded when the site has its own file.
+func TestHomeHeroVideo(t *testing.T) {
 	h := newApp(t, "/repo")
 	body := get(h, "/repo/2026/").Body.String()
 	hero := strings.Index(body, `<section class="hero"`)
@@ -223,14 +224,16 @@ func TestHomeHeroYouTube(t *testing.T) {
 		t.Fatal("home page has no hero section")
 	}
 	section := body[hero:end]
-	for _, want := range []string{`data-hero-yt="rjVrhvGNbLA"`, `src="/repo/static/video/profil-youtube-poster.webp"`, `data-video-toggle`,
+	for _, want := range []string{`<video class="hero-media" autoplay muted loop playsinline`, `data-hero-video`,
+		`<source src="/repo/static/video/profil-360p.mp4" type="video/mp4">`, `data-src-high="/repo/static/video/profil-480p.mp4"`,
+		`poster="/repo/static/video/profil-youtube-poster.webp"`, `data-video-toggle`,
 		`href="https://www.youtube.com/watch?v=rjVrhvGNbLA"`, "Tonton dengan suara"} {
 		if !strings.Contains(section, want) {
 			t.Errorf("hero missing %q", want)
 		}
 	}
-	if strings.Contains(section, "<video") || strings.Contains(body, "profil-placeholder") {
-		t.Error("hero should not render the local placeholder video when a YouTube video is set")
+	if strings.Contains(section, "data-hero-yt") {
+		t.Error("hero should not load the YouTube player when the site has its own video file")
 	}
 }
 

@@ -100,19 +100,85 @@
     });
   }
 
-  // Hero video: muted autoplay with a pause button; paused for reduced motion.
-  const video = document.querySelector("[data-hero-video]");
+  // Hero video stored on the site: muted and looping behind the title, also for reduced motion
+  // (the team asked); the round button pauses it, and it pauses while the hero is off screen.
+  // It starts with the light file. After 10 s of playback without a stall, on a device and
+  // connection that look strong enough, the sharper file (same frames) loads in a second video
+  // underneath; once it can play through, it is put at the same moment and takes over.
   const vbtn = document.querySelector("[data-video-toggle]");
+  const strong = () => {
+    const c = navigator.connection || {}, mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
+    if (c.saveData || (c.effectiveType && c.effectiveType !== "4g") || (c.downlink && c.downlink < 2)) return false;
+    return !(mem && mem < 2) && !(cores && cores < 4);
+  };
+  let video = document.querySelector("[data-hero-video]");
   if (video && vbtn) {
+    const high = video.dataset.srcHigh;
+    let want = true, seen = true, run = 0, last = -1, upgrading = false;
     const sync = () => {
       const paused = video.paused;
       vbtn.setAttribute("aria-pressed", String(paused));
       vbtn.setAttribute("aria-label", paused ? "Putar video" : "Jeda video");
     };
-    video.addEventListener("play", sync);
-    video.addEventListener("pause", sync);
-    if (reduceMotion) { video.removeAttribute("autoplay"); video.pause(); }
-    vbtn.addEventListener("click", () => (video.paused ? video.play() : video.pause()));
+    const apply = () => {
+      if (want && seen) { const p = video.play(); if (p) p.catch(sync); } else video.pause();
+    };
+    const bind = (v) => {
+      v.addEventListener("play", sync);
+      v.addEventListener("pause", sync);
+      v.addEventListener("waiting", () => { run = 0; });
+    };
+    const upgrade = () => {
+      upgrading = true;
+      const hi = document.createElement("video");
+      hi.className = video.className;
+      hi.muted = true; hi.loop = true; hi.playsInline = true; hi.preload = "auto";
+      hi.setAttribute("aria-hidden", "true");
+      hi.style.opacity = "0";
+      hi.src = high;
+      video.after(hi);
+      let target = -1;
+      // Seek the sharp video a little ahead of the light one, then start it when the light one
+      // reaches that moment, so the frames line up.
+      const aim = () => {
+        const d = video.duration || 0;
+        if (video.paused || !d || video.currentTime > d - 2) { setTimeout(aim, 500); return; }
+        target = video.currentTime + 0.6;
+        hi.currentTime = target;
+      };
+      const take = () => {
+        if (video.paused) { setTimeout(aim, 500); return; }
+        if (video.currentTime < target - 0.02 && video.currentTime > target - 1.5) { requestAnimationFrame(take); return; }
+        if (video.currentTime < target - 1.5 || video.currentTime > target + 0.2) { aim(); return; }
+        const old = video;
+        video = hi;
+        bind(hi);
+        const p = hi.play();
+        if (p) p.catch(() => {});
+        hi.style.opacity = "";
+        old.pause();
+        old.remove();
+        sync();
+      };
+      hi.addEventListener("canplaythrough", aim, { once: true });
+      hi.addEventListener("seeked", () => { if (target >= 0 && video !== hi) take(); });
+      hi.addEventListener("error", () => hi.remove(), { once: true });
+    };
+    bind(video);
+    setInterval(() => {
+      if (video.paused || video.readyState < 3) { run = 0; return; }
+      const t = video.currentTime;
+      run = t !== last ? run + 0.5 : 0;
+      last = t;
+      if (high && !upgrading && run >= 10 && strong()) upgrade();
+    }, 500);
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        for (const e of entries) { seen = e.isIntersecting; apply(); }
+      }, { threshold: 0.1 }).observe(video.parentElement);
+    }
+    vbtn.addEventListener("click", () => { want = video.paused; apply(); });
+    apply();
     sync();
   }
 
@@ -148,11 +214,6 @@
       f.style.width = w + "px";
       f.style.height = w * 9 / 16 + "px";
       f.style.transform = "translate(-50%, -50%) scale(" + cover / w + ")";
-    };
-    const strong = () => {
-      const c = navigator.connection || {}, mem = navigator.deviceMemory, cores = navigator.hardwareConcurrency;
-      if (c.saveData || (c.effectiveType && c.effectiveType !== "4g") || (c.downlink && c.downlink < 2)) return false;
-      return !(mem && mem < 2) && !(cores && cores < 4);
     };
     const play = () => { player.mute(); player.playVideo(); idle = 0; };
     const apply = () => {

@@ -1,12 +1,12 @@
 {{define "content"}}{{$h := .Y.Home}}{{$base := printf "/%d/" .Year}}
 <section class="hero" aria-labelledby="hero-title">
-  {{if $h.Hero.YouTube}}<div class="hero-media hero-yt" data-hero-yt="{{$h.Hero.YouTube}}" aria-hidden="true">
-    <img src="{{src $h.Hero.Poster}}" alt="" width="1280" height="720" fetchpriority="high">
-  </div>
-  {{else if $h.Hero.Video}}<video class="hero-media" autoplay muted loop playsinline preload="auto" poster="{{src $h.Hero.Poster}}" data-hero-video aria-hidden="true">
+  {{if $h.Hero.Video}}<video class="hero-media" autoplay muted loop playsinline preload="auto" poster="{{src $h.Hero.Poster}}" data-hero-video{{if $h.Hero.VideoHigh}} data-src-high="{{src $h.Hero.VideoHigh}}"{{end}} aria-hidden="true">
     {{if $h.Hero.VideoWebM}}<source src="{{src $h.Hero.VideoWebM}}" type="video/webm">{{end}}
     <source src="{{src $h.Hero.Video}}" type="video/mp4">
-  </video>{{end}}
+  </video>
+  {{else if $h.Hero.YouTube}}<div class="hero-media hero-yt" data-hero-yt="{{$h.Hero.YouTube}}" aria-hidden="true">
+    <img src="{{src $h.Hero.Poster}}" alt="" width="1280" height="720" fetchpriority="high">
+  </div>{{end}}
   <div class="scrim"></div>
   <div class="wrap hero-content">
     <h1 id="hero-title">{{$h.Hero.Title}}</h1>

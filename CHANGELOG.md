@@ -6,6 +6,16 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.31.0] - 2026-12-14
+### Ditambahkan
+- Di hero beranda: video profil kini disimpan di situs sendiri (`static/video/profil-360p.mp4` dan `profil-480p.mp4`, tanpa suara dan metadata), jadi tidak lagi bergantung pada pemutar YouTube. Video mulai dari 360p, lalu setelah 10 detik berputar tanpa tersendat, bila perangkat dan sinyal cukup kuat, berkas 480p dimuat diam-diam dan menggantikannya tepat di detik yang sama. Tautan "Tonton dengan suara" tetap mengarah ke YouTube.
+- Data hero mendapat isian `videoHigh` untuk berkas video yang lebih tajam.
+
+### Diubah
+- Di hero beranda: lapisan gelap dari bawah dipertebal, dan judul serta kalimat pembuka diberi bayangan, supaya tetap terbaca di atas teks pembuka video. Video tidak dipotong.
+- Video hero yang disimpan sendiri kini juga berputar sendiri bagi pengunjung yang memilih gerak dikurangi, dan berhenti saat hero tidak terlihat.
+- Isian `video` kini didahulukan dari `youtube`; pemutar YouTube hanya dipakai bila `video` kosong.
+
 ## [0.30.0] - 2026-12-14
 ### Ditambahkan
 - Di hero beranda: mutu video bertahap. Video YouTube mulai dari sekitar 360p supaya cepat tampil, lalu naik ke HD (720p di HP, 1080p di layar lebar) setelah 10 detik berputar tanpa tersendat, bila perangkat dan sinyal cukup kuat. Dalam mode hemat data, di jaringan 3G atau lebih lambat, dan di perangkat bermemori kecil, video tetap di mutu awal.
