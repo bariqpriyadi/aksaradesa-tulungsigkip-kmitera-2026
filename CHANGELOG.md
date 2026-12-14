@@ -6,6 +6,14 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.33.0] - 2026-12-14
+### Ditambahkan
+- Pola tapis piksel supaya bagian yang polos tidak kosong, dikembangkan dari rancangan tim (belah ketupat bergaris putus, lambang ITERA, siger) dengan acuan PPLK ITERA dan Pionir UGM. Kotak membulat seperti lambang ITERA disusun menjadi belah ketupat ala tenun tapis Lampung. Ada tiga bentuk di `static/img/pola/`, dibuat oleh `tools/pola/gen.py`:
+  - pita tenun Hijau Daun dan Kertas di bawah setiap kepala halaman (dengan atau tanpa foto) dan di atas footer, menggantikan garis hijau tipis;
+  - medali belah ketupat dengan siger di sisi kanan kepala halaman tanpa foto (Panduan, Berita, Dokumentasi);
+  - pola berulang yang samar di semua blok hijau dan di footer.
+- Warna pola tetap dalam palet situs (tanpa emas dan biru).
+
 ## [0.32.0] - 2026-12-14
 ### Ditambahkan
 - Di halaman Berita dan beranda: liputan media lain. `berita.json` mendapat daftar `coverage` (judul, alamat, sumber, tanggal, ringkasan); kartunya membuka situs aslinya di tab baru. Isi pertama: liputan RRI "Mahasiswa Kembangkan Pertanian Terpadu Berbasis PLTS di Lampung Utara" (14 Desember 2026).

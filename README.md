@@ -38,6 +38,7 @@ frontend/
   static/               css/, js/, fonts/ (Poppins), img/, video/
   static/game/          game Jelajah Desa: jelajah.js, jaga.js (penjaga layar muat), jelajah.css, three.min.js (r128, MIT), font piksel (OFL)
 tools/watermark/        watermark foto dokumentasi (Python + Pillow) dan pengaturannya
+tools/pola/             pembuat pola tapis piksel (SVG) untuk latar situs
 VERSION                 versi situs
 ```
 
@@ -115,6 +116,7 @@ Jalankan dari folder `backend/` (atau atur `-frontend` dan `-data`). Kalau situs
 - Tema terang. Font Poppins (dihosting sendiri).
 - Warna utama Hijau Daun `#1E5B3A` dari logo Bina Desa, Tinta `#0E1411`, Kertas `#F5F4EF`, dan aksen Pucuk `#B9DB8F` khusus di latar gelap. Biru Kemdiktisaintek dan emas ITERA sengaja tidak dipakai supaya ketiga logo tetap terpisah.
 - Pergantian section memakai gambar selebar layar dan blok warna, bukan kartu mengambang.
+- Pola tapis piksel (`static/img/pola/`, dibuat oleh `python3 tools/pola/gen.py`): kotak membulat seperti lambang ITERA disusun menjadi belah ketupat ala tenun tapis Lampung. `pita.svg` (Hijau Daun dan Kertas) menutup kepala halaman dan membuka footer; `tapis.svg` dipakai samar di blok hijau dan footer; `medali.svg` (belah ketupat bergaris putus dengan siger di atasnya) ada di kepala halaman tanpa foto. Warna `tapis.svg` dan `medali.svg` diatur dari CSS lewat mask, jadi tetap dalam palet.
 - Tanpa emoji sebagai ikon, tanpa teks abu-abu di bawah judul, dan tanpa em dash.
 
 ## Versi
