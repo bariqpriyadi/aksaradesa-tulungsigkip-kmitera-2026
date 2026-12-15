@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.2] - 2026-12-15
+### Diubah
+- Pola batik tidak lagi dipasang di semua blok sekaligus. Saat halaman dirender, blok diberi kelas `pola` secara selang-seling (`internal/web/pola.go`), jadi dua blok yang berdampingan tidak pernah sama-sama berpola, misalnya blok permainan yang hitam dan blok produk yang hijau di beranda. Kepala halaman yang berpita dihitung sudah berpola, sedangkan foto dan hero dihitung polos. Footer tetap berpola.
+
 ## [0.34.1] - 2026-12-15
 ### Diubah
 - Siger di pola batik kini berupa siluet padat dengan sembilan pucuk, pita lengkung, dan lubang hias, menggantikan siger dari titik piksel yang kurang terlihat. Ukurannya juga lebih besar di kedua bingkai. Logo Bina Desa digeser sedikit ke bawah supaya sigernya tidak menabrak matahari.

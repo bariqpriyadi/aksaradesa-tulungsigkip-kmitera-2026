@@ -130,7 +130,7 @@ func (a *App) render(name string, p *Page) ([]byte, error) {
 	if err := t.ExecuteTemplate(&buf, "base.html", p); err != nil {
 		return nil, err
 	}
-	return buf.Bytes(), nil
+	return pola(buf.Bytes()), nil
 }
 
 // initials gives the two letters shown on a portrait placeholder.
