@@ -6,6 +6,11 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.7] - 2026-12-15
+### Diubah
+- Blok bersebelahan yang warnanya sama (putih dan kertas dihitung sama) kini berpola bersama, tidak lagi yang satu berpola dan yang lain polos. Contohnya "Desa Tulung Singkip" dan "Masyarakat desa" di halaman Tentang. Dua blok bersebelahan yang warnanya berbeda tetap tidak sama-sama berpola. `internal/web/pola.go` kini memilih sebanyak mungkin blok untuk diberi pola dalam aturan itu, dengan kelompok beberapa blok didahulukan.
+- Motif batik kini menyambung mulus melewati batas blok: `main.js` menyelaraskan posisi pola setiap blok dengan halaman (`--pola-y`), jadi pola tidak lagi mulai ulang di atas setiap blok.
+
 ## [0.34.6] - 2026-12-15
 ### Dihapus
 - Hiasan sudut tapis siku-siku di pojok blok berpola dan footer (v0.34.4) beserta berkas `static/img/pola/sudut-*.svg`. Pola kembali seperti v0.34.3, dengan ubin batik yang lebih kecil dari v0.34.5.

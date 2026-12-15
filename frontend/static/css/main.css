@@ -324,8 +324,9 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
    Pixel squares like the ITERA emblem, set as ketupat in the manner of Lampung tapis
    (tools/pola/gen.py draws them). batik.svg repeats the ITERA emblem and the Bina Desa logo in
    ketupat frames under a siger, with circuit traces between them, faintly behind the footer
-   and behind the bands the server marks "pola": one band in two, never two neighbouring
-   blocks at once (a page head with its pita counts as patterned; see pola.go). batik.svg and
+   and behind the bands the server marks "pola" (see pola.go): neighbouring bands of the same
+   colour are patterned together, and main.js lines their pattern up with the page (--pola-y)
+   so it runs on without a seam; blocks of different colours are never both patterned. batik.svg and
    medali.svg are masks, so their colour comes from here and stays within the palette;
    pita.svg is a woven band in Hijau Daun and Kertas that closes page heads and opens the
    footer. */
@@ -335,8 +336,8 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .pola::before, .footer-main::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: var(--green); opacity: .05;
-  -webkit-mask: url("../img/pola/batik.svg") 50% 0 / var(--batik) var(--batik) repeat;
-          mask: url("../img/pola/batik.svg") 50% 0 / var(--batik) var(--batik) repeat;
+  -webkit-mask: url("../img/pola/batik.svg") 50% var(--pola-y, 0px) / var(--batik) var(--batik) repeat;
+          mask: url("../img/pola/batik.svg") 50% var(--pola-y, 0px) / var(--batik) var(--batik) repeat;
 }
 .band-paper.pola::before { opacity: .06; }
 .band-green.pola::before { background: var(--leaf); opacity: .09; }
