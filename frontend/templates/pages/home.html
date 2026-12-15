@@ -4,7 +4,7 @@
     {{if $h.Hero.VideoWebM}}<source src="{{src $h.Hero.VideoWebM}}" type="video/webm">{{end}}
     <source src="{{src $h.Hero.Video}}" type="video/mp4">
   </video>
-  {{else if $h.Hero.YouTube}}<div class="hero-media hero-yt" data-hero-yt="{{$h.Hero.YouTube}}" aria-hidden="true">
+  {{else if $h.Hero.YouTube}}<div class="hero-media hero-yt" data-hero-yt="{{$h.Hero.YouTube}}" data-hero-yt-title="Video profil {{$.Site.Village}}" aria-hidden="true">
     <img src="{{src $h.Hero.Poster}}" alt="" width="1280" height="720" fetchpriority="high">
   </div>{{end}}
   <div class="scrim"></div>

@@ -1,6 +1,6 @@
 {
   "hero": {
-    "src": "img/foto/suasana-desa.webp",
+    "src": "img/2026/foto/suasana-desa.webp",
     "alt": "Rumah warga dan lahan di Desa Tulung Singkip",
     "width": 1920,
     "height": 1440
@@ -12,7 +12,7 @@
       "style": "split",
       "summary": "Desa Tulung Singkip punya dua kelembagaan warga yang aktif, Kelompok Wanita Tani dan Karang Taruna, tetapi belum ada pembinaan yang sistematis dan berkelanjutan.",
       "image": {
-        "src": "img/program/rancang-kiri.webp",
+        "src": "img/2026/program/rancang-kiri.webp",
         "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
         "width": 1022,
         "height": 668,
@@ -35,7 +35,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/dokumentasi/pemasangan-alat/persiapan-lahan.webp",
+            "src": "img/2026/dokumentasi/pemasangan-alat/persiapan-lahan.webp",
             "alt": "Lahan lokasi kolam dengan bahan bangunan yang mulai disiapkan",
             "width": 1440,
             "height": 1080,
@@ -99,7 +99,7 @@
       "style": "image",
       "summary": "Institut Teknologi Sumatera (ITERA) adalah perguruan tinggi negeri di Lampung Selatan yang didirikan untuk memperkuat pendidikan sains dan teknologi di Pulau Sumatera.",
       "image": {
-        "src": "img/foto/itera-gerbang-udara.webp",
+        "src": "img/2026/foto/itera-gerbang-udara.webp",
         "alt": "Gerbang Institut Teknologi Sumatera dilihat dari udara, dengan jalan masuk dan gedung kampus di belakangnya",
         "width": 1567,
         "height": 965
@@ -116,7 +116,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/foto/itera-kampus-udara.webp",
+            "src": "img/2026/foto/itera-kampus-udara.webp",
             "alt": "Kawasan kampus ITERA dilihat dari udara",
             "width": 1600,
             "height": 1066,
@@ -146,7 +146,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/foto/itera-gedung-kuliah.webp",
+            "src": "img/2026/foto/itera-gedung-kuliah.webp",
             "alt": "Gedung Kuliah Umum dan Gedung Laboratorium Teknik ITERA",
             "width": 1241,
             "height": 650,
@@ -211,7 +211,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/foto/tim-di-kolam.webp",
+            "src": "img/2026/foto/tim-di-kolam.webp",
             "alt": "Tim program, dosen, dan mahasiswa berfoto di belakang kolam bioflok Desa Tulung Singkip",
             "caption": "Tim Aksara Peduli ITERA di kolam bioflok Desa Tulung Singkip.",
             "width": 1920,
@@ -230,7 +230,7 @@
       "style": "split",
       "summary": "Desa di Kecamatan Blambangan Pagar, Kabupaten Lampung Utara, Provinsi Lampung, tempat program berjalan.",
       "image": {
-        "src": "img/foto/kantor-desa.webp",
+        "src": "img/2026/foto/kantor-desa.webp",
         "alt": "Papan nama Kantor Desa Tulung Singkip",
         "width": 1600,
         "height": 1200
@@ -247,7 +247,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/foto/suasana-desa.webp",
+            "src": "img/2026/foto/suasana-desa.webp",
             "alt": "Rumah warga dan lahan di Desa Tulung Singkip",
             "width": 1920,
             "height": 1440,
@@ -283,7 +283,7 @@
       "style": "split",
       "summary": "Dua kelompok warga menjadi mitra program: Kelompok Wanita Tani dan Karang Taruna Desa Tulung Singkip.",
       "image": {
-        "src": "img/foto/masyarakat-sosialisasi.webp",
+        "src": "img/2026/foto/masyarakat-sosialisasi.webp",
         "alt": "Warga Desa Tulung Singkip dan mahasiswa berfoto bersama di balai desa",
         "width": 1600,
         "height": 1200
@@ -308,7 +308,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/dokumentasi/sosialisasi/peserta-menyimak.webp",
+            "src": "img/2026/dokumentasi/sosialisasi/peserta-menyimak.webp",
             "alt": "Ibu-ibu peserta sosialisasi menyimak pemaparan di balai desa",
             "width": 900,
             "height": 1600,
@@ -331,12 +331,12 @@
       ]
     },
     {
-      "slug": "program-2026",
-      "title": "Program 2026",
+      "slug": "program-{tahun}",
+      "title": "Program {tahun}",
       "style": "image",
       "summary": "Integrated Zero Waste Farming System berbasis PLTS: lele bioflok, hidroponik NFT, maggot BSF, website monitoring, dan panel surya dalam satu siklus.",
       "image": {
-        "src": "img/foto/kolam-paranet.webp",
+        "src": "img/2026/foto/kolam-paranet.webp",
         "alt": "Kolam bioflok di bawah paranet dengan pagar bambu",
         "width": 1600,
         "height": 1200
@@ -436,7 +436,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/program/rancang-depan.webp",
+            "src": "img/2026/program/rancang-depan.webp",
             "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan",
             "width": 1599,
             "height": 788,
@@ -455,7 +455,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/program/alat-pakan.webp",
+            "src": "img/2026/program/alat-pakan.webp",
             "alt": "Sistem otomasi pakan berbasis bioflok dengan tabung pengadukan, dua tabung fermentasi, dan box control",
             "width": 615,
             "height": 806,
@@ -478,7 +478,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/program/rancang-kiri.webp",
+            "src": "img/2026/program/rancang-kiri.webp",
             "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
             "width": 1022,
             "height": 668,
@@ -594,7 +594,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/foto/deretan-kolam.webp",
+            "src": "img/2026/foto/deretan-kolam.webp",
             "alt": "Deretan kolam bioflok terpal biru di bawah paranet",
             "width": 1920,
             "height": 1080,
@@ -650,7 +650,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/dokumentasi/sosialisasi/pemaparan-mahasiswa.webp",
+            "src": "img/2026/dokumentasi/sosialisasi/pemaparan-mahasiswa.webp",
             "alt": "Mahasiswa memaparkan rencana program di depan peserta sosialisasi",
             "width": 900,
             "height": 1600,
@@ -681,7 +681,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/dokumentasi/sosialisasi/rombongan-truk.webp",
+            "src": "img/2026/dokumentasi/sosialisasi/rombongan-truk.webp",
             "alt": "Rombongan mahasiswa berfoto bersama di samping truk",
             "width": 1600,
             "height": 1200,
@@ -705,7 +705,7 @@
       "style": "split",
       "summary": "Lembaga Penelitian dan Pengabdian kepada Masyarakat (LPPM) ITERA mengelola penelitian dan pengabdian di kampus, termasuk Kuliah Kerja Nyata, dan memantau jalannya program di Desa Tulung Singkip.",
       "image": {
-        "src": "img/foto/kunjungan-lppm.webp",
+        "src": "img/2026/foto/kunjungan-lppm.webp",
         "alt": "Kunjungan laporan kemajuan bersama LPPM ITERA di kolam bioflok Desa Tulung Singkip",
         "width": 1600,
         "height": 900
@@ -722,7 +722,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/dokumentasi/kunjungan-lppm/penjelasan-sistem.webp",
+            "src": "img/2026/dokumentasi/kunjungan-lppm/penjelasan-sistem.webp",
             "alt": "Peninjau mendengarkan penjelasan tentang sistem kolam bioflok",
             "width": 1600,
             "height": 900,
@@ -758,7 +758,7 @@
         {
           "type": "figure",
           "image": {
-            "src": "img/dokumentasi/kunjungan-lppm/laporan-kemajuan.webp",
+            "src": "img/2026/dokumentasi/kunjungan-lppm/laporan-kemajuan.webp",
             "alt": "Mahasiswa memaparkan laporan kemajuan program di balai desa",
             "width": 1200,
             "height": 1600,
@@ -776,7 +776,7 @@
       "slug": "personalia",
       "title": "Personalia",
       "style": "people",
-      "summary": "Anggota Program Aksara Peduli Kemdiktisaintek ITERA 2026.",
+      "summary": "Anggota Program Aksara Peduli Kemdiktisaintek ITERA {tahun}.",
       "body": [
         {
           "type": "p",
@@ -796,7 +796,7 @@
           "unit": "Program Studi Teknik Kimia, Fakultas Teknologi Industri",
           "group": "Dosen",
           "photo": {
-            "src": "img/dosen/feerzet-achmad.webp",
+            "src": "img/2026/dosen/feerzet-achmad.webp",
             "alt": "Foto Dr. Eng. Feerzet Achmad"
           }
         },
@@ -807,7 +807,7 @@
           "unit": "Program Studi Teknik Elektro, Fakultas Teknologi Industri",
           "group": "Dosen",
           "photo": {
-            "src": "img/dosen/dean-corio.webp",
+            "src": "img/2026/dosen/dean-corio.webp",
             "alt": "Foto Dean Corio"
           }
         },
@@ -818,7 +818,7 @@
           "unit": "Program Studi Perencanaan Wilayah dan Kota, Fakultas Teknologi Infrastruktur dan Kewilayahan",
           "group": "Dosen",
           "photo": {
-            "src": "img/dosen/bobby-rahman.webp",
+            "src": "img/2026/dosen/bobby-rahman.webp",
             "alt": "Foto Ir. M. Bobby Rahman"
           }
         },
@@ -1055,7 +1055,7 @@
           "kind": "Mitra produktif",
           "summary": "Mitra produktif beranggotakan 25 orang. Mengelola kolam bioflok, auto-feeder, hidroponik, dan panel surya, lalu mengolah dan memasarkan hasilnya.",
           "image": {
-            "src": "img/foto/ibu-ibu-warga.webp",
+            "src": "img/2026/foto/ibu-ibu-warga.webp",
             "alt": "Ibu-ibu warga Desa Tulung Singkip mengikuti sosialisasi program",
             "width": 1200,
             "height": 900
@@ -1075,7 +1075,7 @@
           "kind": "Fasilitator",
           "summary": "Memberi izin pelaksanaan dan lokasi kandang, memfasilitasi lahan dan sarana, menjembatani KWT dan Karang Taruna, serta menyelaraskan program dengan KDKMP Kabupaten Lampung Utara.",
           "image": {
-            "src": "img/foto/foto-bersama-kantor-desa.webp",
+            "src": "img/2026/foto/foto-bersama-kantor-desa.webp",
             "alt": "Foto bersama di depan Kantor Desa Tulung Singkip",
             "width": 1600,
             "height": 1200

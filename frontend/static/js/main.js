@@ -271,7 +271,7 @@
             onReady: (e) => {
               const f = e.target.getIframe();
               f.tabIndex = -1;
-              f.title = "Video profil Desa Tulung Singkip";
+              f.title = yt.dataset.heroYtTitle || "Video profil desa";
               fit();
               apply();
               setInterval(() => watch(0.5), 500);

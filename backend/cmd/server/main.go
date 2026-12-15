@@ -22,12 +22,13 @@ func main() {
 	base := flag.String("base", "", "base path when served from a sub-folder, e.g. /bina-desa")
 	siteURL := flag.String("site-url", "http://localhost:8080", "public URL of the site, including the base path")
 	noNews := flag.Bool("no-news", false, "do not query Google News")
-	dev := flag.Bool("dev", false, "reload templates and data on every request")
+	dev := flag.Bool("dev", false, "reload templates and data on every request; also shows draft years")
+	drafts := flag.Bool("draf", false, "show year folders marked with a DRAF file (always on with -dev)")
 	flag.Parse()
 
 	opt := web.Options{
 		FrontendDir: *frontend, DataDir: *data, BasePath: *base, SiteURL: *siteURL,
-		Version: web.ReadVersion(".."), Dev: *dev,
+		Version: web.ReadVersion(".."), Dev: *dev, Drafts: *dev || *drafts,
 		// Nomor WhatsApp pesanan tidak disimpan di repo publik: berikan lewat AKSARA_WA.
 		OrderWhatsApp: os.Getenv("AKSARA_WA"),
 	}

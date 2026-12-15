@@ -160,6 +160,20 @@ main:focus { outline: none; }
 }
 .sub-menu a:hover { background: var(--paper); color: var(--green); }
 
+/* Year dropdown, shown once more than one year is published: the button shows the year being
+   viewed, the list the other years. */
+.nav-year-toggle {
+  display: flex; align-items: center; gap: .25rem; padding: .5rem 0;
+  border: 0; border-bottom: 2px solid transparent; background: none; color: inherit;
+  font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer;
+}
+.nav-year-toggle:hover { border-bottom-color: currentColor; }
+.nav-year-toggle .icon { width: 1rem; height: 1rem; transition: rotate .2s var(--ease); }
+.nav-year.is-open .nav-year-toggle .icon { rotate: 180deg; }
+.nav-year .sub-menu { min-width: 12rem; }
+.sub-menu-title { padding: .5rem .75rem .25rem; font-size: .8125rem; font-weight: 600; color: var(--ink); }
+.sub-menu a[aria-current="page"] { color: var(--green); font-weight: 600; }
+
 .menu-toggle {
   display: none; align-items: center; justify-content: flex-end; gap: .5rem;
   min-width: 2.75rem; min-height: 2.75rem;
@@ -195,6 +209,14 @@ main:focus { outline: none; }
 .menu-sub-toggle[aria-expanded="true"] { color: var(--green); }
 .menu-sub-toggle[aria-expanded="true"] .icon { rotate: 180deg; }
 .menu-panel .menu-sub { margin: 0; padding: .5rem 1.25rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+.menu-year {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
+  padding: .875rem 0; border: 0; border-bottom: 1px solid var(--line); background: none;
+  color: var(--ink); font: inherit; font-size: 1.25rem; font-weight: 500; text-align: left; cursor: pointer;
+}
+.menu-year span { display: flex; align-items: center; gap: .75rem; color: var(--green); font-weight: 600; }
+.menu-year .icon { width: 1.5rem; height: 1.5rem; color: var(--ink); transition: rotate .2s var(--ease); }
+.menu-year[aria-expanded="true"] .icon { rotate: 180deg; }
 .menu-panel .menu-sub a { padding: .5rem 0; border-bottom: 0; font-size: 1rem; font-weight: 400; }
 
 @media (max-width: 63.99em) {

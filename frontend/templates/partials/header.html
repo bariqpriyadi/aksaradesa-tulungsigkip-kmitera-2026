@@ -19,7 +19,16 @@
             </ul>
           </div>
         </li>{{else}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}</a></li>{{end}}
-        {{end}}
+        {{end}}{{if gt (len .Site.Years) 1}}<li class="has-sub nav-year" data-sub>
+          <button type="button" class="nav-year-toggle" aria-expanded="false" aria-controls="sub-tahun" data-sub-toggle><span class="visually-hidden">Tahun pelaksanaan </span>{{.Year}}{{icon "chevron-down"}}</button>
+          <div class="sub-menu" id="sub-tahun">
+            <ul role="list">
+              <li class="sub-menu-title" aria-hidden="true">Tahun pelaksanaan</li>
+              {{range .Site.Years}}<li><a href="{{url (printf "/%d/" .)}}"{{if eq . $.Year}} aria-current="page"{{end}}>{{.}}</a></li>
+              {{end}}
+            </ul>
+          </div>
+        </li>{{end}}
       </ul>
     </nav>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" data-menu-toggle>
@@ -39,7 +48,13 @@
           {{end}}
         </ul>
       </li>{{else}}<li><a href="{{url .Path}}"{{if eq .Key $.Nav}} aria-current="page"{{end}}>{{.Label}}</a></li>{{end}}
-      {{end}}
+      {{end}}{{if gt (len .Site.Years) 1}}<li data-menu-group>
+        <button type="button" class="menu-year" aria-expanded="false" aria-controls="m-sub-tahun" data-menu-sub-toggle>Tahun pelaksanaan<span>{{.Year}}{{icon "chevron-down"}}</span></button>
+        <ul class="menu-sub" id="m-sub-tahun" role="list" hidden>
+          {{range .Site.Years}}<li><a href="{{url (printf "/%d/" .)}}"{{if eq . $.Year}} aria-current="page"{{end}}>{{.}}</a></li>
+          {{end}}
+        </ul>
+      </li>{{end}}
     </ul>
   </nav>
 </header>
