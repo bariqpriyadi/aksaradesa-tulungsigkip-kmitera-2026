@@ -2,6 +2,20 @@
 (() => {
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Batik: every patterned band lines its pattern up with the page, so neighbouring bands of
+  // the same colour carry one unbroken pattern instead of each starting it again at its top.
+  const polas = [...document.querySelectorAll(".pola")];
+  if (polas.length) {
+    const alignPola = () => {
+      for (const el of polas) {
+        el.style.setProperty("--pola-y", `${-Math.round(el.getBoundingClientRect().top + window.scrollY)}px`);
+      }
+    };
+    alignPola();
+    if ("ResizeObserver" in window) new ResizeObserver(alignPola).observe(document.body);
+    else addEventListener("resize", alignPola, { passive: true });
+  }
+
   // Header: transparent over a hero, solid once the page scrolls or the menu opens.
   // Once the footer comes into view the bar slides up out of sight, since the footer
   // repeats the links; it slides back when the page scrolls up again.
