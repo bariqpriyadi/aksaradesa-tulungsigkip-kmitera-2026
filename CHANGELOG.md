@@ -6,6 +6,53 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.6] - 2026-12-15
+### Dihapus
+- Hiasan sudut tapis siku-siku di pojok blok berpola dan footer (v0.34.4) beserta berkas `static/img/pola/sudut-*.svg`. Pola kembali seperti v0.34.3, dengan ubin batik yang lebih kecil dari v0.34.5.
+
+## [0.34.5] - 2026-12-15
+### Diubah
+- Ubin batik diperkecil lagi dari 224 px menjadi 176 px (di HP dari 168 px menjadi 132 px). Hiasan sudut tetap berukuran sama.
+
+## [0.34.4] - 2026-12-15
+### Ditambahkan
+- Hiasan sudut tapis siku-siku di keempat pojok setiap blok berpola dan di footer, seperti hiasan pojok di rancangan tim: kotak siku di sudut, pita pucuk rebung di sepanjang kedua tepi yang berujung ketupat, dan garis siku yang menjorok ke dalam. Ada empat berkas `static/img/pola/sudut-*.svg` (satu per pojok, karena mask CSS tidak bisa membalik gambar), dibuat oleh `tools/pola/gen.py`. Ukurannya 136 px (72 px di HP) dan warnanya tetap dalam palet.
+
+## [0.34.3] - 2026-12-15
+### Diubah
+- Siger di pola batik dikembalikan ke posisi awalnya di ujung atas bingkai ketupat (seperti v0.34.0), tetap dengan siluet padat yang lebih jelas. Garis bingkai kini berhenti tepat di tepi siger (lewat mask yang mengikuti bentuknya), jadi siger tampak bertengger di ujung ketupat seperti di rancangan.
+- Sisi bingkai ketupat kini memakai kait tapis siku-siku seperti hiasan sudut di rancangan tim: garis putus di luar, lalu deretan kait di atas garis dasar dengan kotak di setiap sudut, menggantikan barisan titik piksel.
+- Titik pertemuan empat bingkai kini berupa kotak dari empat kait siku-siku dengan titik via di tengah, menggantikan bintang piksel.
+- Ketupat kecil di ujung bawah bingkai dinaikkan sedikit supaya tidak menabrak sudut bingkai, dan logo Bina Desa kembali ke ukuran dan posisi semula.
+
+## [0.34.2] - 2026-12-15
+### Diubah
+- Pola batik tidak lagi dipasang di semua blok sekaligus. Saat halaman dirender, blok diberi kelas `pola` secara selang-seling (`internal/web/pola.go`), jadi dua blok yang berdampingan tidak pernah sama-sama berpola, misalnya blok permainan yang hitam dan blok produk yang hijau di beranda. Kepala halaman yang berpita dihitung sudah berpola, sedangkan foto dan hero dihitung polos. Footer tetap berpola.
+
+## [0.34.1] - 2026-12-15
+### Diubah
+- Siger di pola batik kini berupa siluet padat dengan sembilan pucuk, pita lengkung, dan lubang hias, menggantikan siger dari titik piksel yang kurang terlihat. Ukurannya juga lebih besar di kedua bingkai. Logo Bina Desa digeser sedikit ke bawah supaya sigernya tidak menabrak matahari.
+- Ubin batik diperkecil dari 320 px menjadi 224 px (di HP dari 240 px menjadi 168 px), supaya motifnya tidak terasa terlalu besar.
+
+## [0.34.0] - 2026-12-15
+### Ditambahkan
+- Pola batik `static/img/pola/batik.svg` dengan lambang ITERA dan logo Bina Desa yang menyatu ke motif, seperti batik seragam sekolah yang mengulang lambang daerah. Ubin 320 px berisi bingkai ketupat bergaris putus yang bergantian: lambang ITERA (73 kotak membulat, digambar ulang dari logo resminya) dengan kisi kotak yang mengecil di sekelilingnya, dan logo Bina Desa yang disederhanakan jadi satu warna (matahari, panel surya, lele, ombak, cincin daun). Keduanya bermahkota siger, dengan ketupat tapis di bawahnya, dan jalur sirkuit serta titik via di antara bingkai sebagai unsur teknologi.
+- Batik dipasang samar di semua blok putih, kertas, hijau, dan hitam, serta di footer, seperti latar PPLK ITERA. Di HP ubinnya 240 px.
+
+### Diubah
+- Gambar rancangan berlatar putih (`fit: contain`) di blok split kini menyatu dengan latar batik, tidak lagi tampak sebagai kotak putih.
+
+### Dihapus
+- `static/img/pola/tapis.svg`, digantikan oleh batik.
+
+## [0.33.0] - 2026-12-14
+### Ditambahkan
+- Pola tapis piksel supaya bagian yang polos tidak kosong, dikembangkan dari rancangan tim (belah ketupat bergaris putus, lambang ITERA, siger) dengan acuan PPLK ITERA dan Pionir UGM. Kotak membulat seperti lambang ITERA disusun menjadi belah ketupat ala tenun tapis Lampung. Ada tiga bentuk di `static/img/pola/`, dibuat oleh `tools/pola/gen.py`:
+  - pita tenun Hijau Daun dan Kertas di bawah setiap kepala halaman (dengan atau tanpa foto) dan di atas footer, menggantikan garis hijau tipis;
+  - medali belah ketupat dengan siger di sisi kanan kepala halaman tanpa foto (Panduan, Berita, Dokumentasi);
+  - pola berulang yang samar di semua blok hijau dan di footer.
+- Warna pola tetap dalam palet situs (tanpa emas dan biru).
+
 ## [0.32.0] - 2026-12-14
 ### Ditambahkan
 - Di halaman Berita dan beranda: liputan media lain. `berita.json` mendapat daftar `coverage` (judul, alamat, sumber, tanggal, ringkasan); kartunya membuka situs aslinya di tab baru. Isi pertama: liputan RRI "Mahasiswa Kembangkan Pertanian Terpadu Berbasis PLTS di Lampung Utara" (14 Desember 2026).

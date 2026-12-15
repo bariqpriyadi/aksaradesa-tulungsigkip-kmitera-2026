@@ -190,7 +190,7 @@ func TestOrderWhatsApp(t *testing.T) {
 func TestHomeGameBand(t *testing.T) {
 	h := newApp(t, "/repo")
 	body := get(h, "/repo/2026/").Body.String()
-	band := strings.Index(body, `class="band band-ink game-band"`)
+	band := strings.Index(body, `class="band band-ink game-band`)
 	photo := strings.Index(body, `img/foto/kolam-bioflok.webp`)
 	products := strings.Index(body, `id="produk-title"`)
 	if band < 0 {
@@ -296,5 +296,51 @@ func TestSameTitle(t *testing.T) {
 	}
 	if sameTitle("Mahasiswa Kembangkan Pertanian Terpadu", c) {
 		t.Error("a shorter headline is not the same story")
+	}
+}
+
+func TestPolaAlternates(t *testing.T) {
+	in := `<header class="page-hero"></header><div class="band band-white"></div><div class="band band-green"></div>` +
+		`<nav class="band band-ink"></nav><section class="image-band"></section><section class="band band-paper"></section>` +
+		`<div class="band-head"></div><section class="band band-white"></section>`
+	want := `<header class="page-hero"></header><div class="band band-white"></div><div class="band band-green pola"></div>` +
+		`<nav class="band band-ink"></nav><section class="image-band"></section><section class="band band-paper pola"></section>` +
+		`<div class="band-head"></div><section class="band band-white"></section>`
+	if got := string(pola([]byte(in))); got != want {
+		t.Errorf("pola:\n got %s\nwant %s", got, want)
+	}
+
+	// On every page no two neighbouring blocks are patterned, and some bands still are.
+	a, err := New(Options{FrontendDir: "../../../frontend", DataDir: "../../data", SiteURL: "https://example.test", Version: "test"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := a.Handler()
+	total := 0
+	for _, p := range a.Paths() {
+		body := get(h, p).Body.String()
+		prev := false
+		for _, m := range classAttr.FindAllStringSubmatch(body, -1) {
+			classes := strings.Fields(m[1])
+			kind := blockKind(classes)
+			if kind == notBlock {
+				continue
+			}
+			marked := kind == bandBlock && classes[len(classes)-1] == "pola"
+			if marked {
+				total++
+			}
+			patterned := kind == headBlock || marked
+			if patterned && prev {
+				t.Errorf("%s: %q is patterned right after another patterned block", p, m[1])
+			}
+			prev = patterned
+		}
+	}
+	if total == 0 {
+		t.Error("no band carries the batik")
+	}
+	if body := get(h, "/2026/").Body.String(); !strings.Contains(body, `class="band band-ink game-band pola"`) || strings.Contains(body, `band-green pola`) {
+		t.Error("home: the game band should carry the batik and the green band after it should not")
 	}
 }

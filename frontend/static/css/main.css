@@ -320,6 +320,45 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .page-head { background: var(--paper); padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem); }
 .page-head h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); max-width: 22ch; letter-spacing: -0.03em; }
 
+/* ---------- Pola batik dan tapis ----------
+   Pixel squares like the ITERA emblem, set as ketupat in the manner of Lampung tapis
+   (tools/pola/gen.py draws them). batik.svg repeats the ITERA emblem and the Bina Desa logo in
+   ketupat frames under a siger, with circuit traces between them, faintly behind the footer
+   and behind the bands the server marks "pola": one band in two, never two neighbouring
+   blocks at once (a page head with its pita counts as patterned; see pola.go). batik.svg and
+   medali.svg are masks, so their colour comes from here and stays within the palette;
+   pita.svg is a woven band in Hijau Daun and Kertas that closes page heads and opens the
+   footer. */
+:root { --pita-h: 44px; --batik: 176px; }
+@media (max-width: 47.99em) { :root { --batik: 132px; } }
+.page-head, .page-hero, .pola, .footer-main { position: relative; isolation: isolate; }
+.pola::before, .footer-main::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--green); opacity: .05;
+  -webkit-mask: url("../img/pola/batik.svg") 50% 0 / var(--batik) var(--batik) repeat;
+          mask: url("../img/pola/batik.svg") 50% 0 / var(--batik) var(--batik) repeat;
+}
+.band-paper.pola::before { opacity: .06; }
+.band-green.pola::before { background: var(--leaf); opacity: .09; }
+.band-ink.pola::before, .footer-main::before { background: var(--leaf); opacity: .05; }
+.footer-main::before { opacity: .04; }
+.page-head { overflow: hidden; padding-bottom: calc(clamp(2.5rem, 5vw, 4.5rem) + var(--pita-h)); }
+.page-head::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  top: 1.5rem; bottom: calc(var(--pita-h) + 1.5rem); right: max(var(--gutter), calc((100% - var(--max)) / 2));
+  aspect-ratio: 3 / 4;
+  background: var(--green); opacity: .11;
+  -webkit-mask: url("../img/pola/medali.svg") center / contain no-repeat;
+          mask: url("../img/pola/medali.svg") center / contain no-repeat;
+}
+@media (max-width: 47.99em) { .page-head::after { top: 1rem; bottom: calc(var(--pita-h) + 1rem); opacity: .07; } }
+.page-head::before, .page-hero::after, .site-footer::before {
+  content: ""; display: block; height: var(--pita-h); pointer-events: none;
+  background: url("../img/pola/pita.svg") 0 0 / 48px var(--pita-h) repeat-x;
+}
+.page-head::before, .page-hero::after { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; }
+.page-hero .page-hero-content { padding-bottom: calc(clamp(3rem, 7vw, 5.5rem) + var(--pita-h)); }
+
 .crumbs { margin-bottom: 1.5rem; font-size: .875rem; }
 .crumbs ol { display: flex; flex-wrap: wrap; gap: .25rem .5rem; list-style: none; margin: 0; padding: 0; }
 .crumbs li + li::before { content: "/"; margin-right: .5rem; opacity: .6; }
@@ -492,6 +531,10 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
   .is-reverse .split-media-img { order: 2; }
 }
 .split-media-img { aspect-ratio: 4 / 3; background: var(--paper); }
+/* A drawing on white (fit: contain) sits straight on the band, so the batik shows through its
+   white instead of a white box standing out from the pattern. */
+.split-media-img:has(> img.fit-contain) { background: none; }
+.split-media-img > img.fit-contain { background: none; mix-blend-mode: multiply; }
 .split-media-text p { margin-top: 1.25rem; max-width: 52ch; }
 .split-media-text .btn { margin-top: 2rem; }
 
@@ -833,7 +876,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
 
 /* ---------- Footer ---------- */
 /* The footer opens with a green rule and a paper band so it never blends with the last section. */
-.site-footer { border-top: 4px solid var(--green); }
 .footer-logos { background: var(--paper); padding-block: 2.5rem; }
 /* Tiers (ministry, ITERA, student organisations) stack as centred rows until every logo
    fits on one line (about 1345 px), then flow as a single row with Bina Desa at the end. */
