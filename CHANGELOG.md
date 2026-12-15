@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.5] - 2026-12-15
+### Diubah
+- Ubin batik diperkecil lagi dari 224 px menjadi 176 px (di HP dari 168 px menjadi 132 px). Hiasan sudut tetap berukuran sama.
+
 ## [0.34.4] - 2026-12-15
 ### Ditambahkan
 - Hiasan sudut tapis siku-siku di keempat pojok setiap blok berpola dan di footer, seperti hiasan pojok di rancangan tim: kotak siku di sudut, pita pucuk rebung di sepanjang kedua tepi yang berujung ketupat, dan garis siku yang menjorok ke dalam. Ada empat berkas `static/img/pola/sudut-*.svg` (satu per pojok, karena mask CSS tidak bisa membalik gambar), dibuat oleh `tools/pola/gen.py`. Ukurannya 136 px (72 px di HP) dan warnanya tetap dalam palet.
