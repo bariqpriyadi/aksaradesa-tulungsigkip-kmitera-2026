@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.3] - 2026-12-15
+### Diubah
+- Siger di pola batik dikembalikan ke posisi awalnya di ujung atas bingkai ketupat (seperti v0.34.0), tetap dengan siluet padat yang lebih jelas. Garis bingkai kini berhenti tepat di tepi siger (lewat mask yang mengikuti bentuknya), jadi siger tampak bertengger di ujung ketupat seperti di rancangan.
+- Sisi bingkai ketupat kini memakai kait tapis siku-siku seperti hiasan sudut di rancangan tim: garis putus di luar, lalu deretan kait di atas garis dasar dengan kotak di setiap sudut, menggantikan barisan titik piksel.
+- Titik pertemuan empat bingkai kini berupa kotak dari empat kait siku-siku dengan titik via di tengah, menggantikan bintang piksel.
+- Ketupat kecil di ujung bawah bingkai dinaikkan sedikit supaya tidak menabrak sudut bingkai, dan logo Bina Desa kembali ke ukuran dan posisi semula.
+
 ## [0.34.2] - 2026-12-15
 ### Diubah
 - Pola batik tidak lagi dipasang di semua blok sekaligus. Saat halaman dirender, blok diberi kelas `pola` secara selang-seling (`internal/web/pola.go`), jadi dua blok yang berdampingan tidak pernah sama-sama berpola, misalnya blok permainan yang hitam dan blok produk yang hijau di beranda. Kepala halaman yang berpita dihitung sudah berpola, sedangkan foto dan hero dihitung polos. Footer tetap berpola.

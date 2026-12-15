@@ -79,8 +79,9 @@ P3, S3, R3 = 4, 3, 0.75
 band = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W*P3} {H*P3}" width="{W*P3}" height="{H*P3}" shape-rendering="crispEdges">'
         f'<rect width="{W*P3}" height="{H*P3}" fill="#1E5B3A"/>{rects(cells, P3, S3, R3, "#F5F4EF")}</svg>')
 open(os.path.join(OUT, 'pita.svg'), 'w').write(band)
-# 3) batik: a lattice of ketupat frames, the ITERA emblem in one and the Bina Desa logo in the
-#    next, each crowned with a siger, with circuit traces and vias running in the channels between
+# 3) batik: a lattice of ketupat frames edged with tapis hooks, the ITERA emblem in one and the
+#    Bina Desa logo in the next, each crowned with a siger on its top tip, with squares of siku
+#    hooks where four frames meet and circuit traces and vias running in the channels between
 #    them. The emblem's own grid carries on around it in smaller and smaller squares, so the
 #    island grows out of the weave. Most of the tile is drawn once in <defs> and placed with <use>.
 T = 320                      # tile size
@@ -93,17 +94,42 @@ def f(v):
     return '0' if t == '-0' else t
 def rr(x, y, s, r):          # rounded square centred on x,y
     return f'<rect x="{f(x-s/2)}" y="{f(y-s/2)}" width="{f(s)}" height="{f(s)}" rx="{f(r)}"/>'
-def frame(n_side, inset, every, size):
-    # pixel squares along a square of half side H-inset in rotated coordinates
-    h = H - inset; out = []; step = 2*h/n_side
-    for k in range(n_side):
-        if k % every: continue
-        t = -h + k*step
-        for (x, y) in ((t, -h), (h, t), (-t, h), (-h, -t)):
-            out.append(rr(x, y, size, size*0.22))
-    return out
+SIGER = (64, 44)             # siger width, and how far its base sits below the frame's top tip
+def in_siger(px, py, m=5):
+    # is a point (page coordinates from the frame centre) under the siger that crowns the tip?
+    w, d = SIGER; base = -R + d
+    return abs(px) < w/2 + m and base - w*0.47 - m < py < base + m + 1
 def ketupat_frame():
-    return frame(36, 3, 1, 4.2) + frame(30, 13, 2, 3.4)
+    # one ketupat frame in rotated coordinates (a square of half side H): a dashed line as in
+    # the draft, and inside it a band of tapis hooks (kait siku-siku) on a base line, with a
+    # square in each corner of the band. Where the siger crowns the top tip the frame is
+    # cleared by the mask "m", which follows the siger's outline.
+    def side(k, s_, t):        # point on side k (0 top, then clockwise) at s_ along, t inward
+        return [(s_, -H + t), (H - t, s_), (-s_, H - t), (-H + t, -s_)][k]
+    dash, hook = [], []
+    a0, b0, b1 = 3, 8, 18      # dashed line, outer and inner edge of the hook band
+    L = H - b1; n = 12; U = 2*L/n; Wd = b1 - b0
+    for k in range(4):
+        for i in range(14):    # dashes
+            s0 = -H + a0 + (i + 0.2)*(2*(H - a0)/14); s1 = s0 + 0.6*(2*(H - a0)/14)
+            p0, p1 = side(k, s0, a0), side(k, s1, a0)
+            dash.append(f'M{f(p0[0])} {f(p0[1])}L{f(p1[0])} {f(p1[1])}')
+        for i in range(n):     # hooks: a spiral rising from the base line toward the dashes
+            s0 = -L + i*U
+            pts = [(s0, b1), (s0 + U, b1)]
+            spiral = [(s0 + 0.18*U, b1), (s0 + 0.18*U, b0), (s0 + 0.86*U, b0), (s0 + 0.86*U, b0 + 0.64*Wd),
+                      (s0 + 0.46*U, b0 + 0.64*Wd), (s0 + 0.46*U, b0 + 0.3*Wd)]
+            q = [side(k, *v) for v in pts]; r = [side(k, *v) for v in spiral]
+            hook.append(f'M{f(q[0][0])} {f(q[0][1])}L{f(q[1][0])} {f(q[1][1])}')
+            hook.append('M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in r))
+        # the corner square of the band, with a smaller one inside
+        c0 = side(k, L, b0); c1 = side(k, H - b0, b1)
+        x0, x1 = sorted((c0[0], c1[0])); y0, y1 = sorted((c0[1], c1[1]))
+        hook.append(f'M{f(x0)} {f(y0)}H{f(x1)}V{f(y1)}H{f(x0)}Z')
+        mx, my, e = (x0 + x1)/2, (y0 + y1)/2, Wd*0.18
+        hook.append(f'M{f(mx-e)} {f(my-e)}H{f(mx+e)}V{f(my+e)}H{f(mx-e)}Z')
+    return (f'<path d="{"".join(dash)}" fill="none" stroke="#000" stroke-width="2.2"/>'
+            f'<path d="{"".join(hook)}" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="square"/>')
 def itera(cx, cy):
     p = 2*(H-17)/21.5        # lattice pitch
     s = p*0.86
@@ -116,13 +142,11 @@ def itera(cx, cy):
             if abs(x) > H-19 or abs(y) > H-19: continue
             if (i, j) in emb:
                 out.append(rr(x, y, s, s*0.17)); continue
-            px, py = (x - y)/math.sqrt(2), (x + y)/math.sqrt(2)
-            sw, sb = SIGER_ITERA
-            if abs(px) < sw/2 + 6 and -R + sb - sw*0.47 - 6 < py < -R + sb + 6: continue
+            if in_siger((x - y)/math.sqrt(2), (x + y)/math.sqrt(2), 7): continue
             d = min(max(abs(i-a), abs(j-b)) for a, b in emb)
             if d == 1: out.append(rr(x, y, p*0.34, p*0.08))
             elif d == 2 and (i+j) % 2 == 0: out.append(rr(x, y, p*0.22, p*0.05))
-    return f'<g transform="translate({f(cx)} {f(cy)}) rotate(45)">{"".join(out)}</g><use href="#k" x="{f(cx)}" y="{f(cy)}"/>'
+    return f'<g transform="translate({f(cx)} {f(cy)}) rotate(45)">{"".join(out)}</g>'
 def bindes(cx, cy, s):
     # the Bina Desa logo simplified to one colour in a 100 x 100 box: sun, solar panel, catfish,
     # waves and the leaf ring; drawn by hand after frontend/static/img/logo/bina-desa.webp
@@ -169,10 +193,7 @@ def siger_path():
         xk = k*w; sg = (k > 0) - (k < 0); y = top(xk) - H[abs(k)]*0.32
         cut.append(f'M{f(xk+sg*0.4-1.6)} {f(y)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z')
     return f'<path fill-rule="evenodd" d="{"".join(d)}{"".join(cut)}"/>'
-# where the siger stands: (width, distance from the frame's top tip down to its base)
-SIGER_ITERA = (78, 86)
-SIGER_BINDES = (66, 78)
-BINDES = (1.22, 12)          # scale of the Bina Desa logo, and how far it sits below the centre
+BINDES = (1.38, 0)           # scale of the Bina Desa logo, and how far it sits below the centre
 def ketupat(cx, cy, q, d=3):
     out = []
     for dx in range(-d, d+1):
@@ -184,12 +205,17 @@ def ketupat(cx, cy, q, d=3):
         out.append(rr(cx+dx*q, cy+dy*q, q*0.74, q*0.16))
     return ''.join(out)
 def joint(cx, cy):
-    # ketupat star of pixels with a via ring in the middle: tapis meets circuit board
-    q = 5.2; out = []
-    for dx, dy in ((0,-2),(0,2),(-2,0),(2,0),(-1,-1),(1,-1),(-1,1),(1,1)):
-        out.append(rr(cx+dx*q, cy+dy*q, q*0.72, q*0.16))
-    out.append(f'<path fill-rule="evenodd" d="M{f(cx-3)} {f(cy)}a3 3 0 1 0 6 0a3 3 0 1 0-6 0ZM{f(cx-1.3)} {f(cy)}a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0Z"/>')
-    return ''.join(out)
+    # where four frames meet: a square of four siku (right-angle) hooks, as in the corners of
+    # the draft, with a via in the middle: tapis meets circuit board
+    a, g, k = 11, 2.5, 3.5; d = []
+    for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+        pts = [(sx*g, sy*a), (sx*a, sy*a), (sx*a, sy*g)]
+        hook = [(sx*g, sy*a), (sx*g, sy*(a - k))]
+        d.append('M' + 'L'.join(f'{f(cx+x)} {f(cy+y)}' for x, y in pts))
+        d.append('M' + 'L'.join(f'{f(cx+x)} {f(cy+y)}' for x, y in hook))
+        d.append(f'M{f(cx+sx*a)} {f(cy+sy*g)}L{f(cx+sx*(a-k))} {f(cy+sy*g)}')
+    via = f'<path fill-rule="evenodd" d="M{f(cx-3)} {f(cy)}a3 3 0 1 0 6 0a3 3 0 1 0-6 0ZM{f(cx-1.3)} {f(cy)}a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0-2.6 0Z"/>'
+    return f'<path d="{"".join(d)}" fill="none" stroke="#000" stroke-width="1.8" stroke-linecap="square"/>' + via
 def trace(x1, y1, x2, y2):
     # dashed trace along a channel with a via in the middle
     out = []; n = 14
@@ -202,18 +228,24 @@ def trace(x1, y1, x2, y2):
     return ''.join(out)
 def tile():
     c = T/2; parts = []
-    defs = (f'<defs><g id="k" transform="rotate(45)">{"".join(ketupat_frame())}</g>'
+    defs = (f'<defs><g id="k" transform="rotate(45)">{ketupat_frame()}</g>'
             f'<g id="s">{siger_path()}</g>{bindes(0, BINDES[1], BINDES[0])}<g id="q">{ketupat(0, 0, 10)}</g>'
-            f'<g id="j">{joint(0, 0)}</g></defs>')
+            f'<g id="j">{joint(0, 0)}</g>'
+            f'<mask id="m" maskUnits="userSpaceOnUse" x="-160" y="-160" width="320" height="320">'
+            f'<rect x="-160" y="-160" width="320" height="320" fill="#fff"/>'
+            f'<use href="#s" transform="translate(0 {f(-R+SIGER[1])}) scale({SIGER[0]/100:g})" stroke="#000" stroke-width="9" stroke-linejoin="round"/>'
+            f'</mask></defs>')
+    def framed(x, y): return f'<g transform="translate({f(x)} {f(y)})"><use href="#k" mask="url(#m)"/></g>'
     parts.append(defs)
     parts.append(itera(c, c))
-    parts.append(f'<use href="#s" transform="translate({f(c)} {f(c-R+SIGER_ITERA[1])}) scale({SIGER_ITERA[0]/100:g})"/>')
-    parts.append(f'<use href="#q" transform="translate({f(c)} {f(c+R-36)}) scale(.46)"/>')
+    parts.append(framed(c, c))
+    parts.append(f'<use href="#s" transform="translate({f(c)} {f(c-R+SIGER[1])}) scale({SIGER[0]/100:g})"/>')
+    parts.append(f'<use href="#q" transform="translate({f(c)} {f(c+R-50)}) scale(.46)"/>')
     for x in (0, T):
         for y in (0, T):
-            parts.append(f'<use href="#k" x="{x}" y="{y}"/><use href="#b" x="{x}" y="{y}"/>')
-            parts.append(f'<use href="#s" transform="translate({x} {f(y-R+SIGER_BINDES[1])}) scale({SIGER_BINDES[0]/100:g})"/>')
-            parts.append(f'<use href="#q" transform="translate({x} {f(y+R-36)}) scale(.42)"/>')
+            parts.append(framed(x, y) + f'<use href="#b" x="{x}" y="{y}"/>')
+            parts.append(f'<use href="#s" transform="translate({x} {f(y-R+SIGER[1])}) scale({SIGER[0]/100:g})"/>')
+            parts.append(f'<use href="#q" transform="translate({x} {f(y+R-50)}) scale(.42)"/>')
     for (x, y) in ((c, 0), (0, c), (T, c), (c, T)):
         parts.append(f'<use href="#j" x="{f(x)}" y="{f(y)}"/>')
     for (a, b) in (((c, 0), (0, c)), ((c, 0), (T, c)), ((0, c), (c, T)), ((T, c), (c, T))):
