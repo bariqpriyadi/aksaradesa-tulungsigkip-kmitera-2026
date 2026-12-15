@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.4] - 2026-12-15
+### Ditambahkan
+- Hiasan sudut tapis siku-siku di keempat pojok setiap blok berpola dan di footer, seperti hiasan pojok di rancangan tim: kotak siku di sudut, pita pucuk rebung di sepanjang kedua tepi yang berujung ketupat, dan garis siku yang menjorok ke dalam. Ada empat berkas `static/img/pola/sudut-*.svg` (satu per pojok, karena mask CSS tidak bisa membalik gambar), dibuat oleh `tools/pola/gen.py`. Ukurannya 136 px (72 px di HP) dan warnanya tetap dalam palet.
+
 ## [0.34.3] - 2026-12-15
 ### Diubah
 - Siger di pola batik dikembalikan ke posisi awalnya di ujung atas bingkai ketupat (seperti v0.34.0), tetap dengan siluet padat yang lebih jelas. Garis bingkai kini berhenti tepat di tepi siger (lewat mask yang mengikuti bentuknya), jadi siger tampak bertengger di ujung ketupat seperti di rancangan.

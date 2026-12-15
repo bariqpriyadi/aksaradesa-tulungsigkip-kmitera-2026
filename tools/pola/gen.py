@@ -4,6 +4,7 @@
 #               siger di atasnya, jalur sirkuit di antaranya (mask, warnanya dari CSS)
 #   medali.svg  medali besar untuk kepala halaman (mask)
 #   pita.svg    pita pembatas berwarna (Hijau Daun dan Kertas)
+#   sudut-*.svg hiasan sudut tapis (siku) untuk keempat pojok blok berpola (mask)
 # Jalankan dari akar repo: python3 tools/pola/gen.py
 import math, os
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'frontend', 'static', 'img', 'pola')
@@ -252,5 +253,46 @@ def tile():
         parts.append(trace(a[0], a[1], b[0], b[1]))
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {T} {T}" width="{T}" height="{T}">{"".join(parts)}</svg>'
 open(os.path.join(OUT, 'batik.svg'), 'w').write(tile())
-for f in ['batik.svg', 'medali.svg', 'pita.svg']:
+# 4) sudut: a tapis corner ornament (siku) as in the corners of the draft: a kotak siku in the
+#    corner, a band of pucuk rebung along each edge ending in a ketupat, and siku lines stepping
+#    into the corner. Written once per corner (mirrored), since a CSS mask cannot flip an image.
+def P(pts): return 'M' + 'L'.join(f'{f(x)} {f(y)}' for x, y in pts)
+def corner():
+    d = []; solid = []
+    def both(pts, closed=False):          # draw on the top arm and mirrored on the left arm
+        z = 'Z' if closed else ''
+        d.append(P(pts) + z)
+        if any(x != y for x, y in pts): d.append(P([(y, x) for x, y in pts]) + z)
+    # 1) the corner: a kotak siku, an open square whose two ends hook inward to a solid core
+    d.append(P([(17, 31), (3, 31), (3, 3), (31, 3), (31, 17)]))
+    both([(31, 17), (24, 17), (24, 10), (17, 10)])
+    solid.append('M13 13H21V21H13Z')
+    # 2) along each arm: a band of pucuk rebung (bamboo shoots), a zigzag between two lines
+    both([(37, 3), (88, 3)]); both([(37, 25), (88, 25)])
+    zig = [(37, 25)]
+    for i in range(5):
+        x = 37 + i*10.2
+        zig += [(x + 5.1, 8), (x + 10.2, 25)]
+    both(zig)
+    for i in range(5):
+        x = 37 + i*10.2 + 5.1
+        solid.append(f'M{f(x-1.5)} 17.5H{f(x+1.5)}V20.5H{f(x-1.5)}Z')
+        solid.append(f'M17.5 {f(x-1.5)}V{f(x+1.5)}H20.5V{f(x-1.5)}Z')
+    # 3) the arm ends in a ketupat with a smaller one inside and a pixel in the middle
+    for r in (12, 6):
+        both([(102, 14 - r), (102 + r, 14), (102, 14 + r), (102 - r, 14)], True)
+    solid.append('M100.5 12.5H103.5V15.5H100.5Z'); solid.append('M12.5 100.5H15.5V103.5H12.5Z')
+    # 4) in the inner corner: two siku (right-angle) lines stepping in, ending in a solid square
+    both([(37, 52), (37, 37), (52, 37)])
+    both([(45, 52), (45, 45), (52, 45)])
+    solid.append('M50 50H56V56H50Z')
+    return (f'<path d="{"".join(d)}" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="square" stroke-miterlimit="2"/>'
+            f'<path d="{"".join(solid)}"/>')
+SUDUT = {'kiri-atas': '', 'kanan-atas': 'translate(120 0) scale(-1 1)',
+         'kiri-bawah': 'translate(0 120) scale(1 -1)', 'kanan-bawah': 'translate(120 120) scale(-1 -1)'}
+for name, tf in SUDUT.items():
+    g = f'<g transform="{tf}">{corner()}</g>' if tf else corner()
+    open(os.path.join(OUT, f'sudut-{name}.svg'), 'w').write(
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">{g}</svg>')
+for f in ['batik.svg', 'medali.svg', 'pita.svg'] + [f'sudut-{n}.svg' for n in SUDUT]:
     print(f, os.path.getsize(os.path.join(OUT, f)), 'bytes')
