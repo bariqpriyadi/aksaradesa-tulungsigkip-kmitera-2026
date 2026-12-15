@@ -67,15 +67,17 @@ func TestTwoYears(t *testing.T) {
 			continue
 		}
 		body := rec.Body.String()
-		archive := strings.HasPrefix(p, "/2026/")
-		if got := strings.Contains(body, `class="arsip-bar"`); got != archive {
-			t.Errorf("%s: archive strip shown = %v, want %v", p, got, archive)
-		}
-		if archive && !strings.Contains(body, `<html lang="id" class="arsip">`) {
-			t.Errorf("%s: an archive page needs the arsip class on <html> for the header height", p)
-		}
-		if !strings.Contains(body, `class="footer-years"`) || !strings.Contains(body, `href="/2026/"`) || !strings.Contains(body, `href="/2027/"`) {
-			t.Errorf("%s: the footer should list both years", p)
+		year := p[1:5]
+		for _, want := range []string{
+			`<button type="button" class="nav-year-toggle"`,
+			`<span class="visually-hidden">Tahun pelaksanaan </span>` + year,
+			`<button type="button" class="menu-year"`,
+			`<a href="/` + year + `/" aria-current="page">` + year + `</a>`,
+			`href="/2026/"`, `href="/2027/"`,
+		} {
+			if !strings.Contains(body, want) {
+				t.Errorf("%s: year dropdown is missing %q", p, want)
+			}
 		}
 	}
 
@@ -92,13 +94,6 @@ func TestTwoYears(t *testing.T) {
 	}
 	if rec := get(h, "/2026/tentang/program-2026/"); rec.Code != http.StatusOK {
 		t.Errorf("/2026/tentang/program-2026/: HTTP %d", rec.Code)
-	}
-	old := get(h, "/2026/").Body.String()
-	if !strings.Contains(old, `Ini arsip tahun 2026. <a href="/2027/">Lihat tahun 2027`) {
-		t.Error("2026 home: the archive strip should link to 2027")
-	}
-	if !strings.Contains(old, `<a href="/2026/" aria-current="page">2026</a>`) {
-		t.Error("2026 home: the footer should mark 2026 as the current year")
 	}
 }
 
@@ -122,8 +117,8 @@ func TestDraftYear(t *testing.T) {
 		t.Errorf("/2027/ while a draft: HTTP %d, want 404", rec.Code)
 	}
 	body := get(h, "/2026/").Body.String()
-	if strings.Contains(body, `class="arsip-bar"`) || strings.Contains(body, `class="footer-years"`) {
-		t.Error("with one published year there is no archive strip and no year list")
+	if strings.Contains(body, "nav-year") || strings.Contains(body, "menu-year") {
+		t.Error("with one published year the navbar has no year dropdown")
 	}
 
 	// Local preview (make dev): the draft shows.

@@ -81,10 +81,6 @@ type Page struct {
 	Data        any
 }
 
-// Latest is the newest year with content. Pages of older years are an archive: their
-// header says so and links to the newest year.
-func (p *Page) Latest() int { return p.Site.Years[0] }
-
 type Crumb struct {
 	Name string
 	Path string

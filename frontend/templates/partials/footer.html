@@ -47,10 +47,6 @@
     </section>
     <div class="wrap footer-bottom">
       <p>{{.Site.Copyright}}</p>
-      {{if gt (len .Site.Years) 1}}<nav class="footer-years" aria-labelledby="footer-tahun">
-        <h2 id="footer-tahun">Tahun program</h2>
-        <ul role="list">{{range .Site.Years}}<li><a href="{{url (printf "/%d/" .)}}"{{if eq . $.Year}} aria-current="page"{{end}}>{{.}}</a></li>{{end}}</ul>
-      </nav>{{end}}
       <p>v{{.Version}}</p>
     </div>
   </div>

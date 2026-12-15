@@ -21,16 +21,13 @@
   --font: "Poppins", ui-sans-serif, sans-serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --max: 86rem;
-  --header-bar: 4.5rem; /* the header's logo and menu row */
-  --arsip-h: 0rem;      /* the archive strip above it, on pages of an older year */
-  --header-h: calc(var(--header-bar) + var(--arsip-h));
+  --header-h: 4.5rem;
   --radius: 4px;
   --band: clamp(4rem, 8vw, 8rem);
   --ease: cubic-bezier(.2, 0, 0, 1);
 }
 
-@media (max-width: 40em) { :root { --header-bar: 4rem; } }
-html.arsip { --arsip-h: 2.25rem; }
+@media (max-width: 40em) { :root { --header-h: 4rem; } }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -114,7 +111,7 @@ main:focus { outline: none; }
 .site-header.is-hidden:not(:focus-within) { translate: 0 -100%; }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-  height: var(--header-bar);
+  height: var(--header-h);
   width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto;
 }
 .brand { display: flex; align-items: center; gap: 1.25rem; text-decoration: none; flex-shrink: 0; }
@@ -163,6 +160,20 @@ main:focus { outline: none; }
 }
 .sub-menu a:hover { background: var(--paper); color: var(--green); }
 
+/* Year dropdown, shown once more than one year is published: the button shows the year being
+   viewed, the list the other years. */
+.nav-year-toggle {
+  display: flex; align-items: center; gap: .25rem; padding: .5rem 0;
+  border: 0; border-bottom: 2px solid transparent; background: none; color: inherit;
+  font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer;
+}
+.nav-year-toggle:hover { border-bottom-color: currentColor; }
+.nav-year-toggle .icon { width: 1rem; height: 1rem; transition: rotate .2s var(--ease); }
+.nav-year.is-open .nav-year-toggle .icon { rotate: 180deg; }
+.nav-year .sub-menu { min-width: 12rem; }
+.sub-menu-title { padding: .5rem .75rem .25rem; font-size: .8125rem; font-weight: 600; color: var(--ink); }
+.sub-menu a[aria-current="page"] { color: var(--green); font-weight: 600; }
+
 .menu-toggle {
   display: none; align-items: center; justify-content: flex-end; gap: .5rem;
   min-width: 2.75rem; min-height: 2.75rem;
@@ -198,6 +209,14 @@ main:focus { outline: none; }
 .menu-sub-toggle[aria-expanded="true"] { color: var(--green); }
 .menu-sub-toggle[aria-expanded="true"] .icon { rotate: 180deg; }
 .menu-panel .menu-sub { margin: 0; padding: .5rem 1.25rem; background: var(--paper); border-bottom: 1px solid var(--line); }
+.menu-year {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: 100%;
+  padding: .875rem 0; border: 0; border-bottom: 1px solid var(--line); background: none;
+  color: var(--ink); font: inherit; font-size: 1.25rem; font-weight: 500; text-align: left; cursor: pointer;
+}
+.menu-year span { display: flex; align-items: center; gap: .75rem; color: var(--green); font-weight: 600; }
+.menu-year .icon { width: 1.5rem; height: 1.5rem; color: var(--ink); transition: rotate .2s var(--ease); }
+.menu-year[aria-expanded="true"] .icon { rotate: 180deg; }
 .menu-panel .menu-sub a { padding: .5rem 0; border-bottom: 0; font-size: 1rem; font-weight: 400; }
 
 @media (max-width: 63.99em) {
@@ -205,21 +224,6 @@ main:focus { outline: none; }
   .menu-toggle { display: inline-flex; }
 }
 @media (min-width: 64em) { .menu-panel { display: none; } }
-
-/* Pages of an older year: a green strip on top of the header points to the newest year. */
-.arsip-bar {
-  display: flex; align-items: center; justify-content: center; gap: .625rem;
-  height: var(--arsip-h); margin: 0; padding-inline: var(--gutter);
-  background: var(--green); color: var(--white);
-  font-size: .875rem; line-height: 1.2; white-space: nowrap; overflow: hidden;
-}
-.arsip-bar a {
-  display: inline-flex; align-items: center; gap: .375rem;
-  color: var(--leaf); font-weight: 600; text-underline-offset: .2em;
-}
-.arsip-bar a:hover { color: var(--white); }
-.arsip-bar .icon { width: 1rem; height: 1rem; }
-@media (max-width: 23em) { .arsip-bar { font-size: .8125rem; gap: .5rem; } }
 
 /* Over a full-bleed hero the header is transparent and white. */
 .site-header.is-overlay:not(.is-solid) {
@@ -966,11 +970,6 @@ html:has(.lightbox[open]) { overflow: hidden; }
   border-top: 1px solid rgba(255, 255, 255, .15);
   font-size: .875rem; color: rgba(255, 255, 255, .7);
 }
-.footer-years { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
-.footer-years h2 { margin: 0; font-size: inherit; font-weight: 400; color: inherit; }
-.footer-years ul { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; }
-.footer-years a { color: var(--white); text-underline-offset: .2em; }
-.footer-years a[aria-current="page"] { color: var(--leaf); font-weight: 600; text-decoration: none; }
 
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {

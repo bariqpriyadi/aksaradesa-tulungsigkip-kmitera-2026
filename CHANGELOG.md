@@ -6,6 +6,13 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.36.0] - 2026-12-15
+### Ditambahkan
+- Dropdown "Tahun pelaksanaan" di ujung kanan navbar. Tombolnya menampilkan tahun yang sedang dibuka (misalnya 2026), dan dropdown-nya berjudul "Tahun pelaksanaan" dengan tautan ke beranda setiap tahun; tahun yang sedang dibuka ditandai hijau. Di menu HP tampil sebagai baris "Tahun pelaksanaan" yang bisa dibuka. Dropdown ini baru muncul kalau ada lebih dari satu tahun yang tayang (tahun draf tidak dihitung), jadi situs sekarang belum menampilkannya.
+
+### Dihapus
+- Strip arsip di atas header dan daftar tahun di footer dari v0.35.0, digantikan dropdown di navbar. Keduanya belum pernah tampil di situs karena baru ada satu tahun.
+
 ## [0.35.0] - 2026-12-15
 ### Ditambahkan
 - Persiapan tahun baru tanpa mengubah kode: `make tahun-baru TAHUN=2027` menyalin data tahun terbaru ke `backend/data/2027/` sebagai draf, membuat folder foto `frontend/static/img/2027/`, dan menampilkan langkah berikutnya (`scripts/tahun-baru.sh`).
