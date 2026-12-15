@@ -156,7 +156,7 @@ func TestInitialsSkipHonorifics(t *testing.T) {
 	}
 	// Lecturers have photos now; their cards show the picture, not the initials.
 	body := get(newApp(t, ""), "/2026/tentang/personalia/").Body.String()
-	for _, want := range []string{"img/dosen/feerzet-achmad.webp", "img/dosen/dean-corio.webp", "img/dosen/bobby-rahman.webp"} {
+	for _, want := range []string{"img/2026/dosen/feerzet-achmad.webp", "img/2026/dosen/dean-corio.webp", "img/2026/dosen/bobby-rahman.webp"} {
 		if !strings.Contains(body, want) {
 			t.Errorf("personalia tidak memuat %s", want)
 		}
@@ -191,7 +191,7 @@ func TestHomeGameBand(t *testing.T) {
 	h := newApp(t, "/repo")
 	body := get(h, "/repo/2026/").Body.String()
 	band := strings.Index(body, `class="band band-ink game-band`)
-	photo := strings.Index(body, `img/foto/kolam-bioflok.webp`)
+	photo := strings.Index(body, `img/2026/foto/kolam-bioflok.webp`)
 	products := strings.Index(body, `id="produk-title"`)
 	if band < 0 {
 		t.Fatal("home page has no game band")

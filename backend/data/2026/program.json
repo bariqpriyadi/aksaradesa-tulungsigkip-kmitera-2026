@@ -1,6 +1,6 @@
 {
   "hero": {
-    "src": "img/foto/tim-di-kolam.webp",
+    "src": "img/2026/foto/tim-di-kolam.webp",
     "alt": "Tim program, dosen, dan mahasiswa berfoto di belakang kolam bioflok Desa Tulung Singkip",
     "width": 1920,
     "height": 1080
@@ -16,7 +16,7 @@
         "Kualitas air dipantau dengan sensor dan ESP32."
       ],
       "image": {
-        "src": "img/program/alat-pakan.webp",
+        "src": "img/2026/program/alat-pakan.webp",
         "alt": "Sistem otomasi pakan berbasis bioflok dengan tabung pengadukan, dua tabung fermentasi, dan box control",
         "width": 615,
         "height": 806,
@@ -34,7 +34,7 @@
         "Sayuran untuk konsumsi rumah tangga dan dijual kelompok."
       ],
       "image": {
-        "src": "img/program/rancang-kiri.webp",
+        "src": "img/2026/program/rancang-kiri.webp",
         "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak kiri",
         "width": 1022,
         "height": 668,
@@ -65,7 +65,7 @@
         "Kontrol alat diamankan dengan PIN."
       ],
       "image": {
-        "src": "img/program/rancang-depan.webp",
+        "src": "img/2026/program/rancang-depan.webp",
         "alt": "Rancang bangun sistem integrasi kolam lele, hidroponik, dan panel surya, tampak depan",
         "width": 1599,
         "height": 788,
@@ -83,7 +83,7 @@
         "Seperti KKN, mahasiswa Aksara Peduli tinggal di desa dan mendampingi warga secara langsung."
       ],
       "image": {
-        "src": "img/foto/warga-dan-mahasiswa.webp",
+        "src": "img/2026/foto/warga-dan-mahasiswa.webp",
         "alt": "Warga dan mahasiswa memasang tiang bambu di samping kolam bioflok",
         "width": 1600,
         "height": 1200

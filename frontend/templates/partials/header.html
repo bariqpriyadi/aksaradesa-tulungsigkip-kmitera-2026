@@ -1,5 +1,6 @@
 {{define "header"}}
 <header class="site-header{{if .Overlay}} is-overlay{{end}}" data-header>
+  {{if ne .Year .Latest}}<p class="arsip-bar">Ini arsip tahun {{.Year}}. <a href="{{url (printf "/%d/" .Latest)}}">Lihat tahun {{.Latest}}{{icon "arrow-right"}}</a></p>{{end}}
   <div class="header-inner">
     <a class="brand" href="{{url (printf "/%d/" .Year)}}">
       {{range .Site.NavLogos}}<span class="brand-logo{{if .WhiteSrc}} has-white{{end}}">

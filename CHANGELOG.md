@@ -6,6 +6,18 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.35.0] - 2026-12-15
+### Ditambahkan
+- Persiapan tahun baru tanpa mengubah kode: `make tahun-baru TAHUN=2027` menyalin data tahun terbaru ke `backend/data/2027/` sebagai draf, membuat folder foto `frontend/static/img/2027/`, dan menampilkan langkah berikutnya (`scripts/tahun-baru.sh`).
+- Tahun draf: folder tahun yang berisi berkas `DRAF` hanya tampil di server lokal (`make dev`, atau server dengan `-draf`), tidak ikut ekspor dan GitHub Pages. Jadi tahun baru yang belum siap tidak langsung menggantikan beranda.
+- Penanda `{tahun}` di file data tahunan, yang diganti dengan tahun foldernya saat dimuat. Tautan tombol hero beranda, slug dan judul "Program {tahun}", serta pengantar Personalia kini memakainya, jadi salinan untuk 2027 otomatis menunjuk ke 2027.
+- Arsip tahun: halaman tahun lama menampilkan strip hijau di atas header ("Ini arsip tahun 2026. Lihat tahun 2027"), dan footer menampilkan daftar tahun program dengan tahun yang sedang dibuka ditandai. Keduanya baru muncul kalau ada lebih dari satu tahun yang tayang, jadi situs saat ini tidak berubah.
+
+### Diubah
+- Foto per tahun dipindah ke `frontend/static/img/2026/` (`dokumentasi/`, `dosen/`, `foto/`, `program/`); `logo/`, `footer/`, dan `pola/` tetap di `img/` karena dipakai semua tahun. Gambar sampul game pindah ke `static/game/` bersama berkas game lainnya. Default `OUT` di `make watermark` mengikuti folder tahun terbaru.
+- Judul video profil di hero beranda dan nama desa di halaman game kini diambil dari `site.json` (`village`), tidak lagi ditulis di `main.js` dan template.
+- README punya bagian baru "Tahun baru" berisi langkah-langkahnya.
+
 ## [0.34.9] - 2026-12-15
 ### Diperbaiki
 - Blok putih dan blok kertas yang bersebelahan tidak lagi sama-sama berpola. Sejak v0.34.7 keduanya dihitung satu warna, padahal di layar warnanya jelas berbeda, misalnya "LPPM ITERA" (putih) dan "Personalia" (kertas) di halaman Tentang. Kini putih dan kertas dihitung warna berbeda: di halaman Tentang "LPPM ITERA" polos dan "Personalia" berpola. Blok yang benar-benar sewarna, seperti "Desa Tulung Singkip" dan "Masyarakat desa", tetap berpola bersama.

@@ -8,7 +8,7 @@
     "poster": "video/profil-youtube-poster.webp",
     "cta": {
       "label": "Lihat program",
-      "url": "/2026/program/"
+      "url": "/{tahun}/program/"
     }
   },
   "background": {
@@ -19,7 +19,7 @@
       "Pemanfaatannya masih terkendala pada efisiensi budidaya, pemantauan kualitas air, pemanfaatan limbah budidaya, dan penerapan teknologi dalam produksi. Budidaya masih dilakukan secara konvensional, sehingga keputusan pemeliharaan bergantung pada pengamatan visual dan pengalaman."
     ],
     "image": {
-      "src": "img/foto/kolam-bioflok.webp",
+      "src": "img/2026/foto/kolam-bioflok.webp",
       "alt": "Deretan kolam lele bioflok berpagar bambu di Desa Tulung Singkip",
       "width": 1920,
       "height": 1080
@@ -29,7 +29,7 @@
     "title": "Main Jelajah Desa",
     "text": "Keliling area program Aksara Peduli langsung di browser. Ngobrol dengan warga, bantu tim KKN memotret desa, tangkap lele, dan pilah sampah. Tanpa instal, bisa di HP.",
     "image": {
-      "src": "img/program/jelajah-desa.webp",
+      "src": "game/jelajah-desa.webp",
       "alt": "",
       "width": 1200,
       "height": 900

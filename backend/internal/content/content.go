@@ -10,9 +10,15 @@
 //	data/<year>/berita.json   news keyword and in-house articles
 //	data/<year>/dokumentasi.json  photo and video documentation
 //	data/<year>/belanja.json  village store page (optional; products live in beranda.json)
+//
+// In a year's files the text {tahun} stands for that year, so a copy of last year's folder
+// keeps links such as "/{tahun}/program/" pointing at its own year. A year folder that holds
+// a file named DRAF is a draft: it is loaded only when drafts are asked for (the local
+// server in -dev mode), so it never reaches the published site before it is ready.
 package content
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -674,8 +680,11 @@ func (s *Store) Latest() int {
 	return s.Site.Years[0]
 }
 
-// Load reads site.json and every year directory under dir.
-func Load(dir string) (*Store, error) {
+// DraftFile marks a year folder as a draft.
+const DraftFile = "DRAF"
+
+// Load reads site.json and every year directory under dir; draft years only if drafts is set.
+func Load(dir string, drafts bool) (*Store, error) {
 	st := &Store{Years: map[int]*Year{}}
 	if err := readJSON(filepath.Join(dir, "site.json"), &st.Site); err != nil {
 		return nil, err
@@ -687,6 +696,9 @@ func Load(dir string) (*Store, error) {
 	for _, e := range entries {
 		y, err := strconv.Atoi(e.Name())
 		if !e.IsDir() || err != nil {
+			continue
+		}
+		if _, err := os.Stat(filepath.Join(dir, e.Name(), DraftFile)); err == nil && !drafts {
 			continue
 		}
 		yr := &Year{Year: y}
@@ -702,12 +714,12 @@ func Load(dir string) (*Store, error) {
 			{"dokumentasi.json", &yr.Docs},
 		}
 		for _, f := range files {
-			if err := readJSON(filepath.Join(dir, e.Name(), f.name), f.v); err != nil {
+			if err := readYearJSON(filepath.Join(dir, e.Name(), f.name), y, f.v); err != nil {
 				return nil, err
 			}
 		}
 		// The store page is optional: a year without belanja.json has no /belanja/.
-		if err := readJSON(filepath.Join(dir, e.Name(), "belanja.json"), &yr.Shop); err != nil && !errors.Is(err, fs.ErrNotExist) {
+		if err := readYearJSON(filepath.Join(dir, e.Name(), "belanja.json"), y, &yr.Shop); err != nil && !errors.Is(err, fs.ErrNotExist) {
 			return nil, err
 		}
 		sort.SliceStable(yr.News.Articles, func(i, j int) bool {
@@ -723,10 +735,21 @@ func Load(dir string) (*Store, error) {
 	return st, nil
 }
 
+// YearMark is replaced by the year in that year's data files.
+const YearMark = "{tahun}"
+
 func readJSON(path string, v any) error {
+	return readYearJSON(path, 0, v)
+}
+
+// readYearJSON reads a data file; for a year's file (year > 0) {tahun} becomes the year.
+func readYearJSON(path string, year int, v any) error {
 	b, err := os.ReadFile(path)
 	if err != nil {
 		return err
+	}
+	if year > 0 {
+		b = bytes.ReplaceAll(b, []byte(YearMark), []byte(strconv.Itoa(year)))
 	}
 	if err := json.Unmarshal(b, v); err != nil {
 		return fmt.Errorf("%s: %w", path, err)

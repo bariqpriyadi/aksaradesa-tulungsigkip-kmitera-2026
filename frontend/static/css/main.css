@@ -21,13 +21,16 @@
   --font: "Poppins", ui-sans-serif, sans-serif;
   --gutter: clamp(1.25rem, 4vw, 4rem);
   --max: 86rem;
-  --header-h: 4.5rem;
+  --header-bar: 4.5rem; /* the header's logo and menu row */
+  --arsip-h: 0rem;      /* the archive strip above it, on pages of an older year */
+  --header-h: calc(var(--header-bar) + var(--arsip-h));
   --radius: 4px;
   --band: clamp(4rem, 8vw, 8rem);
   --ease: cubic-bezier(.2, 0, 0, 1);
 }
 
-@media (max-width: 40em) { :root { --header-h: 4rem; } }
+@media (max-width: 40em) { :root { --header-bar: 4rem; } }
+html.arsip { --arsip-h: 2.25rem; }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -111,7 +114,7 @@ main:focus { outline: none; }
 .site-header.is-hidden:not(:focus-within) { translate: 0 -100%; }
 .header-inner {
   display: flex; align-items: center; justify-content: space-between; gap: 2rem;
-  height: var(--header-h);
+  height: var(--header-bar);
   width: min(100% - 2 * var(--gutter), var(--max)); margin-inline: auto;
 }
 .brand { display: flex; align-items: center; gap: 1.25rem; text-decoration: none; flex-shrink: 0; }
@@ -202,6 +205,21 @@ main:focus { outline: none; }
   .menu-toggle { display: inline-flex; }
 }
 @media (min-width: 64em) { .menu-panel { display: none; } }
+
+/* Pages of an older year: a green strip on top of the header points to the newest year. */
+.arsip-bar {
+  display: flex; align-items: center; justify-content: center; gap: .625rem;
+  height: var(--arsip-h); margin: 0; padding-inline: var(--gutter);
+  background: var(--green); color: var(--white);
+  font-size: .875rem; line-height: 1.2; white-space: nowrap; overflow: hidden;
+}
+.arsip-bar a {
+  display: inline-flex; align-items: center; gap: .375rem;
+  color: var(--leaf); font-weight: 600; text-underline-offset: .2em;
+}
+.arsip-bar a:hover { color: var(--white); }
+.arsip-bar .icon { width: 1rem; height: 1rem; }
+@media (max-width: 23em) { .arsip-bar { font-size: .8125rem; gap: .5rem; } }
 
 /* Over a full-bleed hero the header is transparent and white. */
 .site-header.is-overlay:not(.is-solid) {
@@ -948,6 +966,11 @@ html:has(.lightbox[open]) { overflow: hidden; }
   border-top: 1px solid rgba(255, 255, 255, .15);
   font-size: .875rem; color: rgba(255, 255, 255, .7);
 }
+.footer-years { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.footer-years h2 { margin: 0; font-size: inherit; font-weight: 400; color: inherit; }
+.footer-years ul { display: flex; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.footer-years a { color: var(--white); text-underline-offset: .2em; }
+.footer-years a[aria-current="page"] { color: var(--leaf); font-weight: 600; text-decoration: none; }
 
 /* ---------- Motion preferences ---------- */
 @media (prefers-reduced-motion: reduce) {

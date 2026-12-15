@@ -13,7 +13,7 @@
     <p class="keys-line">Jalan <kbd>WASD</kbd>, lompat <kbd>spasi</kbd>, ngobrol dan elus kucing <kbd>F</kbd>, peta <kbd>M</kbd>, jeda <kbd>P</kbd></p>
   </div>
   <div class="stage" data-site="{{url (printf "/%d/" .Year)}}" data-shop="{{url (printf "/%d/belanja/" .Year)}}">
-    <div class="screen" id="screen" tabindex="0" aria-label="Layar game Jelajah Tulung Singkip. Ketuk tanah untuk berjalan, seret untuk memutar kamera, ketuk warga di dekatmu untuk ngobrol.">
+    <div class="screen" id="screen" tabindex="0" aria-label="Layar game {{.Title}}. Ketuk tanah untuk berjalan, seret untuk memutar kamera, ketuk warga di dekatmu untuk ngobrol.">
       <canvas id="gl" width="400" height="240"></canvas>
       <canvas id="hud" width="400" height="240"></canvas>
       <button type="button" class="pb" id="pb" aria-label="Jeda dan pengaturan" title="Jeda (P)"><i></i><i></i></button>
@@ -42,7 +42,7 @@
     </div>
     <div class="credit">
       <p>Perangkat yang disarankan: iPhone XR atau yang lebih baru, atau HP Android dengan RAM 3 GB ke atas, memakai Safari atau Chrome versi terbaru. HP yang lebih lama mungkin tetap bisa, tapi lebih lambat.</p>
-      <p>Game ini karya ilustrasi. Bentuk desa, bangunan, dan tokohnya tidak sama dengan Desa Tulung Singkip yang asli, dan denahnya bukan peta resmi.</p>
+      <p>Game ini karya ilustrasi. Bentuk desa, bangunan, dan tokohnya tidak sama dengan {{.Site.Village}} yang asli, dan denahnya bukan peta resmi.</p>
       <p>Peta intro: Natural Earth; batas kabupaten dari BPS, WFP, dan OCHA ROAP lewat geoBoundaries (CC BY 3.0 IGO). Mesin 3D: three.js (MIT).</p>
     </div>
   </div>

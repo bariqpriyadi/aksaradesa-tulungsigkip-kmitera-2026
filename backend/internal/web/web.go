@@ -22,6 +22,7 @@ import (
 type Options struct {
 	FrontendDir string // folder with templates/, icons/ and static/
 	DataDir     string // folder with site.json and <year>/
+	Drafts      bool   // also load year folders marked as drafts (local preview only)
 	BasePath    string // "" at a domain root, "/repo-name" on GitHub Pages
 	SiteURL     string // absolute URL including BasePath, for canonical links and sitemap
 	Version     string
@@ -47,7 +48,7 @@ func New(opt Options) (*App, error) {
 }
 
 func (a *App) reload() error {
-	st, err := content.Load(a.opt.DataDir)
+	st, err := content.Load(a.opt.DataDir, a.opt.Drafts)
 	if err != nil {
 		return err
 	}
@@ -79,6 +80,10 @@ type Page struct {
 	Version     string
 	Data        any
 }
+
+// Latest is the newest year with content. Pages of older years are an archive: their
+// header says so and links to the newest year.
+func (p *Page) Latest() int { return p.Site.Years[0] }
 
 type Crumb struct {
 	Name string
