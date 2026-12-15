@@ -39,28 +39,26 @@ func blockKind(classes []string) int {
 	return notBlock
 }
 
-// bandTone groups band colours as they look side by side: white and paper read as one.
+// bandTone is the background colour of a band: white, paper, green or ink.
 func bandTone(classes []string) string {
-	switch {
-	case hasClass(classes, "band-green"):
-		return "green"
-	case hasClass(classes, "band-ink"):
-		return "ink"
+	for _, t := range []string{"white", "paper", "green", "ink"} {
+		if hasClass(classes, "band-"+t) {
+			return t
+		}
 	}
-	return "light"
+	return ""
 }
 
 // pola marks the bands that carry the faint batik with the class "pola".
 //
-// Neighbouring bands of the same tone form one group and are patterned together, so the
+// Neighbouring bands of the same colour form one group and are patterned together, so the
 // batik runs through them as one surface (main.js lines the pattern up across them). Two
-// neighbouring blocks of different tones are never both patterned; a page head counts as
-// patterned (its pita) and a photo block as plain. The one exception is a group of several
-// bands right below a page head: the pita already parts it from the head, and leaving a run
-// that long plain empties most of the page, so it may carry the batik. Within those rules as
-// many bands as possible are patterned, and a group of several bands goes before a single
-// band. Blocks are taken in document order, so a band that closes an article and the band
-// after the article count as neighbours, as they appear on screen.
+// neighbouring blocks of different colours are never both patterned, white and paper
+// included; a page head counts as patterned (its pita) and a photo block as plain. Within
+// those rules as many bands as possible are patterned, a group of several bands goes before
+// a single band, and on a tie the earlier block is patterned. Blocks are taken in document
+// order, so a band that closes an article and the band after the article count as
+// neighbours, as they appear on screen.
 func pola(page []byte) []byte {
 	type unit struct {
 		fixed  int   // 0 free, 1 always patterned, -1 never
@@ -101,58 +99,43 @@ func pola(page []byte) []byte {
 		}
 	}
 
-	// mayTouch reports whether two neighbouring units may both be patterned.
-	mayTouch := func(a, b unit) bool {
-		return (a.fixed == 1 && len(b.bands) > 1) || (b.fixed == 1 && len(a.bands) > 1)
-	}
-
-	// Best total weight up to unit i, with unit i plain (0) or patterned (1); -1 if impossible.
+	// best[i][p] is the most weight units i.. can still add when unit i-1 is plain (p = 0)
+	// or patterned (p = 1); -1 if no choice is allowed. Filled from the end, so the choices
+	// can then be made from the top, patterning a unit whenever that loses nothing.
 	n := len(units)
-	best := make([][2]int, n)
-	from := make([][2]int, n)
-	for i, u := range units {
-		for s := 0; s < 2; s++ {
-			best[i][s] = -1
-			if (u.fixed == 1 && s == 0) || (u.fixed == -1 && s == 1) {
-				continue
-			}
-			gain := 0
-			if s == 1 {
-				gain = u.weight
-			}
-			if i == 0 {
-				best[i][s] = gain
-				continue
-			}
-			for p := 0; p < 2; p++ {
-				if best[i-1][p] < 0 || (p == 1 && s == 1 && !mayTouch(units[i-1], u)) {
-					continue
-				}
-				if v := best[i-1][p] + gain; v > best[i][s] {
-					best[i][s], from[i][s] = v, p
+	best := make([][2]int, n+1)
+	allowed := func(i, p, s int) bool {
+		u := units[i]
+		return !(u.fixed == 1 && s == 0) && !(u.fixed == -1 && s == 1) && !(p == 1 && s == 1) && best[i+1][s] >= 0
+	}
+	for i := n - 1; i >= 0; i-- {
+		for p := 0; p < 2; p++ {
+			best[i][p] = -1
+			for s := 0; s < 2; s++ {
+				if allowed(i, p, s) {
+					if v := best[i+1][s] + s*units[i].weight; v > best[i][p] {
+						best[i][p] = v
+					}
 				}
 			}
 		}
 	}
-	if best[n-1][0] < 0 && best[n-1][1] < 0 {
+	if best[0][0] < 0 {
 		return page // two page heads in a row: nothing sensible to do
 	}
-	state := make([]int, n)
-	if best[n-1][1] > best[n-1][0] {
-		state[n-1] = 1
-	}
-	for i := n - 1; i > 0; i-- {
-		state[i-1] = from[i][state[i]]
-	}
-
 	marked := map[int]bool{}
+	prev := 0
 	for i, u := range units {
-		if state[i] == 1 {
+		s := 0
+		if allowed(i, prev, 1) && best[i+1][1]+u.weight == best[i][prev] {
+			s = 1
 			for _, b := range u.bands {
 				marked[b] = true
 			}
 		}
+		prev = s
 	}
+
 	var out []byte
 	last := 0
 	for i, m := range marks {

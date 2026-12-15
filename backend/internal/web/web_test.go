@@ -300,34 +300,28 @@ func TestSameTitle(t *testing.T) {
 }
 
 func TestPola(t *testing.T) {
-	// After a page hero the white band stays plain; after the photo the two light bands (white
-	// and paper read as one) are patterned together rather than the green band before them.
-	in := `<header class="page-hero"></header><div class="band band-white"></div><section class="image-band"></section>` +
-		`<div class="band band-green"></div><div class="band band-white"></div><div class="band band-paper"></div>` +
-		`<div class="band-head"></div><nav class="band band-ink"></nav>`
-	want := `<header class="page-hero"></header><div class="band band-white"></div><section class="image-band"></section>` +
-		`<div class="band band-green"></div><div class="band band-white pola"></div><div class="band band-paper pola"></div>` +
-		`<div class="band-head"></div><nav class="band band-ink"></nav>`
-	if got := string(pola([]byte(in))); got != want {
-		t.Errorf("pola:\n got %s\nwant %s", got, want)
-	}
-
-	// Below a page head a single band stays plain, but a run of light bands carries the batik
-	// (the pita parts it from the head) and the ink band after the run stays plain.
-	for _, c := range []struct{ in, want string }{
-		{`<header class="page-head"></header><div class="band band-white"></div><div class="band band-ink"></div>`,
-			`<header class="page-head"></header><div class="band band-white"></div><div class="band band-ink pola"></div>`},
-		{`<header class="page-head"></header><div class="band band-white"></div><div class="band band-paper"></div><div class="band band-white"></div><div class="band band-ink"></div>`,
-			`<header class="page-head"></header><div class="band band-white pola"></div><div class="band band-paper pola"></div><div class="band band-white pola"></div><div class="band band-ink"></div>`},
+	for _, c := range []struct{ name, in, want string }{
+		{"two white bands in a row are patterned together",
+			`<div class="band band-white"></div><div class="band band-white"></div><div class="band band-green"></div>`,
+			`<div class="band band-white pola"></div><div class="band band-white pola"></div><div class="band band-green"></div>`},
+		{"white and paper are different colours: never both patterned, the earlier one wins a tie",
+			`<section class="image-band"></section><div class="band band-white"></div><div class="band band-paper"></div><div class="band band-green"></div>`,
+			`<section class="image-band"></section><div class="band band-white pola"></div><div class="band band-paper"></div><div class="band band-green pola"></div>`},
+		{"a single band below a page hero stays plain",
+			`<header class="page-hero"></header><div class="band band-white"></div><div class="band-head"></div><nav class="band band-ink"></nav>`,
+			`<header class="page-hero"></header><div class="band band-white"></div><div class="band-head"></div><nav class="band band-ink pola"></nav>`},
+		{"a group of several bands goes before the single bands around it",
+			`<div class="band band-green"></div><div class="band band-white"></div><div class="band band-white"></div><div class="band band-ink"></div>`,
+			`<div class="band band-green"></div><div class="band band-white pola"></div><div class="band band-white pola"></div><div class="band band-ink"></div>`},
 	} {
 		if got := string(pola([]byte(c.in))); got != c.want {
-			t.Errorf("pola:\n got %s\nwant %s", got, c.want)
+			t.Errorf("%s:\n got %s\nwant %s", c.name, got, c.want)
 		}
 	}
 
-	// On every page: neighbouring blocks of different tones are never both patterned (but for
-	// a run of several bands right below a page head), neighbouring bands of the same tone are
-	// patterned alike, and some bands carry the batik.
+	// On every page: neighbouring blocks of different colours (white and paper included) are
+	// never both patterned, neighbouring bands of the same colour are patterned alike, and some
+	// bands carry the batik.
 	a, err := New(Options{FrontendDir: "../../../frontend", DataDir: "../../data", SiteURL: "https://example.test", Version: "test"})
 	if err != nil {
 		t.Fatal(err)
@@ -336,53 +330,38 @@ func TestPola(t *testing.T) {
 	total := 0
 	for _, p := range a.Paths() {
 		body := get(h, p).Body.String()
-		type block struct {
-			class, tone string
-			head        bool
-			patterned   bool
-		}
-		var blocks []block
+		prevPatterned, prevTone := false, ""
 		for _, m := range classAttr.FindAllStringSubmatch(body, -1) {
 			classes := strings.Fields(m[1])
 			kind := blockKind(classes)
 			if kind == notBlock {
 				continue
 			}
-			b := block{class: m[1], head: kind == headBlock, patterned: kind == headBlock || hasClass(classes, "pola")}
-			if kind == bandBlock {
-				b.tone = bandTone(classes)
-			}
-			if b.patterned && !b.head {
+			marked := hasClass(classes, "pola")
+			if marked {
 				total++
 			}
-			blocks = append(blocks, b)
-		}
-		for i := 1; i < len(blocks); i++ {
-			prev, b := blocks[i-1], blocks[i]
-			switch {
-			case b.tone != "" && b.tone == prev.tone && b.patterned != prev.patterned:
-				t.Errorf("%s: %q is patterned unlike the band of the same colour above it", p, b.class)
-			case b.tone != prev.tone && b.patterned && prev.patterned:
-				run := i+1 < len(blocks) && blocks[i+1].tone == b.tone
-				if !prev.head || !run {
-					t.Errorf("%s: %q is patterned right after another patterned block", p, b.class)
-				}
+			tone := ""
+			if kind == bandBlock {
+				tone = bandTone(classes)
 			}
+			patterned := kind == headBlock || marked
+			switch {
+			case tone != "" && tone == prevTone && patterned != prevPatterned:
+				t.Errorf("%s: %q is patterned unlike the band of the same colour above it", p, m[1])
+			case tone != prevTone && patterned && prevPatterned:
+				t.Errorf("%s: %q is patterned right after another patterned block", p, m[1])
+			}
+			prevPatterned, prevTone = patterned, tone
 		}
 	}
 	if total == 0 {
 		t.Error("no band carries the batik")
 	}
 	body := get(h, "/2026/tentang/").Body.String()
-	for _, want := range []string{`band band-white about-split is-reverse pola`, `band band-white about-split pola`} {
+	for _, want := range []string{`band band-white about-split pola`, `band band-paper pola`} {
 		if !strings.Contains(body, want) {
-			t.Errorf("tentang: the two white bands in a row should both carry the batik (%q)", want)
-		}
-	}
-	body = get(h, "/2026/tentang/personalia/").Body.String()
-	for _, want := range []string{`band people-group band-paper pola`, `band people-group band-white pola`} {
-		if !strings.Contains(body, want) {
-			t.Errorf("personalia: the light bands below the head should carry the batik (%q)", want)
+			t.Errorf("tentang: missing %q", want)
 		}
 	}
 }

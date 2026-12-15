@@ -6,6 +6,14 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.9] - 2026-12-15
+### Diperbaiki
+- Blok putih dan blok kertas yang bersebelahan tidak lagi sama-sama berpola. Sejak v0.34.7 keduanya dihitung satu warna, padahal di layar warnanya jelas berbeda, misalnya "LPPM ITERA" (putih) dan "Personalia" (kertas) di halaman Tentang. Kini putih dan kertas dihitung warna berbeda: di halaman Tentang "LPPM ITERA" polos dan "Personalia" berpola. Blok yang benar-benar sewarna, seperti "Desa Tulung Singkip" dan "Masyarakat desa", tetap berpola bersama.
+
+### Diubah
+- Pengecualian v0.34.8 untuk rangkaian blok di bawah kepala halaman dicabut, karena dasarnya salah paham. Halaman Personalia kembali seperti v0.34.6 (bagian Dosen dan blok "Tentang lainnya" berpola), halaman Mitra desa memberi pola pada daftar mitra, dan halaman produk hanya memberi pola pada blok kertas di atas.
+- Kalau dua pilihan sama banyak polanya, blok yang lebih atas yang diberi pola, seperti aturan lama sebelum v0.34.7.
+
 ## [0.34.8] - 2026-12-15
 ### Diperbaiki
 - Halaman Personalia kehilangan batik di bagian pengantar, Dosen, dan Mahasiswa sejak v0.34.7, karena ketiga blok terang itu dihitung satu kelompok dan kelompok yang menempel di kepala halaman selalu dibuat polos. Kini rangkaian beberapa blok sewarna tepat di bawah kepala halaman boleh berpola (pita sudah memisahkannya dari kepala), dan blok hitam "Tentang lainnya" sesudahnya menjadi polos. Halaman Mitra desa ikut diperbaiki dengan cara yang sama. Satu blok saja di bawah kepala halaman tetap polos, jadi halaman lain tidak berubah.
