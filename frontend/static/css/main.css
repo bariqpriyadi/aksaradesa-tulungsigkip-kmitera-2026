@@ -320,20 +320,26 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .page-head { background: var(--paper); padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem); }
 .page-head h1 { font-size: clamp(2.5rem, 1.5rem + 4vw, 4.75rem); max-width: 22ch; letter-spacing: -0.03em; }
 
-/* ---------- Pola tapis ----------
+/* ---------- Pola batik dan tapis ----------
    Pixel squares like the ITERA emblem, set as ketupat in the manner of Lampung tapis
-   (tools/pola/gen.py draws them). tapis.svg and medali.svg are masks, so their colour comes
-   from here and stays within the palette; pita.svg is a woven band in Hijau Daun and Kertas
-   that closes page heads and opens the footer. */
-:root { --pita-h: 44px; }
-.page-head, .page-hero, .band-green, .footer-main { position: relative; isolation: isolate; }
-.band-green::before, .footer-main::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--leaf);
-  -webkit-mask: url("../img/pola/tapis.svg") 0 0 / 160px 160px repeat;
-          mask: url("../img/pola/tapis.svg") 0 0 / 160px 160px repeat;
+   (tools/pola/gen.py draws them). batik.svg repeats the ITERA emblem and the Bina Desa logo in
+   ketupat frames under a siger, with circuit traces between them, faintly behind every band
+   and the footer. batik.svg and medali.svg are masks, so their colour comes from here and stays
+   within the palette; pita.svg is a woven band in Hijau Daun and Kertas that closes page heads
+   and opens the footer. */
+:root { --pita-h: 44px; --batik: 320px; }
+@media (max-width: 47.99em) { :root { --batik: 240px; } }
+.page-head, .page-hero, .band-white, .band-paper, .band-green, .band-ink, .footer-main { position: relative; isolation: isolate; }
+.band-white::before, .band-paper::before, .band-green::before, .band-ink::before, .footer-main::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--green); opacity: .05;
+  -webkit-mask: url("../img/pola/batik.svg") 50% 0 / var(--batik) var(--batik) repeat;
+          mask: url("../img/pola/batik.svg") 50% 0 / var(--batik) var(--batik) repeat;
 }
-.band-green::before { opacity: .1; }
-.footer-main::before { opacity: .05; }
+.band-paper::before { opacity: .06; }
+.band-green::before { background: var(--leaf); opacity: .09; }
+.band-ink::before, .footer-main::before { background: var(--leaf); opacity: .05; }
+.footer-main::before { opacity: .04; }
 .page-head { overflow: hidden; padding-bottom: calc(clamp(2.5rem, 5vw, 4.5rem) + var(--pita-h)); }
 .page-head::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
@@ -523,6 +529,10 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
   .is-reverse .split-media-img { order: 2; }
 }
 .split-media-img { aspect-ratio: 4 / 3; background: var(--paper); }
+/* A drawing on white (fit: contain) sits straight on the band, so the batik shows through its
+   white instead of a white box standing out from the pattern. */
+.split-media-img:has(> img.fit-contain) { background: none; }
+.split-media-img > img.fit-contain { background: none; mix-blend-mode: multiply; }
 .split-media-text p { margin-top: 1.25rem; max-width: 52ch; }
 .split-media-text .btn { margin-top: 2rem; }
 

@@ -6,6 +6,17 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.0] - 2026-12-15
+### Ditambahkan
+- Pola batik `static/img/pola/batik.svg` dengan lambang ITERA dan logo Bina Desa yang menyatu ke motif, seperti batik seragam sekolah yang mengulang lambang daerah. Ubin 320 px berisi bingkai ketupat bergaris putus yang bergantian: lambang ITERA (73 kotak membulat, digambar ulang dari logo resminya) dengan kisi kotak yang mengecil di sekelilingnya, dan logo Bina Desa yang disederhanakan jadi satu warna (matahari, panel surya, lele, ombak, cincin daun). Keduanya bermahkota siger, dengan ketupat tapis di bawahnya, dan jalur sirkuit serta titik via di antara bingkai sebagai unsur teknologi.
+- Batik dipasang samar di semua blok putih, kertas, hijau, dan hitam, serta di footer, seperti latar PPLK ITERA. Di HP ubinnya 240 px.
+
+### Diubah
+- Gambar rancangan berlatar putih (`fit: contain`) di blok split kini menyatu dengan latar batik, tidak lagi tampak sebagai kotak putih.
+
+### Dihapus
+- `static/img/pola/tapis.svg`, digantikan oleh batik.
+
 ## [0.33.0] - 2026-12-14
 ### Ditambahkan
 - Pola tapis piksel supaya bagian yang polos tidak kosong, dikembangkan dari rancangan tim (belah ketupat bergaris putus, lambang ITERA, siger) dengan acuan PPLK ITERA dan Pionir UGM. Kotak membulat seperti lambang ITERA disusun menjadi belah ketupat ala tenun tapis Lampung. Ada tiga bentuk di `static/img/pola/`, dibuat oleh `tools/pola/gen.py`:
