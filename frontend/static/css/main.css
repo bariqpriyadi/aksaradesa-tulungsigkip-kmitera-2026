@@ -327,8 +327,8 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
    and the footer. batik.svg and medali.svg are masks, so their colour comes from here and stays
    within the palette; pita.svg is a woven band in Hijau Daun and Kertas that closes page heads
    and opens the footer. */
-:root { --pita-h: 44px; --batik: 320px; }
-@media (max-width: 47.99em) { :root { --batik: 240px; } }
+:root { --pita-h: 44px; --batik: 224px; }
+@media (max-width: 47.99em) { :root { --batik: 168px; } }
 .page-head, .page-hero, .band-white, .band-paper, .band-green, .band-ink, .footer-main { position: relative; isolation: isolate; }
 .band-white::before, .band-paper::before, .band-green::before, .band-ink::before, .footer-main::before {
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;

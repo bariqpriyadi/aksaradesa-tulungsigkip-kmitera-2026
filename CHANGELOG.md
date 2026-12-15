@@ -6,6 +6,11 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.1] - 2026-12-15
+### Diubah
+- Siger di pola batik kini berupa siluet padat dengan sembilan pucuk, pita lengkung, dan lubang hias, menggantikan siger dari titik piksel yang kurang terlihat. Ukurannya juga lebih besar di kedua bingkai. Logo Bina Desa digeser sedikit ke bawah supaya sigernya tidak menabrak matahari.
+- Ubin batik diperkecil dari 320 px menjadi 224 px (di HP dari 240 px menjadi 168 px), supaya motifnya tidak terasa terlalu besar.
+
 ## [0.34.0] - 2026-12-15
 ### Ditambahkan
 - Pola batik `static/img/pola/batik.svg` dengan lambang ITERA dan logo Bina Desa yang menyatu ke motif, seperti batik seragam sekolah yang mengulang lambang daerah. Ubin 320 px berisi bingkai ketupat bergaris putus yang bergantian: lambang ITERA (73 kotak membulat, digambar ulang dari logo resminya) dengan kisi kotak yang mengecil di sekelilingnya, dan logo Bina Desa yang disederhanakan jadi satu warna (matahari, panel surya, lele, ombak, cincin daun). Keduanya bermahkota siger, dengan ketupat tapis di bawahnya, dan jalur sirkuit serta titik via di antara bingkai sebagai unsur teknologi.

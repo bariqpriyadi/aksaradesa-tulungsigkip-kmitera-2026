@@ -116,6 +116,9 @@ def itera(cx, cy):
             if abs(x) > H-19 or abs(y) > H-19: continue
             if (i, j) in emb:
                 out.append(rr(x, y, s, s*0.17)); continue
+            px, py = (x - y)/math.sqrt(2), (x + y)/math.sqrt(2)
+            sw, sb = SIGER_ITERA
+            if abs(px) < sw/2 + 6 and -R + sb - sw*0.47 - 6 < py < -R + sb + 6: continue
             d = min(max(abs(i-a), abs(j-b)) for a, b in emb)
             if d == 1: out.append(rr(x, y, p*0.34, p*0.08))
             elif d == 2 and (i+j) % 2 == 0: out.append(rr(x, y, p*0.22, p*0.05))
@@ -144,21 +147,32 @@ def bindes(cx, cy, s):
     waves = ('<path d="M38 53Q61 44 85 55" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/>'
              '<path d="M33 77Q55 85 76 73" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round"/>')
     return f'<g id="b" transform="translate({f(cx-50*s)} {f(cy-56*s)}) scale({f(s)})">{ring}{leaf}{sun}{rays}{panel}{fish}{waves}</g>'
-def siger(cx, base, w):
-    # pixel siger: nine peaks on a curved base, the middle one tallest
-    P = w/25; out = []
-    cells = set()
-    for dx in range(-12, 13):
-        lift = round(3*(dx/12)**2)
-        for t in range(2): cells.add((dx, -lift-t))
-    for k, hgt in {0: 9, 3: 8, 6: 7, 9: 5, 12: 4}.items():
-        for sg in ((1,) if k == 0 else (1, -1)):
-            lift = round(3*(k/12)**2); top = -lift-1
-            for t in range(1, hgt+1):
-                lean = sg*(1 if k >= 6 and t > hgt*0.6 else 0)
-                if t <= hgt*0.45: cells |= {(sg*k-1+lean, top-t), (sg*k+lean, top-t), (sg*k+1+lean, top-t)}
-                else: cells.add((sg*k+lean, top-t))
-    return ''.join(rr(cx+x*P, base+y*P, P*0.78, P*0.18) for x, y in sorted(cells))
+def siger_path():
+    # siger as a solid silhouette, 100 wide with its base at y=0 and the middle spire at about
+    # y=-44: a curved band and nine flame-like spires, the middle one tallest, the outer ones
+    # leaning out; a line is cut through the band and a hole through each of the middle spires
+    def top(x): return -11 - 7*(x/50)**2          # upper edge of the band
+    H = {0: 33, 1: 28, 2: 24, 3: 20, 4: 16}
+    LEAN = {0: 0, 1: 1, 2: 2.2, 3: 3.6, 4: 5.5}
+    w = 11
+    d = [f'M-50 {f(top(-50)+5)}Q0 12 50 {f(top(50)+5)}L50 {f(top(50))}']
+    for k in range(4, -5, -1):
+        xk = k*w; sg = (k > 0) - (k < 0); a = abs(k)
+        xr = min(xk + w/2, 50); xl = max(xk - w/2, -50)
+        tx = xk + sg*LEAN[a]; ty = top(xk) - H[a]
+        d.append(f'C{f(xr-0.5)} {f(top(xr)-H[a]*0.45)} {f(tx+2.2)} {f(ty+H[a]*0.42)} {f(tx)} {f(ty)}')
+        d.append(f'C{f(tx-2.2)} {f(ty+H[a]*0.42)} {f(xl+0.5)} {f(top(xl)-H[a]*0.45)} {f(xl)} {f(top(xl))}')
+    d.append('Z')
+    e = top(44) + 5
+    cut = [f'M-44 {f(e)}Q0 -1.6 44 {f(e)}L44 {f(e+1.6)}Q0 0 -44 {f(e+1.6)}Z']
+    for k in range(-2, 3):
+        xk = k*w; sg = (k > 0) - (k < 0); y = top(xk) - H[abs(k)]*0.32
+        cut.append(f'M{f(xk+sg*0.4-1.6)} {f(y)}a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0-3.2 0Z')
+    return f'<path fill-rule="evenodd" d="{"".join(d)}{"".join(cut)}"/>'
+# where the siger stands: (width, distance from the frame's top tip down to its base)
+SIGER_ITERA = (78, 86)
+SIGER_BINDES = (66, 78)
+BINDES = (1.22, 12)          # scale of the Bina Desa logo, and how far it sits below the centre
 def ketupat(cx, cy, q, d=3):
     out = []
     for dx in range(-d, d+1):
@@ -189,16 +203,16 @@ def trace(x1, y1, x2, y2):
 def tile():
     c = T/2; parts = []
     defs = (f'<defs><g id="k" transform="rotate(45)">{"".join(ketupat_frame())}</g>'
-            f'<g id="s">{siger(0, 0, 250)}</g>{bindes(0, 0, 1.38)}<g id="q">{ketupat(0, 0, 10)}</g>'
+            f'<g id="s">{siger_path()}</g>{bindes(0, BINDES[1], BINDES[0])}<g id="q">{ketupat(0, 0, 10)}</g>'
             f'<g id="j">{joint(0, 0)}</g></defs>')
     parts.append(defs)
     parts.append(itera(c, c))
-    parts.append(f'<use href="#s" transform="translate({f(c)} {f(c-R+44)}) scale(.232)"/>')
+    parts.append(f'<use href="#s" transform="translate({f(c)} {f(c-R+SIGER_ITERA[1])}) scale({SIGER_ITERA[0]/100:g})"/>')
     parts.append(f'<use href="#q" transform="translate({f(c)} {f(c+R-36)}) scale(.46)"/>')
     for x in (0, T):
         for y in (0, T):
             parts.append(f'<use href="#k" x="{x}" y="{y}"/><use href="#b" x="{x}" y="{y}"/>')
-            parts.append(f'<use href="#s" transform="translate({x} {f(y-R+44)}) scale(.208)"/>')
+            parts.append(f'<use href="#s" transform="translate({x} {f(y-R+SIGER_BINDES[1])}) scale({SIGER_BINDES[0]/100:g})"/>')
             parts.append(f'<use href="#q" transform="translate({x} {f(y+R-36)}) scale(.42)"/>')
     for (x, y) in ((c, 0), (0, c), (T, c), (c, T)):
         parts.append(f'<use href="#j" x="{f(x)}" y="{f(y)}"/>')
