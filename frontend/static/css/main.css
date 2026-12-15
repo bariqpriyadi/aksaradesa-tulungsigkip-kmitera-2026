@@ -342,26 +342,6 @@ img.fit-contain { object-fit: contain !important; background: var(--white); }
 .band-green.pola::before { background: var(--leaf); opacity: .09; }
 .band-ink.pola::before, .footer-main::before { background: var(--leaf); opacity: .05; }
 .footer-main::before { opacity: .04; }
-/* Tapis corner ornaments (siku) in the four corners of each patterned block, as in the draft. */
-:root { --sudut: 136px; --sudut-gap: 1rem; }
-@media (max-width: 47.99em) { :root { --sudut: 72px; --sudut-gap: .625rem; } }
-.pola::after, .footer-main::after {
-  content: ""; position: absolute; inset: var(--sudut-gap); z-index: -1; pointer-events: none;
-  background: var(--green); opacity: .18;
-  -webkit-mask:
-    url("../img/pola/sudut-kiri-atas.svg") left top / var(--sudut) no-repeat,
-    url("../img/pola/sudut-kanan-atas.svg") right top / var(--sudut) no-repeat,
-    url("../img/pola/sudut-kiri-bawah.svg") left bottom / var(--sudut) no-repeat,
-    url("../img/pola/sudut-kanan-bawah.svg") right bottom / var(--sudut) no-repeat;
-          mask:
-    url("../img/pola/sudut-kiri-atas.svg") left top / var(--sudut) no-repeat,
-    url("../img/pola/sudut-kanan-atas.svg") right top / var(--sudut) no-repeat,
-    url("../img/pola/sudut-kiri-bawah.svg") left bottom / var(--sudut) no-repeat,
-    url("../img/pola/sudut-kanan-bawah.svg") right bottom / var(--sudut) no-repeat;
-}
-.band-paper.pola::after { opacity: .2; }
-.band-green.pola::after { background: var(--leaf); opacity: .28; }
-.band-ink.pola::after, .footer-main::after { background: var(--leaf); opacity: .2; }
 .page-head { overflow: hidden; padding-bottom: calc(clamp(2.5rem, 5vw, 4.5rem) + var(--pita-h)); }
 .page-head::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;

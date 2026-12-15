@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.6] - 2026-12-15
+### Dihapus
+- Hiasan sudut tapis siku-siku di pojok blok berpola dan footer (v0.34.4) beserta berkas `static/img/pola/sudut-*.svg`. Pola kembali seperti v0.34.3, dengan ubin batik yang lebih kecil dari v0.34.5.
+
 ## [0.34.5] - 2026-12-15
 ### Diubah
 - Ubin batik diperkecil lagi dari 224 px menjadi 176 px (di HP dari 168 px menjadi 132 px). Hiasan sudut tetap berukuran sama.
