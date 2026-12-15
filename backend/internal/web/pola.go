@@ -55,10 +55,12 @@ func bandTone(classes []string) string {
 // Neighbouring bands of the same tone form one group and are patterned together, so the
 // batik runs through them as one surface (main.js lines the pattern up across them). Two
 // neighbouring blocks of different tones are never both patterned; a page head counts as
-// patterned (its pita) and a photo block as plain. Within those rules as many bands as
-// possible are patterned, and a group of several bands goes before a single band. Blocks
-// are taken in document order, so a band that closes an article and the band after the
-// article count as neighbours, as they appear on screen.
+// patterned (its pita) and a photo block as plain. The one exception is a group of several
+// bands right below a page head: the pita already parts it from the head, and leaving a run
+// that long plain empties most of the page, so it may carry the batik. Within those rules as
+// many bands as possible are patterned, and a group of several bands goes before a single
+// band. Blocks are taken in document order, so a band that closes an article and the band
+// after the article count as neighbours, as they appear on screen.
 func pola(page []byte) []byte {
 	type unit struct {
 		fixed  int   // 0 free, 1 always patterned, -1 never
@@ -99,6 +101,11 @@ func pola(page []byte) []byte {
 		}
 	}
 
+	// mayTouch reports whether two neighbouring units may both be patterned.
+	mayTouch := func(a, b unit) bool {
+		return (a.fixed == 1 && len(b.bands) > 1) || (b.fixed == 1 && len(a.bands) > 1)
+	}
+
 	// Best total weight up to unit i, with unit i plain (0) or patterned (1); -1 if impossible.
 	n := len(units)
 	best := make([][2]int, n)
@@ -118,7 +125,7 @@ func pola(page []byte) []byte {
 				continue
 			}
 			for p := 0; p < 2; p++ {
-				if best[i-1][p] < 0 || (p == 1 && s == 1) {
+				if best[i-1][p] < 0 || (p == 1 && s == 1 && !mayTouch(units[i-1], u)) {
 					continue
 				}
 				if v := best[i-1][p] + gain; v > best[i][s] {

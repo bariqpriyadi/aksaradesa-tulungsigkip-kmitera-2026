@@ -6,6 +6,10 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.34.8] - 2026-12-15
+### Diperbaiki
+- Halaman Personalia kehilangan batik di bagian pengantar, Dosen, dan Mahasiswa sejak v0.34.7, karena ketiga blok terang itu dihitung satu kelompok dan kelompok yang menempel di kepala halaman selalu dibuat polos. Kini rangkaian beberapa blok sewarna tepat di bawah kepala halaman boleh berpola (pita sudah memisahkannya dari kepala), dan blok hitam "Tentang lainnya" sesudahnya menjadi polos. Halaman Mitra desa ikut diperbaiki dengan cara yang sama. Satu blok saja di bawah kepala halaman tetap polos, jadi halaman lain tidak berubah.
+
 ## [0.34.7] - 2026-12-15
 ### Diubah
 - Blok bersebelahan yang warnanya sama (putih dan kertas dihitung sama) kini berpola bersama, tidak lagi yang satu berpola dan yang lain polos. Contohnya "Desa Tulung Singkip" dan "Masyarakat desa" di halaman Tentang. Dua blok bersebelahan yang warnanya berbeda tetap tidak sama-sama berpola. `internal/web/pola.go` kini memilih sebanyak mungkin blok untuk diberi pola dalam aturan itu, dengan kelompok beberapa blok didahulukan.
