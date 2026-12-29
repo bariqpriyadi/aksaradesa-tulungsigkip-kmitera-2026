@@ -6,6 +6,11 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.37.1] - 2026-12-29
+### Diperbaiki
+- Kolam bioflok di game Jelajah Desa kini empat, sesuai video lokasi. Sebelumnya masih enam dan dua di antaranya bermotif bata. Keempat kolam tersusun 2x2: kolam barat laut bermotif bata dan berada di samping spanduk, tiga lainnya berdinding jaring. Alat pakan otomatis tiap kolam menghadap simpang di tengahnya.
+- Pagar kolam dipersempit mengikuti empat kolam, jadi lahan di antara pagar barat dan kandang maggot kini berupa sawah. Spanduk, serai, sensor IoT, Bu Wati, Mang Udin, Lek Dodo, dan titik foto kolam ikut digeser. Letak kandang maggot dan rak hidroponik tetap.
+
 ## [0.37.0] - 2026-12-29
 ### Diubah
 - Area program di game Jelajah Desa disusun ulang mengikuti video lokasi:
