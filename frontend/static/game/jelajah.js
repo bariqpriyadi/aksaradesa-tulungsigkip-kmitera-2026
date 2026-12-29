@@ -171,7 +171,7 @@ const G=()=>mode==='lele'?L:mode==='pilah'?P:null;
 const POSTS=[
   {id:'kolam',name:'Kolam bioflok',x:-3.75,z:-9.3,mg:1,info:'Minigame Tangkap Lele bersama Bu Wati',npc:{name:'Bu Wati',role:'kader kolam KWT',look:'wati'}},
   {id:'sensor',name:'Sensor IoT',x:-8.6,z:-9.3,info:'Mang Udin, pengukur air kolam',npc:{name:'Mang Udin',role:'penjaga kolam',look:'udin'}},
-  {id:'hidro',name:'Rak hidroponik',x:12.2,z:-9,info:'Pak Haris, sayur tanpa tanah',npc:{name:'Pak Haris',role:'petani hidroponik',look:'haris'}},
+  {id:'hidro',name:'Rak hidroponik',x:7.85,z:-12.8,mx:8.2,mz:-10.6,info:'Pak Haris, sayur tanpa tanah',npc:{name:'Pak Haris',role:'petani hidroponik',look:'haris'}},
   {id:'maggot',name:'Kandang maggot',x:-20.6,z:-5.2,mg:1,info:'Minigame Pilah Sampah zero waste bersama Mbak Rina',npc:{name:'Mbak Rina',role:'Karang Taruna, kandang maggot',look:'rina'}},
   {id:'surya',name:'Panel surya',x:16,z:4.8,info:'Pak Joko, listrik dari matahari',npc:{name:'Pak Joko',role:'teknisi desa',look:'joko'}},
   {id:'dapur',name:'Dapur KWT',x:27,z:12.4,info:'Bu Siti, olahan lele',npc:{name:'Bu Siti',role:'anggota KWT',look:'siti'}},
@@ -274,7 +274,7 @@ const QUEST=[
   {to:['dodo'],ev:'lele',title:'Bantu Lek Dodo panen lele',where:'tepi kolam bioflok'},
   {to:['maggot'],ev:'pilah',title:'Bantu Mbak Rina pilah sampah',where:'kandang maggot'},
   {to:['sensor'],ev:'talk',title:'Cek air kolam dengan Mang Udin',where:'sensor IoT di kolam'},
-  {to:['hidro'],ev:'talk',title:'Ikuti air kolam ke hidroponik',where:'rak Pak Haris'},
+  {to:['hidro'],ev:'talk',title:'Ikuti air kolam ke hidroponik',where:'rak di pojok timur kolam'},
   {to:['surya'],ev:'talk',title:'Tanya Pak Joko soal listrik',where:'panel surya'},
   {to:['dapur'],ev:'talk',title:'Mampir ke dapur KWT Bu Siti',where:'dapur KWT'},
   {to:['lapak','kopdes'],ev:'jual',title:'Jual lele tanpa plastik',where:'lapak desa atau Kopdes'},
@@ -388,7 +388,7 @@ function questLines(t){
       [1,'Siap, Mbak. Saya bantu pilah.'],[0,'Kalau bingung, baca mading di sebelah kandang. Ayo mulai!']];
     case 'sensor':return [[0,'Pakan sudah aman, sekarang airnya. Kotak putih ini mengukur pH, suhu, dan oksigen kolam.'],
       [0,'Air kolam lele penuh kotoran ikan. Kalau dibuang ke selokan, jadi limbah.'],[1,'Terus airnya dibawa ke mana, Mang?'],
-      [0,'Dialirkan ke rak hidroponik Pak Haris di sebelah timur. Kotoran lele jadi pupuk sayur. Lihat sendiri ke sana.']];
+      [0,'Dialirkan ke rak hidroponik Pak Haris di pojok timur kolam, dekat gubuk biru. Kotoran lele jadi pupuk sayur. Lihat sendiri ke sana.']];
     case 'hidro':return [[0,'Ini dia air dari kolam lele. Mengalir di pipa, akar sayur menyerap nutriennya.'],
       [0,'Airnya kembali ke kolam lebih bersih. Tidak ada yang terbuang.'],[1,'Pompanya pakai listrik apa, Pak?'],
       [0,'Listrik matahari! Tanya Pak Joko di panel surya, di sebelah selatan.']];
@@ -422,7 +422,7 @@ function talkLines(t){
   switch(t.id){
     case 'kolam':return [[0,'Eh, mampir juga. Ini kolam bioflok KWT, lebarnya tiga meter. Lelenya banyak yang siap panen.'],[0,'Dulu pakan ditabur kira-kira. Sekarang dijadwal alat, targetnya 1,2 kilo pakan untuk sekilo lele.'],[1,'Boleh saya bantu panen, Bu?'],[0,'Boleh. Serok yang besar saja waktu naik ambil napas. Yang kecil biarkan tumbuh.']].concat(store.pakan>=PAKAN?[[0,'Wah, kamu bawa pakan maggot. Lelenya jadi besar-besar.']]:[]);
     case 'maggot':return [[0,'Sampah dari dapur KWT dan warung baru datang. Bantu pilah, ya?'],[1,'Dipilah ke mana saja, Mbak?'],[0,'Sisa makanan buat maggot BSF. Botol, kaleng, dan kardus ke bank sampah. Sachet dan styrofoam ke residu.'],[0,'Sekitar dua minggu, maggotnya dipanen jadi pakan lele. Bekasnya jadi kompos.']];
-    case 'lapak':return store.lele>0?[[0,'Pas sekali, ada pembeli menunggu lele segar.'],[0,'Ingat, lapak kita sedang belajar jualan tanpa kantong plastik.']]:[[0,'Lapak lagi sepi, lelenya habis.'],[1,'Lelenya dari mana, Mas?'],[0,'Dari kolam Bu Wati di balik pagar bambu. Tangkap dulu, nanti bawa ke sini.']];
+    case 'lapak':return store.lele>0?[[0,'Pas sekali, ada pembeli menunggu lele segar.'],[0,'Ingat, lapak kita sedang belajar jualan tanpa kantong plastik.']]:[[0,'Lapak lagi sepi, lelenya habis.'],[1,'Lelenya dari mana, Mas?'],[0,'Dari kolam Bu Wati di belakang warung. Tangkap dulu, nanti bawa ke sini.']];
     case 'dapur':return [[0,'Ibu-ibu KWT sedang belajar membuat abon, nugget, dan keripik lele.'],[1,'Boleh ikut masak, Bu?'],[0,'Nanti, ya. Kukus, suwir, dan sangrai semua ikut irama. Dapurnya masih kami siapkan.']];
     case 'hidro':return [[0,'Sayur di pipa ini tumbuh tanpa tanah. Airnya dialirkan dari kolam lele, sudah membawa nutrien.'],[1,'Kalau airnya berhenti, Pak?'],[0,'Ya layu. Nanti kamu yang jaga keran dan tambah nutrisi kalau kurang. Raknya masih dirakit.']];
     case 'sensor':return [[0,'Kotak putih ini mengukur pH, suhu, dan oksigen air kolam.'],[0,'Kalau angkanya keluar batas, alarm berbunyi. Nanti kamu bantu memilih tindakannya.'],[1,'Siap, Mang!']];
@@ -839,6 +839,30 @@ function portrait(c,o){
 /* Dunia jelajah: denah sementara area program */
 /* Logo ITERA dan Bina Desa, 48 px, untuk spanduk */
 const LOGO={itera:'data:image/png;base64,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',bina:'data:image/png;base64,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'};
+/* Kolam bioflok seperti di lokasi: dinding jaring besi hitam dengan tali putih zig-zag, atau terpal bermotif bata oranye.
+   Bibirnya terpal biru yang dilipat keluar, sisi dalamnya terpal biru, alasnya cincin beton. Dipakai di desa dan di minigame lele */
+const PONDTEX={};
+function pondTex(k){
+  if(PONDTEX[k])return PONDTEX[k];
+  const c=document.createElement('canvas');c.width=32;c.height=16;const g=c.getContext('2d');
+  if(k==='bata'){g.fillStyle='#e4d5c2';g.fillRect(0,0,32,16);
+    for(let y=0;y<4;y++)for(let x=0;x<8;x++){g.fillStyle=(x*5+y*3)%7?'#c65b3b':'#a84a30';g.fillRect(x*4+1,y*4,3,3)}}
+  else{g.fillStyle='#262b2f';g.fillRect(0,0,32,16);g.fillStyle='#41484d';
+    for(let x=0;x<32;x+=4)g.fillRect(x,0,1,16);for(let y=2;y<16;y+=4)g.fillRect(0,y,32,1);
+    g.fillStyle='#e8e4da';for(let x=0;x<32;x++)g.fillRect(x,4+Math.round(Math.abs((x+8)%16-8)*5/8),1,1)}
+  const t=new T3.CanvasTexture(c);t.magFilter=T3.NearestFilter;t.minFilter=T3.NearestFilter;t.wrapS=t.wrapT=T3.RepeatWrapping;
+  return PONDTEX[k]=t;
+}
+function pondBody(mesh,r,h,k){
+  const g=new T3.Group(),n=16,t=pondTex(k).clone();t.needsUpdate=true;t.repeat.set(Math.round(r*5.6),k==='bata'?2:1);
+  const w=new T3.Mesh(new T3.CylinderGeometry(r,r,h,n,1,true),new T3.MeshPhongMaterial({map:t,flatShading:true,shininess:0,specular:0}));
+  w.position.y=h/2;w.castShadow=w.receiveShadow=true;g.add(w);
+  g.add(mesh(new T3.CylinderGeometry(r-.02,r-.02,h,n,1,true),0x2f69a8,0,h/2,0,{side:T3.BackSide}));
+  g.add(mesh(new T3.CylinderGeometry(r+.04,r+.04,.26,n,1,true),0x2a5fb0,0,h-.13,0));
+  const rim=mesh(new T3.TorusGeometry(r+.01,.05,4,n),0x2a5fb0,0,h,0);rim.rotation.x=Math.PI/2;g.add(rim);
+  g.add(mesh(new T3.CylinderGeometry(r+.2,r+.24,.12,n),0xb8b4a8,0,.06,0));
+  return g;
+}
 function buildWorld(){
   const {rnd,mat,mesh,box}=kit(29);
   const scene=new T3.Scene(),SKY=0xd3e4c4;scene.background=new T3.Color(SKY);scene.fog=new T3.Fog(SKY,30,66);
@@ -860,8 +884,8 @@ function buildWorld(){
   /* Denah untuk minimap: [x, z, lebar, dalam, warna] */
   const MAP=[],mr=(x0,z0,x1,z1,c)=>MAP.push([Math.min(x0,x1),Math.min(z0,z1),Math.abs(x1-x0),Math.abs(z1-z0),c]);
   const occ=[],oc=m=>{occ.push(m);return m};
-  mr(-100,20,170,26,'#5d5f5c');mr(50,-10,54,17.7,'#a9a69c');mr(-16,12,18,18.4,'#a58660');mr(-4.6,-1,-1.4,18,'#9a7b55');mr(-16,-18,10,-1,'#8d6f4c');
-  mr(11.7,-13.75,20.7,-4.25,'#957552');mr(-25,-14.5,-17,-5.5,'#957552');mr(3,9,19,14,'#dedad0');mr(23,4.5,31,9.5,'#dedad0');mr(22.8,9.5,31.2,13.8,'#a58660');mr(29.8,13.8,32.2,17.7,'#a58660');mr(-2,10.5,1.5,13.5,'#8a6a45');
+  mr(-16,-26.6,10,-18.6,'#7fa850');mr(-100,20,170,26,'#5d5f5c');mr(50,-10,54,17.7,'#a9a69c');mr(-16,12,18,18.4,'#a58660');mr(-4.6,-1,-1.4,18,'#9a7b55');mr(-16,-18,10,-1,'#8d6f4c');
+  mr(-10.2,.8,-5.3,8.5,'#93b85a');mr(-7.4,8.5,-5.3,15.6,'#93b85a');mr(-25,-14.5,-17,-5.5,'#957552');mr(3,9,19,14,'#dedad0');mr(23,4.5,31,9.5,'#dedad0');mr(22.8,9.5,31.2,13.8,'#a58660');mr(29.8,13.8,32.2,17.7,'#a58660');mr(-2,10.5,1.5,13.5,'#8a6a45');
   const flat=(w,d,c,x,z,y)=>{const m=mesh(box(w,.02,d),c,x,y||.01,z);m.castShadow=false;return add(m)};
   const O=new T3.Object3D(),CO=new T3.Color();
   function inst(geo,color,list,shadow){
@@ -887,7 +911,6 @@ function buildWorld(){
   flat(3.2,19,0x9a7b55,-3,8.5,.012);
   flat(34,6.4,0xa58660,1,15.2,.015);
   flat(27,18,0x8d6f4c,-3,-9.5,.012);
-  flat(9,9.5,0x957552,16.2,-9,.012);
   flat(8,9,0x957552,-21,-10,.012);
   /* Jalan desa memanjang ke timur sampai kantor desa, simpang, dan gapura */
   flat(270,6,0x5d5f5c,35,23,.03);
@@ -933,12 +956,12 @@ function buildWorld(){
   add(mesh(box(.5,1.4,.5),0x8f8a80,29.4,4,6.1));B(23,4.5,31,9.6);
   flat(8.4,4.2,0xa58660,27,11.7,.015);flat(2.4,4.1,0xa58660,31,15.75,.015);
 
-  /* Pagar bambu dan paranet di sekeliling kolam */
+  /* Pagar bambu di utara, barat, dan timur kolam, paranet di atasnya. Sisi selatan yang menghadap warung terbuka, hanya tiang paranet */
   const bamboo=tex(16,4,g=>{for(let x=0;x<16;x++){g.fillStyle=x%4===3?'#a58a52':x%2?'#c8ad72':'#d4ba80';g.fillRect(x,0,1,4)}});
   const fence=(x0,z0,x1,z1)=>{const len=Math.hypot(x1-x0,z1-z0),t=bamboo.clone();t.needsUpdate=true;t.repeat.set(len*1.5,1);
     const m=new T3.Mesh(box(len,1.8,.1),new T3.MeshPhongMaterial({map:t,flatShading:true,shininess:0,specular:0}));
     m.position.set((x0+x1)/2,.9,(z0+z1)/2);m.rotation.y=-Math.atan2(z1-z0,x1-x0);m.castShadow=m.receiveShadow=true;add(m);oc(m);B(x0-.15,z0-.15,x1+.15,z1+.15);mr(x0-.25,z0-.25,x1+.25,z1+.25,'#cdb27a')};
-  fence(-16,-18,10,-18);fence(-16,-18,-16,-1);fence(10,-18,10,-1);fence(-16,-1,-5,-1);fence(-1,-1,10,-1);
+  fence(-16,-18,10,-18);fence(-16,-18,-16,-1);fence(10,-18,10,-1);
   const poles=[];for(const x of [-16,-8,-3,2,10])for(const z of [-18,-9.5,-1])poles.push([x,1.9,z]);
   inst(new T3.CylinderGeometry(.07,.07,3.8,5),0x7d837f,poles);
   const netMat=new T3.MeshBasicMaterial({color:0x1b211e,transparent:true,opacity:.45,depthWrite:false,side:T3.DoubleSide});
@@ -955,35 +978,59 @@ function buildWorld(){
   drawBanner();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(drawBanner);
   add(new T3.Mesh(new T3.PlaneGeometry(4,1),new T3.MeshBasicMaterial({map:banner}))).position.set(-3,1.25,-17.93);
 
-  /* Deretan kolam bioflok */
-  const ponds=[[-12,-13.5],[-6.5,-13.5],[-1,-13.5],[4.5,-13.5],[-12,-6],[4.5,-6.5]],PR=2.1;
-  const rings=[],legs=[];
-  for(const [x,z] of ponds){
-    add(mesh(new T3.CylinderGeometry(PR,PR,1.05,14,1,true),0x2f69a8,x,.525,z,{side:T3.DoubleSide}));
+  /* Deretan kolam bioflok: dua bermotif bata, sisanya jaring besi hitam. Tiap kolam punya alat pakan otomatis di tiang kayu
+     (kotak hitam berselubung terpal, corongnya ke air), buih aerator, dan tali putih melintang */
+  const ponds=[[-12,-13.5],[-6.5,-13.5],[-1,-13.5],[4.5,-13.5],[-12,-6],[4.5,-6.5]],PR=2.1,BATA=[1,4];
+  const FEED=[[1.63,1.63],[1.63,1.63],[1.63,1.63],[1.63,1.63],[1.63,-1.63],[-1.63,-1.63]];
+  const foamM=new T3.MeshBasicMaterial({color:0xeef3ee,transparent:true,opacity:.5,depthWrite:false}),ropes=[];
+  ponds.forEach(([x,z],i)=>{
+    const g=pondBody(mesh,PR,1.05,BATA.includes(i)?'bata':'jaring');g.position.set(x,0,z);add(g);
     const w=add(new T3.Mesh(new T3.CircleGeometry(PR*.98,14).rotateX(-Math.PI/2),new T3.MeshPhongMaterial({color:0x6b7a3e,flatShading:true,shininess:30,specular:0x3a4a2a})));w.position.set(x,.88,z);w.receiveShadow=true;
-    for(const y of [1.05,.52,.06])rings.push([x,y,z,Math.PI/2]);
-    for(let i=0;i<6;i++){const a=i/6*Math.PI*2;legs.push([x+Math.cos(a)*(PR+.05),.525,z+Math.sin(a)*(PR+.05)])}
-    C(x,z,PR+.25);
-  }
-  inst(new T3.TorusGeometry(PR+.03,.045,4,14),0x8d9592,rings);
-  inst(box(.07,1.05,.07),0x6f7775,legs);
+    const fm=add(new T3.Mesh(new T3.CircleGeometry(.48,9).rotateX(-Math.PI/2),foamM));fm.position.set(x-.4,.895,z+.3);
+    ropes.push([x,1.08,z,0,.5+i*.9,0]);
+    const [dx,dz]=FEED[i],fg=new T3.Group();fg.position.set(x+dx,0,z+dz);fg.rotation.y=Math.atan2(-dx,-dz);
+    fg.add(mesh(box(.12,1.55,.12),0x6b4a2b,0,.78,0));fg.add(mesh(box(.4,.34,.34),0x2b2f2c,0,1.6,.06));fg.add(mesh(box(.5,.05,.44),0x4a4f4c,0,1.8,.06));
+    const ch=mesh(box(.08,.08,.4),0x1d201e,0,1.45,.35);ch.rotation.x=.35;fg.add(ch);add(fg);
+    C(x,z,PR+.25);C(x+dx,z+dz,.16);
+  });
+  inst(box(2*PR+.1,.025,.025),0xf0eee6,ropes,false);
   /* Sensor IoT di tiang */
   add(mesh(new T3.CylinderGeometry(.05,.05,1.8,5),0x8d9592,-6.5,.9,-10.9));add(mesh(box(.5,.6,.25),0xe8e4da,-6.5,1.5,-10.9));
   add(mesh(box(.04,.5,.04),0x2b2f2c,-6.35,2.05,-10.9));
   const ledM=new T3.MeshBasicMaterial({color:0xB9DB8F});const ledB=add(new T3.Mesh(box(.08,.08,.04),ledM));ledB.position.set(-6.6,1.6,-10.76);
   C(-6.5,-10.9,.35);
 
-  /* Rak hidroponik NFT */
-  const pipes=[],plants=[],rack=[];
-  for(const x of [14,16.5,19]){
-    for(const [dx,y] of [[-.35,.7],[.35,.7],[-.2,1.1],[.2,1.1]]){pipes.push([x+dx,y,-9,Math.PI/2]);for(let i=0;i<8;i++)plants.push([x+dx,y+.14,-11.6+i*.75,rnd(),rnd(),0,.9+rnd()*.5,null,null,[0x5fa046,0x6fb34e,0x4c8a32][i%3]])}
-    for(const z of [-12,-9,-6]){rack.push([x-.42,.55,z,0,0,.25]);rack.push([x+.42,.55,z,0,0,-.25])}
-    B(x-.6,-12.2,x+.6,-5.8);
-  }
-  inst(new T3.CylinderGeometry(.09,.09,6,6),0xf0eee6,pipes);
-  inst(new T3.IcosahedronGeometry(.16,0),0xffffff,plants);
-  inst(box(.08,1.2,.08),0x8a8f8c,rack);
-  add(mesh(new T3.CylinderGeometry(.6,.6,1.3,8),0x2a5fa8,20.8,.65,-5));C(20.8,-5,.7);
+  /* Sudut timur di dalam pagar, urut dari utara seperti di lokasi: gubuk terpal biru beratap seng putih dengan bak beton di depannya,
+     rak hidroponik NFT berangka besi putih beratap bening, lalu bale bambu. Talang PVC putih tergeletak dan bersandar di bale.
+     Rak lama di luar pagar timur memanggil rnd() 288 kali; tetap dipanggil supaya letak pohon tidak bergeser */
+  for(let i=0;i<288;i++)rnd();
+  const rk=kit(53).rnd;
+  {const x0=8.1,x1=9.8,z0=-17.7,z1=-15.1,cx=(x0+x1)/2,cz=(z0+z1)/2;
+   for(const [x,h] of [[x0+.04,1.8],[x1-.04,2.15]])for(const z of [z0+.04,z1-.04])add(mesh(box(.06,h,.06),0xd2d4ce,x,h/2,z));
+   add(mesh(box(.04,1.95,z1-z0),0x2f62c8,x1-.06,.98,cz));
+   for(const z of [z0+.05,z1-.05])add(mesh(box(x1-x0-.1,1.8,.04),0x2f62c8,cx,.9,z));
+   add(mesh(box(.04,.85,z1-z0-.1),0x283f86,x0+.06,.43,cz));
+   add(mesh(box(1.3,.05,z1-z0-.3),0x9c7a4f,cx+.1,.85,cz));add(mesh(box(.45,.18,.6),0x1d201e,cx+.2,.97,cz-.3));
+   const rf=add(mesh(box(x1-x0+.5,.04,z1-z0+.4),0xdfe2dc,cx-.05,2.02,cz));rf.rotation.z=.2;
+   B(x0,z0,x1,z1);mr(x0,z0,x1,z1,'#2f62c8')}
+  {const x0=5.8,x1=7.6,z0=-17.55,z1=-16.35,h=.5,t=.14;
+   for(const z of [z0+t/2,z1-t/2])add(mesh(box(x1-x0,h,t),0x8f918c,(x0+x1)/2,h/2,z));
+   for(const x of [x0+t/2,x1-t/2])add(mesh(box(t,h,z1-z0-2*t),0x8f918c,x,h/2,(z0+z1)/2));
+   flat(x1-x0-2*t,z1-z0-2*t,0x34423a,(x0+x1)/2,(z0+z1)/2,.38);
+   const pp=add(mesh(new T3.CylinderGeometry(.05,.05,.5,6),0xf0eee6,x1-.35,.45,z0+.3));pp.rotation.z=Math.PI/2;
+   for(const z of [-15.75,-15.5])add(mesh(box(2,.08,.16),0xf0eee6,6.9,.05,z));
+   B(x0,z0,x1,z1);mr(x0,z0,x1,z1,'#8f918c')}
+  {const x0=8.85,x1=9.75,z0=-14.3,z1=-11.7,cz=(z0+z1)/2,L=z1-z0,veg=[];
+   for(const x of [x0+.03,x1-.03]){for(const z of [z0+.03,z1-.03])add(mesh(box(.05,1.9,.05),0xc9ccc6,x,.95,z));add(mesh(box(.05,.05,L),0xc9ccc6,x,.8,cz))}
+   for(const x of [9.02,9.3,9.58]){add(mesh(box(.13,.09,L+.1),0xf0eee6,x,.86,cz));for(let z=z0+.2;z<z1-.1;z+=.33)if(rk()<.55)veg.push([x,.97,z,rk(),rk(),0,.8+rk()*.5,null,null,rk()<.5?0x5fa046:0x6fb34e])}
+   inst(new T3.IcosahedronGeometry(.13,0),0xffffff,veg);
+   const rf=add(mesh(box(1.2,.03,L+.3),0xe6ebe4,(x0+x1)/2,1.92,cz,{transparent:true,opacity:.8}));rf.rotation.z=.08;
+   B(x0,z0,x1,z1);mr(x0,z0,x1,z1,'#d8dcd6')}
+  {const x0=9,x1=9.8,z0=-10.9,z1=-8.9,cz=(z0+z1)/2;
+   add(mesh(box(x1-x0,.08,z1-z0),0xcdb27a,(x0+x1)/2,.46,cz));add(mesh(box(.06,.42,z1-z0),0xc2a56a,x1-.04,.72,cz));
+   for(const x of [x0+.06,x1-.06])for(const z of [z0+.06,z1-.06])add(mesh(box(.07,.46,.07),0xa88a52,x,.23,z));
+   const tl=add(mesh(box(.05,1.6,.17),0xf0eee6,x0,.62,cz+.45));tl.rotation.z=-.675;
+   B(x0,z0,x1,z1);mr(x0,z0,x1,z1,'#cdb27a')}
 
   /* Kandang maggot BSF */
   add(mesh(box(6.2,.12,5.2),0x8d918c,-21,2.3,-10));
@@ -1030,6 +1077,29 @@ function buildWorld(){
   for(const [x,z,h] of [[14.6,1.3,1.1],[17.4,1.3,1.1],[14.6,2.7,1.7],[17.4,2.7,1.7]])add(mesh(box(.1,h,.1),0xb0b5b2,x,h/2,z));
   add(mesh(box(.7,.9,.45),0xd9d6cc,18.6,.45,2.4));B(14.4,1,17.7,3);B(18.2,2.1,19,2.7);
 
+  /* Halaman belakang warung, seperti di lokasi. Gudang kayu menempel di dinding belakang warung dan menghadap kolam:
+     dinding bilah bambu, atap seng miring, karung putih di dalam, drum berkarat di sudutnya */
+  {const x0=3.6,x1=8.4,z0=6.5,z1=9,sl=[];
+   for(const x of [x0+.05,(x0+x1)/2,x1-.05])add(mesh(box(.1,2,.1),0x7a5a3a,x,1,z0+.05));
+   for(let x=x0+.1;x<x1-.05;x+=.16)if(x<5.3||x>6.3)sl.push([x,.95,z0+.06]);
+   for(let z=z0+.15;z<z1-.05;z+=.16)sl.push([x0+.06,.95,z,0,Math.PI/2,0]);
+   inst(box(.08,1.7,.025),0xb9ad92,sl);
+   const rf=add(mesh(box(x1-x0+.5,.05,z1-z0+.5),0x8a8c86,(x0+x1)/2,2.25,(z0+z1)/2-.15));rf.rotation.x=-.19;
+   for(const [x,z,k] of [[4.3,8.3,1],[4.95,8.4,.9],[4.5,7.6,.85]])add(mesh(new T3.IcosahedronGeometry(.34,0),0xe8e6de,x,.3*k,z)).scale.setScalar(k);
+   add(mesh(new T3.CylinderGeometry(.3,.3,.9,8),0x8a4a2a,x1+.4,.45,z0-.1));
+   B(x0,z0,x1,z1);C(x1+.4,z0-.1,.35);mr(x0,z0,x1,z1,'#8a6a45')}
+  /* Kandang kayu kecil berkaki di sisi barat warung, pasir bangunan, dan tumpukan bata merah dekat pohon */
+  {const g=new T3.Group();g.position.set(2.25,0,8);
+   for(const [dx,dz] of [[-.38,-.28],[.38,-.28],[-.38,.28],[.38,.28]])g.add(mesh(box(.07,.4,.07),0x6b4a2b,dx,.2,dz));
+   g.add(mesh(box(.9,.6,.7),0x9c6a3a,0,.7,0));g.add(mesh(box(.5,.4,.02),0x3a3328,0,.7,.36));
+   const r=mesh(box(1.05,.05,.9),0x8a4a2a,0,1.06,0);r.rotation.x=.18;g.add(r);add(g);
+   B(1.8,7.65,2.7,8.35);mr(1.8,7.65,2.7,8.35,'#9c6a3a')}
+  {const s=add(mesh(new T3.ConeGeometry(1.15,.75,8),0xd6c193,.4,.37,5.6));s.castShadow=false;C(.4,5.6,.85);mr(-.4,4.8,1.2,6.4,'#d6c193')}
+  {const brT=tex(8,8,g=>{g.fillStyle='#ad573b';g.fillRect(0,0,8,8);g.fillStyle='#7f3f2b';for(let y=1;y<8;y+=2)g.fillRect(0,y,8,1);for(let y=0;y<8;y+=2)g.fillRect(y%4?1:5,y,1,1)});brT.repeat.set(2,2);
+   const bm=new T3.MeshPhongMaterial({map:brT,flatShading:true,shininess:0,specular:0});
+   for(const [x,y,w,h] of [[1.6,.4,.95,.8],[1.45,.93,.55,.26]]){const m=new T3.Mesh(box(w,h,.55),bm);m.position.set(x,y,2.4);m.castShadow=m.receiveShadow=true;add(m)}
+   B(1.12,2.12,2.08,2.68);mr(1.12,2.12,2.08,2.68,'#ad573b')}
+
   /* Pepohonan, singkong, rumput: semuanya instanced supaya ringan */
   const clear=[[-19,-20,13,1.5],[1,7,22,17],[-4,9,3,17.5],[-23,6.5,-11,16],[11,-15,22.5,-3],[-26,-15,-15,1.5],[13,-1,20,7],[-7,-2,1,18],[-36,17,40,27],[-9,2,-5,7],[-11,3,-5,17]];
   const inClear=(x,z)=>clear.some(([a,b,c,d])=>x>a&&x<c&&z>b&&z<d);
@@ -1042,7 +1112,7 @@ function buildWorld(){
   const trunk=[],crown=[],bt=[],bl=[],pt2=[],pl=[],cas=[],tuft=[];
   /* lapangan desa, sosialisasi KKN, masjid, rumah KWT, SMP, simpang, lapangan bola, posko KKN, dan ujung barat jalan:
      pohonnya dibuang setelah ditanam, jadi urutan acak pohon lain tetap */
-  const cut=[[-47,17,-35,27.6],[-47,25.9,130,27.9],[-31.5,25.5,-17,39.5],[-3,25,27,38],[24.5,25,35,36.5],[34.5,25,47,36.5],[45.5,25,66,43],[-30.5,-1.5,-10.8,17.5],[21.5,2.5,34.5,17.5],[33,7,50.5,17.5],[87.8,-21,94.2,19.5],[64.5,26,93.5,37.8]],inCut=(x,z)=>cut.some(([a,b,c,d])=>x>a&&x<c&&z>b&&z<d);
+  const cut=[[-47,17,-35,27.6],[-47,25.9,130,27.9],[-31.5,25.5,-17,39.5],[-3,25,27,38],[24.5,25,35,36.5],[34.5,25,47,36.5],[45.5,25,66,43],[-30.5,-1.5,-10.8,17.5],[21.5,2.5,34.5,17.5],[33,7,50.5,17.5],[87.8,-21,94.2,19.5],[64.5,26,93.5,37.8],[.5,-.8,10.8,9.2],[-17,-27.5,11,-18.3]],inCut=(x,z)=>cut.some(([a,b,c,d])=>x>a&&x<c&&z>b&&z<d);
   const lens=()=>[trunk.length,crown.length,bt.length,bl.length,pt2.length,pl.length],cutBack=n0=>[trunk,crown,bt,bl,pt2,pl].forEach((a,j)=>{a.length=n0[j]});
   const plant=(x,z,i,R)=>{
     const k=R(),s=.8+R()*.8,col=[0x3f7a35,0x4a8a3c,0x356b2e,0x5a9440][i%4];
@@ -1063,6 +1133,9 @@ function buildWorld(){
   }
   /* bekas lahan SMP di utara jalan: beberapa pohon di belakang dua rumah warga (acak sendiri, pohon lain tidak bergeser) */
   {const rT=kit(91).rnd;[[35.5,3.5],[40.5,1.5],[44.5,4.5],[48,1],[37.5,-3],[43,-4.5],[47.5,-6.5]].forEach(([x,z],i)=>{const s=plant(x,z,i,rT);C(x,z,.45*s)})}
+  /* halaman belakang warung: satu pohon di dekat tumpukan bata. Bekas lahan rak hidroponik di timur pagar kolam: pohon dan pisang (acak sendiri) */
+  {const rY=kit(67).rnd;trunk.push([2.9,.85,1.4,0,0,0,1.3]);crown.push([2.9,2.28,1.4,rY(),rY(),rY(),1.6,null,null,0x3f7a35]);C(2.9,1.4,.5);
+   [[12.6,-13.2],[15.6,-11],[18.8,-13.4],[13.2,-6.6],[16.8,-7.6],[20.6,-9.6],[19.4,-5.2]].forEach(([x,z],i)=>{const s=plant(x,z,i,rY);C(x,z,.45*s)})}
   const treeXZ=[...trunk,...bt,...pt2].map(t=>[t[0],t[2]]);
   inst(new T3.CylinderGeometry(.12,.17,1.3,5),0x6b4a2b,trunk);
   inst(new T3.IcosahedronGeometry(.9,0),0xffffff,crown);
@@ -1072,14 +1145,26 @@ function buildWorld(){
   inst(box(1.9,.04,.3).translate(.9,0,0),0xffffff,pl);
   for(let i=0;i<190;i++){const x=i<110?-10+rnd()*4.6:-34+rnd()*10,z=i<110?3+rnd()*13:rnd()*16;if(inClear(x,z)&&i>=110)continue;cas.push([x,.55+rnd()*.25,z,rnd(),rnd(),0,.7+rnd()*.5,.55,null,rnd()<.5?0x4f9a3e:0x3f8a35])}
   /* Semak dan rumput disaring sesudah ditanam (urutan acak tetap): tidak tumbuh di masjid, rumah KWT, SMP, jalan simpang, dan lapangan bola */
-  const bare=[[-29.5,-.5,-12.4,13],[-18.4,10,-12.6,18],[-12.6,8.5,-7.4,15.6],[22.5,4,31.5,13.8],[33,7.5,50,14.6],[45.5,26,66,43],[88.4,-20,93.6,19],[65,26,93,37]];
+  const bare=[[-29.5,-.5,-12.4,13],[-18.4,10,-12.6,18],[-12.6,8.5,-7.4,15.6],[22.5,4,31.5,13.8],[33,7.5,50,14.6],[45.5,26,66,43],[88.4,-20,93.6,19],[65,26,93,37],[-17,-27.5,11,-18.3]];
   const tumbuh=t=>!bare.some(([a,b,c,d])=>t[0]>a&&t[0]<c&&t[2]>b&&t[2]<d),saring=a=>{const k=a.filter(tumbuh);a.length=0;a.push(...k)};
+  {const k=cas.filter(t=>!(t[0]>-10.6&&t[0]<-5&&t[2]>2.5&&t[2]<16.5));cas.length=0;cas.push(...k)}
   saring(cas);
   inst(new T3.OctahedronGeometry(.5,0),0xffffff,cas);
   for(let i=0;i<420;i++){const x=rnd()*70-35,z=rnd()*44-24;if(inClear(x,z))continue;tuft.push([x,.15,z,0,rnd()*3,0,1,.8+rnd(),1,rnd()<.5?0x4c8a32:0x6fa04a])}
   for(let i=0;i<300;i++){const x=34+rE()*64,z=rE()*32-4;if(inEC(x,z))continue;tuft.push([x,.15,z,0,rE()*3,0,1,.8+rE(),1,rE()<.5?0x4c8a32:0x6fa04a])}
   saring(tuft);
   inst(new T3.ConeGeometry(.09,.36,3),0xffffff,tuft,false);
+  /* Serai: barisan di kebun barat jalan setapak (dulu singkong), seperti di samping halaman belakang warung, dan rumpun di depan spanduk kolam */
+  {const bl=[],clump=(x,z)=>{const a0=rk()*6.3;for(let j=0;j<5;j++)bl.push([x,.02,z,0,a0+j*1.26,.22+rk()*.2,1,.8+rk()*.5,1,[0x9cc25a,0x8bb34c,0xadc96c][j%3]])};
+   for(let x=-9.8;x<-5.5;x+=.9)for(let z=1.2;z<8.2;z+=.75)clump(x,z);
+   for(let x=-7;x<-5.5;x+=.9)for(let z=8.9;z<15.4;z+=.8)clump(x,z);
+   for(let x=-8;x<2.1;x+=.8)clump(x,-17.25);
+   inst(box(.05,.9,.02).translate(0,.45,0),0xffffff,bl,false)}
+  /* Sawah di utara pagar kolam, terlihat dari dalam kolam: empat petak dengan pematang */
+  {const x0=-16,x1=10,z0=-26.6,z1=-18.6,rice=[];flat(x1-x0,z1-z0,0x6f9a4c,(x0+x1)/2,(z0+z1)/2,.014);
+   for(const x of [x0,-3,x1])flat(.5,z1-z0,0x8d7a55,x,(z0+z1)/2,.02);for(const z of [z0,-22.6,z1])flat(x1-x0+.5,.5,0x8d7a55,(x0+x1)/2,z,.02);
+   for(let x=x0+.5;x<x1-.3;x+=.55)for(let z=z0+.45;z<z1-.3;z+=.55){if(Math.abs(x+3)<.45||Math.abs(z+22.6)<.45)continue;rice.push([x,.17,z,0,rk()*3,0,1,.9+rk()*.4,1,rk()<.5?0x7fb046:0x92bf55])}
+   inst(new T3.ConeGeometry(.08,.4,3),0xffffff,rice,false)}
 
   /* Meja lapak: baskom lele dan tumpukan daun pisang */
   add(mesh(box(1.5,.08,.7),0x9c7a4f,9.6,.78,15.25));
@@ -1711,18 +1796,16 @@ function buildLele(){
   const ground=mesh(gg,0x55843a);ground.castShadow=false;scene.add(ground);
   const dirt=mesh(new T3.CircleGeometry(4.4,12).rotateX(-Math.PI/2),0x7d6a4f,0,.02,-.2);dirt.castShadow=false;scene.add(dirt);
   const R0=2.6,WALL=1.05,WY=.84;
-  function pond(x,z,r){
+  function pond(x,z,r,k){
     const g=new T3.Group();g.position.set(x,0,z);
-    g.add(mesh(new T3.CylinderGeometry(r,r,WALL,16,1,true),0x2f69a8,0,WALL/2,0,{side:T3.DoubleSide}));
-    for(const y of [WALL,WALL*.5,.06]){const t=mesh(new T3.TorusGeometry(r+.03,.045,4,16),0x8d9592,0,y,0);t.rotation.x=Math.PI/2;g.add(t)}
-    for(let i=0;i<10;i++){const a=i/10*Math.PI*2;g.add(mesh(box(.07,WALL,.07),0x6f7775,Math.cos(a)*(r+.05),WALL/2,Math.sin(a)*(r+.05)))}
+    g.add(pondBody(mesh,r,WALL,k));
     const wg=new T3.PlaneGeometry(2*r,2*r,10,10);wg.rotateX(-Math.PI/2);
     const p=wg.attributes.position;for(let i=0;i<p.count;i++){const px=p.getX(i),pz=p.getZ(i),d=Math.hypot(px,pz),m=r*.985;if(d>m){p.setX(i,px/d*m);p.setZ(i,pz/d*m)}}
     const water=new T3.Mesh(wg,new T3.MeshPhongMaterial({color:0x6b7a3e,flatShading:true,transparent:true,opacity:.72,shininess:40,specular:0x3a4a2a}));
     water.position.y=WY;water.receiveShadow=true;water.userData.base=Float32Array.from(p.array);g.add(water);
     scene.add(g);return water;
   }
-  const waters=[pond(0,0,R0),pond(-5.4,-6.2,2.1),pond(.6,-7.6,2.1),pond(6.4,-7,2.1)];
+  const waters=[pond(0,0,R0,'jaring'),pond(-5.4,-6.2,2.1,'bata'),pond(.6,-7.6,2.1,'jaring'),pond(6.4,-7,2.1,'jaring')];
   {const t=new T3.Mesh(box(26,1.8,.1),mat(0xcdb27a));t.position.set(0,.9,-10.5);scene.add(t)}
   for(const [x,z,s] of [[-5.6,1.2,1.2],[5.9,-2.6,1.4],[-8.5,-3,1.6],[9,-4,1.3]]){const g=new T3.Group();g.position.set(x,0,z);g.scale.setScalar(s);g.add(mesh(new T3.CylinderGeometry(.12,.17,1.3,5),0x6b4a2b,0,.65,0));const cr=mesh(new T3.IcosahedronGeometry(.9,0),0x3f7a35,0,1.75,0);cr.rotation.set(rnd(),rnd(),rnd());g.add(cr);scene.add(g)}
   for(let i=0;i<40;i++){const a=rnd()*Math.PI*2,d=3.4+rnd()*7;const x=Math.cos(a)*d,z=Math.sin(a)*d-1;if(Math.hypot(x-2.5,z-2.45)<1.1||Math.hypot(x-1.45,z-3)<.7)continue;const t=mesh(new T3.ConeGeometry(.09,.32+rnd()*.2,3),rnd()<.5?0x4c8a32:0x6fa04a,x,.15,z);t.castShadow=false;scene.add(t)}
