@@ -6,6 +6,22 @@ Semua perubahan penting dicatat di sini. Format mengikuti [Keep a Changelog](htt
 - **MINOR (0.x.0):** fitur, halaman, atau section baru.
 - **PATCH (0.0.x):** perbaikan bug, teks, atau tampilan kecil.
 
+## [0.37.1] - 2026-12-29
+### Diperbaiki
+- Kolam bioflok di game Jelajah Desa kini empat, sesuai video lokasi. Sebelumnya masih enam dan dua di antaranya bermotif bata. Keempat kolam tersusun 2x2: kolam barat laut bermotif bata dan berada di samping spanduk, tiga lainnya berdinding jaring. Alat pakan otomatis tiap kolam menghadap simpang di tengahnya.
+- Pagar kolam dipersempit mengikuti empat kolam, jadi lahan di antara pagar barat dan kandang maggot kini berupa sawah. Spanduk, serai, sensor IoT, Bu Wati, Mang Udin, Lek Dodo, dan titik foto kolam ikut digeser. Letak kandang maggot dan rak hidroponik tetap.
+
+## [0.37.0] - 2026-12-29
+### Diubah
+- Area program di game Jelajah Desa disusun ulang mengikuti video lokasi:
+  - Kolam bioflok kini mirip aslinya: dinding jaring besi hitam dengan tali putih zig-zag (dua kolam bermotif bata oranye), bibir terpal biru, alas cincin beton, buih aerator, dan tali putih melintang. Tiap kolam punya alat pakan otomatis di tiang kayu. Kolam di minigame Tangkap Lele ikut berubah.
+  - Sisi pagar bambu yang menghadap warung kini terbuka, hanya ada tiang paranet. Pagar bambu tetap ada di utara, barat, dan timur.
+  - Pojok timur di dalam pagar berisi gubuk terpal biru beratap seng dengan bak beton di depannya, rak hidroponik berangka besi putih beratap bening, dan bale bambu. Pak Haris pindah ke rak ini. Rak lama di luar pagar timur dihapus dan lahannya kini ditumbuhi pohon.
+  - Ada rumpun serai di depan spanduk dan sawah empat petak di utara pagar.
+  - Halaman belakang warung kini berisi gudang kayu berdinding bilah bambu yang menempel di dinding belakang warung, kandang kayu kecil, pasir bangunan, tumpukan bata, dan sebatang pohon. Pohon dan pisang yang dulu menghalangi pandangan dari warung ke kolam dihapus.
+  - Kebun singkong di barat jalan setapak diganti barisan serai.
+  - Dialog dan petunjuk misi ikut disesuaikan. Mas Andi menyebut kolam "di belakang warung", sedangkan Mang Udin dan misi hidroponik menunjuk rak di pojok timur kolam.
+
 ## [0.36.0] - 2026-12-15
 ### Ditambahkan
 - Dropdown "Tahun pelaksanaan" di ujung kanan navbar. Tombolnya menampilkan tahun yang sedang dibuka (misalnya 2026), dan dropdown-nya berjudul "Tahun pelaksanaan" dengan tautan ke beranda setiap tahun; tahun yang sedang dibuka ditandai hijau. Di menu HP tampil sebagai baris "Tahun pelaksanaan" yang bisa dibuka. Dropdown ini baru muncul kalau ada lebih dari satu tahun yang tayang (tahun draf tidak dihitung), jadi situs sekarang belum menampilkannya.
